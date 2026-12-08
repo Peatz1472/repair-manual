@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>คู่มืองานซ่อม | Repair Manual</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2314304f'/%3E%3Cg transform='translate(3.6 3.6) scale(0.7)' fill='none' stroke='%23ffd102' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -628,6 +629,7 @@
     line-height: 1;
   }
   .brand-card-stats .lbl {
+    white-space: nowrap;
     font-size: 10px;
     color: var(--ink-muted);
     text-transform: uppercase;
@@ -3281,7 +3283,10 @@
   .modal-title-icon { display: inline-flex; color: var(--accent-ink); }
   .mode-toggle-btn { display: inline-flex; align-items: center; gap: 6px; }
   .stepper-image-zoom, .hotspot-list-link { display: inline-flex; align-items: center; gap: 5px; }
-  .warning-box strong { display: inline-flex; align-items: center; gap: 6px; }
+  .warning-box strong { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
+  :root[data-theme="dark"] .warning-box strong { color: #e8c768; }
+  body.lightbox-open { overflow: hidden; }
+  .spare-part-photo:focus-visible, .lightbox-scroll img:focus-visible { outline: 3px solid var(--brand-disraptor-light, #5aa0ff); outline-offset: 2px; }
   .chip { align-items: center; }
   .chip:has(.icon) { display: inline-flex; gap: 5px; }
 
@@ -3305,6 +3310,940 @@
     .stepper-actions { gap: 8px; }
     .solution-meta { flex-wrap: wrap; }
     .top-item-card { flex-wrap: wrap; }
+  }
+
+  /* ========= MACHINE GUIDE · "รู้จักเครื่อง" ========= */
+  .section-hint { font-size: 13px; color: var(--ink-soft); margin: -8px 0 12px; }
+
+  /* list of guide pages */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .guide-card {
+    display: flex; flex-direction: column;
+    text-align: left; font-family: inherit; color: inherit;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden; cursor: pointer; padding: 0;
+    box-shadow: var(--shadow-xs);
+    transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  }
+  .guide-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+  .guide-card-cover {
+    position: relative; aspect-ratio: 16 / 10;
+    background: #fff; border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .guide-card-cover::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: var(--brand-color, var(--brand-disraptor));
+  }
+  .guide-card-cover img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+  .guide-card-num {
+    position: absolute; top: 10px; left: 10px;
+    min-width: 28px; height: 28px; padding: 0 8px;
+    display: grid; place-items: center;
+    background: var(--brand-color, var(--brand-disraptor)); color: #1a1a1a;
+    border-radius: var(--radius-pill);
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .guide-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .guide-card-title { font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+  .guide-card-sub { font-size: 12px; color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .guide-card-desc {
+    font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px;
+    display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .guide-card-meta { margin-top: auto; padding-top: 10px; font-size: 12px; color: var(--ink-muted); }
+  .guide-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .guide-credit { margin-top: 20px; font-size: 12px; color: var(--ink-muted); }
+
+  /* one guide page */
+  .guide-page {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .guide-header {
+    position: relative; display: flex; gap: 16px; align-items: flex-start;
+    padding: 24px 28px 22px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--bg-soft), var(--bg-card));
+  }
+  .guide-header::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--brand-color, var(--brand-disraptor));
+  }
+  .guide-header-icon {
+    flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center;
+    background: var(--brand-color, var(--brand-disraptor)); color: #1a1a1a;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .guide-header-main { flex: 1; min-width: 0; }
+  .guide-header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .guide-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .guide-header h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); }
+  .guide-sub { margin-top: 2px; font-size: 13px; color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; }
+  .guide-summary { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 760px; }
+  .guide-source { margin-top: 10px; font-size: 12px; color: var(--ink-soft); display: flex; align-items: flex-start; gap: 6px; }
+  .guide-source .icon { margin-top: 3px; }
+  .guide-page > .warning-box { margin: 16px 28px 0; }
+
+  .guide-toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 28px 0; }
+  .guide-toc-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px 5px 6px; font-family: inherit; font-size: 13px; color: var(--ink);
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-pill);
+    cursor: pointer; transition: all var(--t-fast) var(--ease-out);
+  }
+  .guide-toc-chip:hover { background: var(--brand-disraptor-pale); border-color: var(--brand-disraptor-light); }
+  .guide-toc-chip span {
+    min-width: 22px; height: 22px; display: grid; place-items: center;
+    background: var(--brand-color, var(--ink)); color: #1a1a1a; border-radius: 50%;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  }
+
+  /* one annotated photo */
+  .guide-figure {
+    padding: 24px 28px 28px; scroll-margin-top: 84px;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--t-slow) var(--ease-out);
+  }
+  .guide-figure:last-of-type { border-bottom: none; }
+  .guide-figure.is-target { background: var(--tint-warn-bg); }
+  .guide-figure-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .guide-figure-num {
+    flex: 0 0 auto; min-width: 30px; height: 30px; display: grid; place-items: center;
+    background: var(--ink); color: var(--bg); border-radius: 50%;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
+  }
+  .guide-figure-head-text { min-width: 0; }
+  .guide-figure-title { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .guide-figure-caption { margin-top: 2px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  .guide-figure-img {
+    position: relative; cursor: zoom-in;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; justify-content: center;
+  }
+  .guide-figure-img img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
+  .guide-figure-img:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+  .guide-figure-zoom {
+    position: absolute; right: 10px; bottom: 10px;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; font-size: 12px; color: #fff;
+    background: rgba(15, 31, 51, 0.78); border-radius: var(--radius-pill);
+    opacity: 0; transition: opacity var(--t-fast) var(--ease-out); pointer-events: none;
+  }
+  .guide-figure-img:hover .guide-figure-zoom, .guide-figure-img:focus-visible .guide-figure-zoom { opacity: 1; }
+  @media (pointer: coarse) { .guide-figure-zoom { opacity: 1; } }
+  .guide-figure-img .img-placeholder { max-width: 100%; }
+
+  .guide-figure-body { margin-top: 16px; display: grid; gap: 14px; }
+  .guide-sec-label {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .guide-legend {
+    list-style: none; display: grid; gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  /* label pill + explanation: side by side when they fit, otherwise the explanation drops under the label */
+  .guide-legend li {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start;
+    padding: 9px 12px; background: var(--bg); border: 1px solid var(--line);
+    border-left: 3px solid var(--brand-color, var(--ink)); border-radius: var(--radius-sm);
+    line-height: 1.5;
+  }
+  .guide-legend .lg-label {
+    flex: 0 1 auto; max-width: 100%; padding: 0 8px; min-width: 28px; text-align: center;
+    background: var(--brand-color, var(--ink)); color: #1a1a1a; border-radius: var(--radius-sm);
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; line-height: 22px;
+    overflow-wrap: break-word;
+  }
+  .guide-legend .lg-text { flex: 1 1 150px; font-size: 14px; color: var(--ink); min-width: 0; overflow-wrap: break-word; }
+  .guide-legend .lg-label:only-child { background: transparent; color: var(--ink); text-align: left; padding: 0; font-family: inherit; font-weight: 500; font-size: 14px; }
+
+  .guide-note {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 10px 14px; font-size: 14px; line-height: 1.55; color: var(--ink-soft);
+    background: var(--bg-soft); border-radius: var(--radius-sm);
+  }
+  .guide-note .icon { margin-top: 3px; color: var(--accent-info); }
+  /* things the slides leave open: collapsed by default so they do not drown the photo */
+  .guide-verify {
+    font-size: 13px; line-height: 1.55;
+    background: var(--tint-warn-bg); border: 1px solid var(--tint-warn-border);
+    border-left: 3px solid var(--accent-warn); border-radius: var(--radius-sm);
+  }
+  .guide-verify summary {
+    display: flex; align-items: center; gap: 8px; padding: 8px 14px; cursor: pointer; list-style: none;
+  }
+  .guide-verify summary::-webkit-details-marker { display: none; }
+  .guide-verify summary::after {
+    content: ''; margin-left: auto; width: 7px; height: 7px; flex: 0 0 auto;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px); opacity: 0.55; transition: transform var(--t-fast) var(--ease-out);
+  }
+  .guide-verify[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .guide-verify .icon { color: var(--accent-warn); }
+  .guide-verify ul { margin: 0; padding: 0 14px 12px 36px; }
+  .guide-verify li + li { margin-top: 4px; }
+
+  .guide-related { display: grid; gap: 8px; padding-top: 4px; }
+  .guide-related-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .guide-related-row .guide-sec-label { margin: 0 4px 0 0; }
+  .guide-chip {
+    padding: 6px 14px; font-family: inherit; font-size: 13px; color: var(--ink); text-align: left; line-height: 1.45;
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px;
+    cursor: pointer; transition: all var(--t-fast) var(--ease-out);
+  }
+  .guide-chip:hover { background: var(--brand-disraptor-pale); border-color: var(--brand-disraptor-light); }
+
+  .guide-pager {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 16px 28px 24px; border-top: 1px solid var(--line); background: var(--bg-soft);
+  }
+  .guide-pager-btn {
+    display: inline-flex; align-items: center; gap: 12px; max-width: 48%;
+    padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 600; text-align: left; color: var(--ink);
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    cursor: pointer; transition: all var(--t-fast) var(--ease-out);
+  }
+  .guide-pager-btn.next { margin-left: auto; text-align: right; }
+  .guide-pager-btn small { display: block; font-size: 11px; font-weight: 400; color: var(--ink-soft); }
+  .guide-pager-btn:hover { border-color: var(--ink-soft); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+  /* "where on the machine" thumbnails shown on error pages / spare parts */
+  .loc-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .loc-link {
+    display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px;
+    font-family: inherit; text-align: left; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+    cursor: pointer; transition: all var(--t-fast) var(--ease-out);
+  }
+  .loc-link:hover { border-color: var(--brand-disraptor-light); background: var(--brand-disraptor-pale); transform: translateY(-1px); }
+  .loc-link img { flex: 0 0 auto; width: 72px; height: 54px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .loc-link-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .loc-link-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .loc-link-sub { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-muted); }
+
+  /* full-screen figure viewer */
+  .lightbox-figure {
+    display: flex; flex-direction: column; align-items: stretch; padding: 0; cursor: default;
+    background: #060d18;
+  }
+  .lightbox-bar {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px 10px 18px; color: #fff; background: rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .lightbox-bar-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+  .lightbox-bar-text strong { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lightbox-bar-text span { font-size: 12px; color: rgba(255,255,255,0.65); }
+  .lightbox-close {
+    flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center;
+    color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%; cursor: pointer;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.22); }
+  @media (pointer: coarse) {
+    .lightbox-close { width: 44px; height: 44px; }
+    .guide-toc-chip { min-height: 44px; }
+  }
+  .lightbox-scroll {
+    flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center;
+    padding: 12px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  /* "fit" = the whole picture fills the free area (small photos are enlarged, big ones shrunk) */
+  .lightbox-scroll img {
+    display: block; width: 100%; height: calc(100vh - 96px); height: calc(100dvh - 96px);
+    object-fit: contain; cursor: zoom-in;
+  }
+  .lightbox-scroll.zoomed { display: block; place-items: unset; }
+  .lightbox-scroll.zoomed img { height: auto; max-width: none; max-height: none; object-fit: initial; cursor: zoom-out; margin: 0 auto; background: #fff; box-shadow: var(--shadow-lg); }
+
+  /* spare parts (this tab had no styling before) */
+  .spare-parts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .spare-part-card {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 18px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 12px;
+  }
+  .spare-part-header { display: flex; gap: 14px; align-items: flex-start; }
+  .spare-part-icon {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--radius);
+    color: #1a1a1a; box-shadow: var(--shadow-sm);
+  }
+  .spare-part-header h3 { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .spare-part-header p { margin-top: 2px; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .spare-part-photo {
+    margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; cursor: zoom-in; display: flex; justify-content: center;
+  }
+  .spare-part-photo img { display: block; width: 100%; max-height: 220px; object-fit: contain; }
+  .spare-part-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+  .spare-part-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .spare-part-info { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+  .spare-part-footer {
+    margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line);
+    font-size: 13px; display: flex; align-items: center; gap: 6px;
+  }
+
+  @media (max-width: 720px) {
+    .guide-header { padding: 18px 16px 16px; gap: 12px; }
+    .guide-header-icon { width: 40px; height: 40px; }
+    .guide-header h2 { font-size: 21px; }
+    .guide-header-top { align-items: flex-start; }
+    .guide-toc { padding: 12px 16px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .guide-toc::-webkit-scrollbar { display: none; }
+    .guide-toc-chip { flex: 0 0 auto; white-space: nowrap; }
+    .guide-page > .warning-box { margin: 12px 16px 0; }
+    .guide-figure { padding: 18px 16px 22px; scroll-margin-top: 150px; }
+    .guide-figure-title { font-size: 16px; }
+    .guide-legend { grid-template-columns: 1fr; }
+    .guide-pager { padding: 14px 16px 18px; }
+    .guide-pager-btn { max-width: 100%; width: 100%; }
+    .guide-pager-btn.next { margin-left: 0; justify-content: space-between; }
+    .spare-parts-grid { grid-template-columns: 1fr; }
+    .lightbox-bar-text span { display: none; }
+  }
+  @media print {
+    .guide-page { box-shadow: none !important; border: none !important; }
+    .guide-header { background: none !important; padding: 0 0 8pt !important; border-bottom: 2px solid black; }
+    .guide-header::before { display: none; }
+    .guide-header-icon { display: none; }
+    .guide-header h2, .guide-summary, .guide-sub, .guide-kicker, .guide-source { color: black !important; }
+    .guide-figure { padding: 10pt 0 !important; page-break-inside: avoid; border-bottom: 1px solid #ccc; }
+    .guide-figure.is-target { background: none !important; }
+    .guide-figure-img { border: 1px solid #999; }
+    .guide-figure-img img { max-height: 380pt; }
+    .guide-legend { grid-template-columns: repeat(2, 1fr) !important; gap: 4pt !important; }
+    .guide-legend li { background: white !important; border-color: #bbb !important; color: black !important; page-break-inside: avoid; }
+    .guide-legend .lg-label { background: white !important; color: black !important; border: 1px solid #333; }
+    .guide-legend .lg-text, .guide-figure-title, .guide-figure-caption { color: black !important; }
+    .guide-figure-num { background: black !important; color: white !important; }
+    .guide-note, .guide-verify { background: white !important; border: 1px solid #999 !important; color: black !important; }
+    .guide-pager, .guide-toc { display: none !important; }
+  }
+
+  /* ========= RELAY MAP: tappable hotspots on the photo + searchable, grouped list (legend rows with a `box`) ========= */
+  .guide-figure-img.rl-stage { align-items: center; }
+  .rl-canvas { position: relative; width: 100%; }
+  .guide-figure-img .rl-canvas img { max-height: none; }
+  .rl-zoom { opacity: 1 !important; pointer-events: auto; border: 0; font-family: inherit; cursor: pointer; }
+  .rl-hs {
+    position: absolute; margin: 0; padding: 0; font: inherit; cursor: pointer;
+    background: rgba(37, 99, 235, 0.10); border: 2px solid rgba(37, 99, 235, 0.75); border-radius: 5px;
+    transition: background var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+  }
+  .rl-hs > span {
+    display: none; position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -3px);
+    padding: 1px 7px; background: #1d4ed8; color: #fff; border-radius: 4px; white-space: nowrap; pointer-events: none;
+    font: 700 12px/18px 'JetBrains Mono', monospace;
+  }
+  .rl-hs:hover, .rl-hs:focus-visible { background: rgba(37, 99, 235, 0.24); border-color: #1d4ed8; outline: none; }
+  .rl-hs:hover > span, .rl-hs:focus-visible > span, .rl-hs.is-active > span { display: block; }
+  .rl-hs.is-active { background: transparent; border-color: #ffd102; z-index: 2; box-shadow: 0 0 0 3px #1d4ed8, 0 0 0 9999px rgba(8, 16, 30, 0.58); }
+  .rl-hs.is-dim { opacity: 0.12; pointer-events: none; }
+
+  .rl-wrap { display: grid; gap: 12px; }
+  .rl-pop { padding: 12px 14px; min-height: 52px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .rl-pop.has-sel { border-color: var(--accent-info); box-shadow: 0 0 0 3px var(--brand-disraptor-glow); }
+  .rl-pop-hint { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-soft); }
+  .rl-pop-hint .icon { flex: 0 0 auto; color: var(--accent-info); }
+  .rl-pop-row { display: flex; gap: 12px; align-items: flex-start; }
+  .rl-pop .rl-refs { padding: 10px 0 0; }
+  .rl-pop .rl-where { display: none; }
+  .rl-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .rl-find {
+    flex: 1 1 260px; min-width: 0; padding: 10px 16px; font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  }
+  .rl-find:focus { outline: none; border-color: var(--accent-info); box-shadow: 0 0 0 3px var(--brand-disraptor-glow); }
+  .rl-count { font-size: 13px; color: var(--ink-soft); }
+  .rl-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  .rl-key > span { display: inline-flex; align-items: center; gap: 8px; }
+  .rl-group-h {
+    display: flex; align-items: center; gap: 10px; margin: 8px 0 8px; font: 600 12px 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em; color: var(--ink-soft);
+  }
+  .rl-group-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .rl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .rl-row {
+    display: flex; flex-direction: column; background: var(--bg); overflow: hidden;
+    border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: var(--radius-sm);
+    transition: background var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+  }
+  .rl-row.lv-wire { border-left-color: var(--accent-success); }
+  .rl-row.lv-infer { border-left-color: var(--accent-warn); }
+  .rl-row.lv-unknown { border-left-color: var(--ink-muted); }
+  .rl-row.is-active { background: var(--brand-disraptor-pale); border-color: var(--accent-info); box-shadow: 0 0 0 2px var(--brand-disraptor-glow); }
+  .rl-row[hidden], .rl-group[hidden], .rl-empty[hidden] { display: none !important; }
+  .rl-sel {
+    display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 10px 12px; text-align: left;
+    background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer;
+  }
+  .rl-sel:focus-visible { outline: 2px solid var(--accent-info); outline-offset: -2px; }
+  /* looks like the yellow label stuck on the real relay */
+  .rl-ka {
+    flex: 0 0 auto; min-width: 54px; padding: 3px 6px; text-align: center; color: #111; background: #ffe600;
+    border: 1px solid #c9b400; border-radius: 4px; font: 800 14px/20px 'JetBrains Mono', monospace;
+  }
+  .rl-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+  .rl-name { font-size: 15px; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+  .rl-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rl-chip { padding: 0 8px; font: 12px/20px 'JetBrains Mono', monospace; color: var(--ink-soft); background: var(--bg-soft); border-radius: 4px; }
+  .rl-lv { flex: 0 0 auto; padding: 0 9px; font-size: 12px; line-height: 20px; font-weight: 600; border-radius: var(--radius-pill); white-space: nowrap; }
+  .rl-lv.lv-wire { color: #166534; background: #dcfce7; }
+  .rl-lv.lv-infer { color: #92400e; background: #fef3c7; }
+  .rl-lv.lv-unknown { color: #475569; background: #e2e8f0; }
+  :root[data-theme="dark"] .rl-lv.lv-wire { color: #86efac; background: #122a20; }
+  :root[data-theme="dark"] .rl-lv.lv-infer { color: #fbbf24; background: #2e2410; }
+  :root[data-theme="dark"] .rl-lv.lv-unknown { color: #cbd5e1; background: #243349; }
+  .rl-refs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+  .rl-refs:empty { display: none; }
+  .rl-row:not(.is-active) .rl-refs { display: none; }          /* links appear once a relay is selected, so the list stays short */
+  .rl-ref {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; font: inherit; font-size: 12.5px; line-height: 22px;
+    color: var(--accent-ink); background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer;
+  }
+  .rl-ref:hover { background: var(--brand-disraptor-pale); }
+  .rl-row:not(.is-active) .rl-where { display: none; }
+  .rl-empty { padding: 14px; text-align: center; color: var(--ink-soft); }
+  @media (max-width: 720px) { .rl-list { grid-template-columns: 1fr; } .rl-key { flex-direction: column; } }
+  @media print {
+    .rl-hs, .rl-pop, .rl-tools, .rl-key, .rl-refs, .rl-zoom { display: none !important; }
+    .rl-list { grid-template-columns: repeat(2, 1fr); gap: 4pt; }
+    .rl-row { background: #fff !important; border-color: #999 !important; page-break-inside: avoid; }
+    .rl-ka { background: #fff !important; color: #000 !important; border-color: #333; }
+    .rl-name, .rl-chip, .rl-lv { color: #000 !important; background: none !important; }
+  }
+
+  /* ========= RELATED PROBLEMS (solution.related) + REFERENCE TABLES (solution.tables) ========= */
+  .rel-group + .rel-group { margin-top: 18px; }
+  .rel-glabel { margin: 0 0 8px; }
+  .rel-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px; }
+  .rel-item {
+    display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 12px; font: inherit; text-align: left; color: var(--ink);
+    background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer;
+    transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  }
+  .rel-item:hover { background: var(--brand-disraptor-pale); border-color: var(--accent-info); }
+  .rel-item:focus-visible { outline: 3px solid var(--accent-info); outline-offset: 2px; }
+  .rel-code {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 46px; padding: 0 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; line-height: 24px; white-space: nowrap;
+    color: var(--accent-ink); background: var(--brand-disraptor-pale); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  }
+  .rel-text { display: grid; gap: 2px; min-width: 0; font-size: 14px; line-height: 1.5; }
+  .rel-name { font-weight: 600; overflow-wrap: anywhere; }
+  .rel-why { font-size: 13.5px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .rel-go { flex: 0 0 auto; align-self: center; display: inline-flex; color: var(--ink-muted); }
+
+  .tbl-tools { margin: 0 0 10px; }
+  .tbl-filter {
+    width: 100%; max-width: 360px; padding: 8px 12px; font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  }
+  .tbl-filter:focus-visible { outline: 3px solid var(--accent-info); outline-offset: 1px; }
+  .tbl-empty { margin: 10px 0 0; padding: 10px 12px; font-size: 14px; color: var(--ink-soft); background: var(--bg-soft); border-radius: var(--radius-sm); }
+  .tbl-wrap { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+  .tbl th, .tbl td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .tbl thead th { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); background: var(--bg-soft); border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+  .tbl tbody tr:last-child > * { border-bottom: 0; }
+  .tbl tbody th { font-weight: 400; white-space: nowrap; }
+  .tbl tr[hidden] { display: none !important; }
+  .tbl-code { display: inline-block; padding: 0 9px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; line-height: 26px; color: var(--accent-ink); background: var(--brand-disraptor-pale); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+  .tbl-sub { display: block; margin-top: 4px; max-width: 150px; font-size: 12.5px; font-weight: 400; line-height: 1.4; color: var(--ink-soft); white-space: normal; }
+  .tbl-list { margin: 0; padding-left: 20px; }
+  .tbl-list li + li { margin-top: 3px; }
+  .tbl-source { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); }
+  .tbl-source .icon { flex: 0 0 auto; margin-top: 3px; }
+  @media (max-width: 720px) {
+    .tbl-wrap { overflow: visible; background: transparent; border: 0; border-radius: 0; }
+    .tbl, .tbl tbody, .tbl tr, .tbl th, .tbl td { display: block; }
+    .tbl thead { display: none; }
+    .tbl tbody tr { margin: 0 0 10px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+    .tbl th, .tbl td { padding: 6px 0; border: 0; }
+    .tbl tbody th { padding-top: 0; }
+    .tbl-sub { display: inline; margin: 0 0 0 8px; max-width: none; }
+    .tbl td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  }
+  @media print {
+    .rel-item { background: #fff !important; border-color: #999 !important; page-break-inside: avoid; }
+    .rel-code, .tbl-code { color: #000 !important; background: none !important; border-color: #333 !important; }
+    .rel-go, .tbl-tools { display: none !important; }
+    .section-block.tbl-sec { page-break-inside: auto; }
+    .tbl-wrap { overflow: visible; background: #fff !important; border: 1px solid #999 !important; }
+    .tbl thead th { color: #000 !important; background: #eee !important; }
+    .tbl tbody tr { page-break-inside: avoid; }
+    .tbl th, .tbl td { color: #000 !important; border-color: #bbb !important; }
+    .tbl-source { color: #444 !important; }
+  }
+
+  /* ========= SIGNAL CHAINS on error pages: where a command starts → the device (brand.chains + solution.chains) ========= */
+  .chn-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .chn-tab {
+    display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left;
+    color: var(--ink); background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer;
+    transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  }
+  .chn-tab:hover { background: var(--brand-disraptor-pale); }
+  .chn-tab.is-active { color: var(--accent-ink); background: var(--brand-disraptor-pale); border-color: var(--accent-info); box-shadow: inset 0 0 0 1px var(--accent-info); }
+  .chn-tab:focus-visible, .chn-lane-tab:focus-visible, .chn-pill:focus-visible, .chn-win:focus-visible, .chn-big:focus-visible,
+  .chn-ref:focus-visible, .chn-chip:focus-visible, .chn-det summary:focus-visible, .lightbox-act:focus-visible { outline: 3px solid var(--accent-info); outline-offset: 2px; }
+  .chn-role { flex: 0 0 auto; padding: 0 8px; font-size: 11.5px; font-weight: 700; line-height: 19px; color: var(--ink-soft); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-pill); }
+  .chn-panel { display: none; }
+  .chn-panel.is-active { display: block; }
+  .chn-chain-head { margin: 0 0 12px; }
+  .chn-dir { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 0 10px; font-size: 12.5px; font-weight: 600; line-height: 22px; color: var(--accent-ink); background: var(--brand-disraptor-pale); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); }
+  .chn-chain-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+  .chn-summary { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
+  .chn-why {
+    display: flex; align-items: flex-start; gap: 10px; margin: 0 0 14px; padding: 10px 14px; font-size: 14px; line-height: 1.6; color: var(--ink);
+    background: var(--tint-warn-bg); border: 1px solid var(--tint-warn-border); border-left: 3px solid #f97316; border-radius: var(--radius-sm);
+  }
+  .chn-why > .icon { flex: 0 0 auto; margin-top: 3px; color: #ea580c; }
+  .chn-why-body { display: grid; gap: 8px; min-width: 0; }
+  .chn-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .chn-chips-k { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .chn-chipgroup { display: grid; gap: 6px; }
+  .chn-chips-lane { font-size: 12.5px; color: var(--ink-soft); }
+  .chn-chip {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 10px 2px 4px; font: inherit; font-size: 13px; line-height: 22px; color: var(--ink);
+    background: var(--bg-card); border: 1px solid #f97316; border-radius: var(--radius-pill); cursor: pointer;
+  }
+  .chn-chip:hover { background: #ffedd5; }
+  :root[data-theme="dark"] .chn-chip:hover { background: #3a1f0e; }
+  .chn-chip b { display: inline-grid; place-items: center; width: 22px; height: 22px; font-size: 12px; color: #fff; background: #ea580c; border-radius: 50%; }
+
+  .chn-lanes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 4px; background: var(--bg-soft); border-radius: var(--radius); }
+  .chn-lane-tab { padding: 6px 12px; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.4; text-align: left; color: var(--ink-soft); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+  .chn-lane-tab:hover { color: var(--ink); }
+  .chn-lane-tab.is-active { color: var(--ink); background: var(--bg-card); box-shadow: var(--shadow-xs); }
+  .chn-lane { display: none; }
+  .chn-lane.is-active { display: block; }
+  .chn-lane-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 10px; }
+  .chn-lane-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .chn-lane-hint { font-size: 13px; color: var(--ink-soft); }
+  .chn-progress { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  /* overview strip: the whole path on one line, tap a box to jump to that step */
+  .chn-flow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 2px; margin: 0 0 18px; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
+  .chn-flow-sep { display: inline-flex; align-items: center; color: var(--ink-muted); }
+  .chn-pill {
+    display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 190px; padding: 3px 10px 4px 8px; font: inherit; line-height: 1.25; text-align: left;
+    color: var(--ink); background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); cursor: pointer;
+  }
+  .chn-pill:hover { background: var(--brand-disraptor-pale); }
+  .chn-pill-k { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .chn-pill-k b { display: inline-grid; place-items: center; width: 18px; height: 18px; font-size: 11px; color: #fff; background: var(--brand-disraptor-light); border-radius: 50%; }
+  .chn-pill small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); }
+  .chn-pill.is-focus { border-color: #f97316; box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.28); }
+  .chn-pill.is-focus .chn-pill-k b { background: #ea580c; }
+  .chn-pill.is-done { opacity: 0.6; }
+  .chn-pill.is-done .chn-pill-k b { background: var(--accent-success); }
+
+  /* the steps: a vertical rail with numbered stops */
+  .chn-steps { list-style: none; margin: 0; padding: 0; }
+  .chn-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
+  .chn-step.l-draw { --chn-lv: #3b82f6; }
+  .chn-step.l-wire { --chn-lv: #22a06b; }
+  .chn-step.l-diff { --chn-lv: #9333ea; }
+  .chn-step.l-infer { --chn-lv: #d97706; }
+  .chn-step.l-unknown { --chn-lv: #94a3b8; }
+  .chn-rail { grid-row: 1 / span 2; position: relative; display: flex; justify-content: center; }
+  .chn-rail::before, .chn-rail::after { content: ''; position: absolute; left: calc(50% - 1px); width: 2px; background: var(--line-strong); }
+  .chn-rail::before { top: 0; height: 14px; }
+  .chn-rail::after { top: 48px; bottom: 0; }
+  .chn-step:first-child .chn-rail::before, .chn-step:last-child .chn-rail::after { display: none; }
+  .chn-num {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #fff;
+    background: var(--brand-disraptor-light); border-radius: 50%; box-shadow: 0 0 0 4px var(--bg-card); font-variant-numeric: tabular-nums;
+  }
+  .chn-ck { display: none; }
+  .chn-step.is-done .chn-n { display: none; }
+  .chn-step.is-done .chn-ck { display: grid; }
+  .chn-step.is-focus .chn-num { background: #ea580c; }
+  .chn-step.is-done .chn-num { background: var(--accent-success); }
+  .chn-card {
+    min-width: 0; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: inset 4px 0 0 var(--chn-lv, transparent), var(--shadow-xs);
+  }
+  .chn-step.is-focus .chn-card { border-color: #f97316; box-shadow: inset 4px 0 0 var(--chn-lv, transparent), 0 0 0 1px #f97316, var(--shadow-sm); }
+  .chn-step.is-done .chn-card { background: var(--bg-soft); }
+  @keyframes chnFlash { 0% { box-shadow: inset 4px 0 0 var(--chn-lv, transparent), 0 0 0 0 rgba(37, 99, 235, 0.6); } 100% { box-shadow: inset 4px 0 0 var(--chn-lv, transparent), 0 0 0 14px rgba(37, 99, 235, 0); } }
+  .chn-step.is-flash .chn-card { animation: chnFlash 1.4s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .chn-step.is-flash .chn-card { animation: none; } }
+  .chn-ribbon { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 0 10px; font-size: 12.5px; font-weight: 700; line-height: 22px; color: #9a3412; background: #ffedd5; border: 1px solid #fdba74; border-radius: var(--radius-pill); }
+  :root[data-theme="dark"] .chn-ribbon { color: #fdba74; background: #3a1f0e; border-color: #7c3a12; }
+  .chn-head { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: start; column-gap: 12px; }
+  .chn-kind { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-sm); }
+  .chn-kind.g-ctl { color: #1d4ed8; background: #dbeafe; }
+  .chn-kind.g-pwr { color: #b45309; background: #fef3c7; }
+  .chn-kind.g-load { color: #166534; background: #dcfce7; }
+  .chn-kind.g-sens { color: #0f766e; background: #ccfbf1; }
+  .chn-kind.g-wire { color: #475569; background: #e2e8f0; }
+  :root[data-theme="dark"] .chn-kind.g-ctl { color: #93c5fd; background: #14233f; }
+  :root[data-theme="dark"] .chn-kind.g-pwr { color: #fbbf24; background: #2e2410; }
+  :root[data-theme="dark"] .chn-kind.g-load { color: #86efac; background: #122a20; }
+  :root[data-theme="dark"] .chn-kind.g-sens { color: #5eead4; background: #0f2a2a; }
+  :root[data-theme="dark"] .chn-kind.g-wire { color: #cbd5e1; background: #243349; }
+  .chn-titles { min-width: 0; }
+  .chn-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+  .chn-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+  .chn-tag { padding: 0 7px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; line-height: 20px; color: var(--ink); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+  .chn-dwg { display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+  .chn-dwg .icon { flex: 0 0 auto; }
+  .chn-lv { flex: 0 0 auto; padding: 0 9px; font-size: 12px; line-height: 20px; font-weight: 600; border-radius: var(--radius-pill); white-space: nowrap; }
+  .chn-lv.l-draw { color: #1e40af; background: #dbeafe; }
+  .chn-lv.l-wire { color: #166534; background: #dcfce7; }
+  .chn-lv.l-diff { color: #6b21a8; background: #f3e8ff; }
+  .chn-lv.l-infer { color: #92400e; background: #fef3c7; }
+  .chn-lv.l-unknown { color: #475569; background: #e2e8f0; }
+  :root[data-theme="dark"] .chn-lv.l-draw { color: #93c5fd; background: #14233f; }
+  :root[data-theme="dark"] .chn-lv.l-wire { color: #86efac; background: #122a20; }
+  :root[data-theme="dark"] .chn-lv.l-diff { color: #d8b4fe; background: #2a1a40; }
+  :root[data-theme="dark"] .chn-lv.l-infer { color: #fbbf24; background: #2e2410; }
+  :root[data-theme="dark"] .chn-lv.l-unknown { color: #cbd5e1; background: #243349; }
+  .chn-does { margin: 10px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--ink); }
+  body.skill-beginner .chn-does { font-size: 16px; }
+  body.skill-beginner .chn-check li { font-size: 15.5px; }
+
+  .chn-via { grid-column: 2; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 0 6px 4px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+  .chn-via .icon { flex: 0 0 auto; color: var(--accent-info); }
+  .chn-via span { padding: 1px 10px; background: var(--bg-soft); border: 1px dashed var(--line-strong); border-radius: var(--radius-pill); }
+
+  /* a window onto the drawing sheet / cabinet photo: the picture is scaled and shifted inside a clipped box, the orange frame marks the spot */
+  .chn-vis { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 520px)); gap: 10px 12px; margin-top: 12px; }
+  .chn-fig { margin: 0; min-width: 0; }
+  .chn-side { display: flex; flex-direction: column; align-self: start; gap: 10px; min-width: 0; }      /* with a single picture the notes sit beside it instead of leaving a gap */
+  .chn-side > .chn-note, .chn-side > .chn-check, .chn-side > .chn-det { margin-top: 0; }
+  .chn-win {
+    position: relative; display: block; width: 100%; padding: 0; margin: 0; overflow: hidden; font: inherit; color: inherit;
+    background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); cursor: zoom-in;
+  }
+  .chn-win.photo { background: #101820; }
+  .chn-win .chn-img, .chn-big .chn-img, .lightbox-scroll .chn-big .chn-img {
+    position: absolute; display: block; height: auto; max-width: none; max-height: none; object-fit: fill; cursor: inherit;
+    user-select: none; -webkit-user-drag: none; pointer-events: none;
+  }
+  .chn-hl {
+    position: absolute; box-sizing: border-box; border: 3px solid #f97316; border-radius: 5px; background: rgba(249, 115, 22, 0.14);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 0 12px rgba(249, 115, 22, 0.55); pointer-events: none;
+  }
+  .chn-win.is-broken::after, .chn-big.is-broken::after { content: 'ไม่มีรูป'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--ink-muted); }
+  .chn-zoom {
+    position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; font-size: 12px; color: #fff;
+    background: rgba(15, 31, 51, 0.78); border-radius: var(--radius-pill); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); pointer-events: none;
+  }
+  .chn-win:hover .chn-zoom, .chn-win:focus-visible .chn-zoom { opacity: 1; }
+  @media (pointer: coarse) { .chn-zoom { opacity: 1; } }
+  .chn-cap { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); min-width: 0; }
+  .chn-cap-k { flex: 0 0 auto; padding: 0 8px; font-size: 11.5px; font-weight: 700; line-height: 18px; color: #1e40af; background: #dbeafe; border-radius: var(--radius-pill); }
+  .chn-cap-k.photo { color: #166534; background: #dcfce7; }
+  :root[data-theme="dark"] .chn-cap-k { color: #93c5fd; background: #14233f; }
+  :root[data-theme="dark"] .chn-cap-k.photo { color: #86efac; background: #122a20; }
+  .chn-cap-t { min-width: 0; overflow-wrap: anywhere; }
+
+  .chn-note {
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 9px 12px; font-size: 13.5px; line-height: 1.6; color: var(--ink);
+    background: var(--tint-warn-bg); border: 1px solid var(--tint-warn-border); border-left: 3px solid var(--accent-warn); border-radius: var(--radius-sm);
+  }
+  .chn-note .icon { flex: 0 0 auto; margin-top: 3px; color: var(--accent-warn); }
+  .chn-note.is-info { background: var(--bg-soft); border-color: var(--line); border-left-color: var(--accent-info); }
+  .chn-note.is-info .icon { color: var(--accent-info); }
+  .chn-check { margin-top: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.6; background: var(--bg-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent-info); border-radius: var(--radius-sm); }
+  .chn-check .guide-sec-label { margin-bottom: 4px; }
+  .chn-check ul, .chn-det ul { margin: 0; padding-left: 20px; }
+  .chn-check li + li, .chn-det li + li { margin-top: 3px; }
+  .chn-det { margin-top: 10px; font-size: 14px; line-height: 1.6; }
+  .chn-det summary { display: inline-flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: 13.5px; font-weight: 600; color: var(--accent-ink); cursor: pointer; list-style: none; }
+  .chn-det summary::-webkit-details-marker { display: none; }
+  .chn-det summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0.6; transition: transform var(--t-fast) var(--ease-out); }
+  .chn-det[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .chn-det ul { margin-top: 4px; padding: 8px 12px 8px 30px; background: var(--bg-soft); border-radius: var(--radius-sm); }
+  .chn-det .chn-note { margin-top: 8px; }
+  .chn-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }
+  .chn-ref {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; font: inherit; font-size: 12.5px; line-height: 22px; text-align: left;
+    color: var(--accent-ink); background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer;
+  }
+  .chn-ref:hover { background: var(--brand-disraptor-pale); }
+  .chn-ref.is-chain { border-color: var(--accent-info); }
+  .chn-done {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 3px 12px 3px 10px; font-size: 13px; font-weight: 600; line-height: 22px;
+    color: var(--ink-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer; user-select: none;
+  }
+  .chn-done input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent-success); cursor: pointer; }
+  .chn-step.is-done .chn-done { color: #166534; background: #dcfce7; border-color: #86efac; }
+  :root[data-theme="dark"] .chn-step.is-done .chn-done { color: #86efac; background: #122a20; border-color: #1f5a3c; }
+
+  .chn-more-verify { margin-top: 14px; }
+  .chn-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding-top: 12px; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); border-top: 1px dashed var(--line-strong); }
+  .chn-key > span { display: inline-flex; align-items: center; gap: 8px; }
+  .chn-key-t { font-weight: 700; color: var(--ink); }
+
+  /* the window opened full-screen */
+  .lightbox-bar-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+  .lightbox-act {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font: inherit; font-size: 13px; line-height: 1.3; white-space: nowrap; color: #fff;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius-pill); cursor: pointer;
+  }
+  .lightbox-act:hover { background: rgba(255, 255, 255, 0.22); }
+  .lightbox-scroll.chn-scroll { align-content: center; gap: 4px; }
+  .lightbox-scroll.chn-scroll.is-large { display: block; }
+  .chn-big { position: relative; width: min(100%, var(--chn-fit, 1400px)); overflow: hidden; background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); cursor: zoom-in; }
+  .chn-big.photo { background: #101820; }
+  .chn-big.is-large { width: var(--chn-large, 1800px); max-width: none; margin: 0 auto; cursor: zoom-out; }
+  .chn-big-cap { max-width: min(100%, 900px); margin: 12px auto 0; font-size: 13.5px; line-height: 1.55; text-align: center; color: rgba(255, 255, 255, 0.82); }
+
+  @media (max-width: 720px) {
+    .chn-step { grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; }
+    .chn-num { width: 28px; height: 28px; margin-top: 14px; font-size: 13px; }
+    .chn-rail::after { top: 42px; }
+    .chn-card { padding: 12px; }
+    .chn-head { grid-template-columns: 38px minmax(0, 1fr); }
+    .chn-head > .chn-lv { grid-column: 2; justify-self: start; margin-top: 6px; }
+    .chn-vis { grid-template-columns: 1fr; }
+    .chn-done { margin-left: 0; }
+    .chn-flow { gap: 6px 0; padding: 8px; }
+    .chn-pill { max-width: 150px; }
+    .chn-lanes { flex-direction: column; }
+    .lightbox-act { padding: 6px 10px; font-size: 12.5px; }
+  }
+  @media print {
+    .chn-tabs, .chn-lanes, .chn-flow, .chn-key, .chn-acts, .chn-done, .chn-zoom, .chn-chips, .chn-progress { display: none !important; }
+    .chn-panel { display: none !important; }
+    .chn-panel.is-main, .chn-panel.is-active { display: block !important; }
+    .chn-lane { display: block !important; margin-bottom: 10pt; }
+    .chn-step, .chn-card { page-break-inside: avoid; break-inside: avoid; }
+    .chn-card { background: #fff !important; border-color: #999 !important; box-shadow: none !important; }
+    .chn-num, .chn-pill-k b { color: #fff !important; background: #000 !important; }
+    .chn-win, .chn-win.photo { background: #fff !important; border-color: #666 !important; }
+    .chn-hl { box-shadow: none !important; background: none !important; border-color: #000 !important; }
+    .chn-title, .chn-does, .chn-chain-title, .chn-lane-title, .chn-check li, .chn-note { color: #000 !important; }
+    .chn-lv, .chn-tag, .chn-kind, .chn-ribbon, .chn-dir, .chn-cap-k, .chn-role { color: #000 !important; background: #fff !important; border: 1px solid #333 !important; }
+    .chn-note, .chn-why, .chn-check, .chn-via span { background: #fff !important; border-color: #999 !important; }
+  }
+
+  /* ========= REPAIR FLOW (solution.flow): safety icons → where it is (real photos) → numbered steps made of icon, short title, facts, pictures ========= */
+  .flow-sec { margin-bottom: 28px; }
+  .flow-sec h3.flow-h { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .flow-sec h3.flow-h::before { display: none; }
+  .flow-sec h3.flow-h .icon { flex: 0 0 auto; color: var(--accent-info); }
+  .flow-safety { margin: 0 0 22px; padding: 14px 16px; background: var(--tint-warn-bg); border: 1px solid var(--tint-warn-border); border-left: 4px solid var(--accent-danger); border-radius: var(--radius); }
+  .flow-safety-t { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15.5px; color: #991b1b; }
+  :root[data-theme="dark"] .flow-safety-t { color: #fca5a5; }
+  .flow-safe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 8px; }
+  .flow-safe-i { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .flow-safe-ic { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; color: #b91c1c; background: #fee2e2; border-radius: 50%; }
+  :root[data-theme="dark"] .flow-safe-ic { color: #fca5a5; background: #3b1519; }
+  .flow-safe-more, .flow-more { font-size: 14px; line-height: 1.65; }
+  .flow-safe-more { margin-top: 10px; }
+  .flow-more { margin-top: 12px; }
+  .flow-safe-more summary, .flow-more summary {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: 13.5px; font-weight: 600; color: var(--accent-ink); cursor: pointer; list-style: none;
+  }
+  .flow-safe-more summary::-webkit-details-marker, .flow-more summary::-webkit-details-marker, .flow-fold > summary::-webkit-details-marker { display: none; }
+  .flow-safe-more summary::after, .flow-more summary::after, .flow-fold > summary::after {
+    content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0.6; transition: transform var(--t-fast) var(--ease-out);
+  }
+  .flow-safe-more[open] summary::after, .flow-more[open] summary::after, .flow-fold[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .flow-safe-more summary:focus-visible, .flow-more summary:focus-visible, .flow-fold > summary:focus-visible, .flow-tile.is-go:focus-visible, .flow-done:focus-within { outline: 3px solid var(--accent-info); outline-offset: 2px; }
+  .flow-safe-more p { margin: 6px 0 0; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+
+  .flow-where { margin: 0 0 24px; }
+  .flow-where .flow-h { margin-bottom: 10px; }
+  .flow-wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 440px)); gap: 10px 12px; margin-top: 12px; }
+  .flow-where .flow-wins { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 480px)); margin-top: 0; }
+  .flow-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .flow-progress { font-size: 13px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .flow-meter { height: 6px; margin: 8px 0 18px; overflow: hidden; background: var(--bg-soft); border-radius: var(--radius-pill); }
+  .flow-meter-fill { display: block; height: 100%; background: var(--accent-success); border-radius: var(--radius-pill); transition: width 0.25s var(--ease-out); }
+
+  .flow-steps { list-style: none; margin: 0; padding: 0; }
+  .flow-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; --fn: #d97706; --ft: #b45309; --ft-bg: #fef3c7; }
+  .flow-step.t-read { --fn: #2563eb; --ft: #1d4ed8; --ft-bg: #dbeafe; }
+  .flow-step.t-stop { --fn: #dc2626; --ft: #b91c1c; --ft-bg: #fee2e2; }
+  .flow-step.t-check { --fn: #d97706; --ft: #b45309; --ft-bg: #fef3c7; }
+  .flow-step.t-test { --fn: #16a34a; --ft: #166534; --ft-bg: #dcfce7; }
+  .flow-step.t-call { --fn: #64748b; --ft: #475569; --ft-bg: #e2e8f0; }
+  :root[data-theme="dark"] .flow-step.t-read { --ft: #93c5fd; --ft-bg: #14233f; }
+  :root[data-theme="dark"] .flow-step.t-stop { --ft: #fca5a5; --ft-bg: #3b1519; }
+  :root[data-theme="dark"] .flow-step.t-check { --ft: #fbbf24; --ft-bg: #2e2410; }
+  :root[data-theme="dark"] .flow-step.t-test { --ft: #86efac; --ft-bg: #122a20; }
+  :root[data-theme="dark"] .flow-step.t-call { --ft: #cbd5e1; --ft-bg: #243349; }
+  .flow-rail { grid-row: 1 / span 2; position: relative; display: flex; justify-content: center; }
+  .flow-rail::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--line-strong); }
+  .flow-step:first-child .flow-rail::before { top: 33px; }
+  .flow-step:last-child .flow-rail::before { bottom: auto; height: 33px; }
+  .flow-step:only-child .flow-rail::before { display: none; }
+  .flow-num {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 14px; font-size: 18px; font-weight: 800; color: #fff;
+    background: var(--fn); border-radius: 50%; box-shadow: 0 0 0 4px var(--bg-card); font-variant-numeric: tabular-nums;
+  }
+  .flow-ck { display: none; }
+  .flow-step.is-done .flow-n { display: none; }
+  .flow-step.is-done .flow-ck { display: grid; }
+  .flow-step.is-done .flow-num { background: var(--accent-success); }
+  .flow-card {
+    min-width: 0; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--fn); border-radius: var(--radius); box-shadow: var(--shadow-xs);
+  }
+  .flow-step.is-done .flow-card { background: var(--bg-soft); }
+  .flow-head { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; column-gap: 12px; }
+  .flow-ic { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ft); background: var(--ft-bg); border-radius: var(--radius); }
+  .flow-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+  .flow-hint { margin: 2px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); overflow-wrap: anywhere; }
+  body.skill-beginner .flow-hint { font-size: 15.5px; }
+  .flow-via { grid-column: 2; display: flex; align-items: center; min-height: 30px; padding-left: 4px; color: var(--ink-muted); }
+
+  .flow-tiles { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
+  .flow-tile {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 6px 12px 6px 8px; font: inherit; font-size: 14px; line-height: 1.45; text-align: left; color: var(--ink);
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  }
+  button.flow-tile { cursor: pointer; transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out); }
+  button.flow-tile:hover { background: var(--brand-disraptor-pale); border-color: var(--accent-info); }
+  .flow-tile-b { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .flow-tile-t { min-width: 0; overflow-wrap: anywhere; }
+  .flow-tile-ic { flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; color: var(--ft); background: var(--ft-bg); border-radius: 50%; }
+  .flow-tile-go { flex: 0 0 auto; display: inline-flex; color: var(--ink-muted); }
+  .flow-code {
+    flex: 0 0 auto; padding: 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; line-height: 24px; white-space: nowrap;
+    color: var(--ft); background: var(--ft-bg); border-radius: var(--radius-sm);
+  }
+  .flow-tile-li.has-thumb { flex: 1 1 190px; max-width: 300px; }
+  .flow-tile-li.has-thumb .flow-tile { flex-direction: column; align-items: stretch; height: 100%; padding: 8px; }
+  .flow-tile-li.has-thumb .flow-tile-b { flex: 0 0 auto; }
+  .flow-thumb { position: relative; display: block; width: 100%; overflow: hidden; background: #101820; border-radius: var(--radius-sm); }
+  .flow-thumb .chn-img { position: absolute; display: block; height: auto; max-width: none; max-height: none; object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .flow-thumb.is-broken::after { content: 'ไม่มีรูป'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #cbd5e1; }
+  .flow-thumb .chn-hl { border-width: 2px; }
+
+  .flow-orig { margin: 6px 0 0; padding: 10px 14px 10px 36px; background: var(--bg-soft); border-radius: var(--radius-sm); }
+  .flow-orig li + li { margin-top: 8px; }
+  .flow-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }
+  .flow-done {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 3px 12px 3px 10px; font-size: 13px; font-weight: 600; line-height: 22px;
+    color: var(--ink-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer; user-select: none;
+  }
+  .flow-done input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent-success); cursor: pointer; }
+  .flow-step.is-done .flow-done { color: #166534; background: #dcfce7; border-color: #86efac; }
+  :root[data-theme="dark"] .flow-step.is-done .flow-done { color: #86efac; background: #122a20; border-color: #1f5a3c; }
+
+  /* related problems / reference tables of a flow page: closed by default, the steps come first */
+  .flow-fold { margin: 0 0 12px; background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .flow-fold > summary { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 15px; line-height: 1.4; color: var(--ink); cursor: pointer; list-style: none; }
+  .flow-fold > summary .icon { flex: 0 0 auto; color: var(--accent-info); }
+  .flow-fold > summary::after { margin-left: auto; flex: 0 0 auto; }
+  .flow-fold-n { padding: 0 9px; font-size: 12px; font-weight: 600; line-height: 20px; color: var(--ink-soft); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-pill); white-space: nowrap; }
+  .flow-fold[open] > summary { border-bottom: 1px solid var(--line); }
+  .flow-fold > .section-block { margin: 0; padding: 14px 16px 16px; }
+  .flow-fold > .section-block > h3 { display: none; }
+
+  @media (max-width: 720px) {
+    .flow-step { grid-template-columns: 32px minmax(0, 1fr); column-gap: 8px; }
+    .flow-num { width: 32px; height: 32px; margin-top: 14px; font-size: 15px; }
+    .flow-step:first-child .flow-rail::before { top: 30px; }
+    .flow-step:last-child .flow-rail::before { height: 30px; }
+    .flow-card { padding: 12px; }
+    .flow-head { grid-template-columns: 42px minmax(0, 1fr); column-gap: 10px; }
+    .flow-ic { width: 42px; height: 42px; }
+    .flow-title { font-size: 16px; }
+    .flow-safe { grid-template-columns: 1fr; }
+    .flow-wins, .flow-where .flow-wins { grid-template-columns: 1fr; }
+    .flow-tile-li.has-thumb { flex: 1 1 100%; max-width: none; }
+    .flow-done { margin-left: 0; }
+    .flow-fold > summary { padding: 12px; }
+    .flow-fold > .section-block { padding: 12px; }
+  }
+  @media print {
+    .flow-meter, .flow-progress, .flow-acts, .flow-via, .flow-tile-go, .flow-fold-n { display: none !important; }
+    .flow-safety { background: #fff !important; border-color: #999 !important; border-left-color: #000 !important; }
+    .flow-safety-t, .flow-safe-i, .flow-title, .flow-hint, .flow-tile-t, .flow-orig li { color: #000 !important; }
+    .flow-safe-i, .flow-tile, .flow-card, .flow-fold, .flow-safe-more p { background: #fff !important; border-color: #999 !important; box-shadow: none !important; }
+    .flow-safe-ic, .flow-ic, .flow-tile-ic, .flow-code { color: #000 !important; background: #fff !important; border: 1px solid #333 !important; }
+    .flow-num { color: #fff !important; background: #000 !important; box-shadow: none !important; }
+    .flow-rail::before { background: #999 !important; }
+    .flow-step, .flow-card, .flow-safety { page-break-inside: avoid; break-inside: avoid; }
+    .flow-orig { background: #fff !important; }
+    .flow-more > summary, .flow-safe-more > summary, .flow-fold > summary::after, .flow-more > summary::after, .flow-safe-more > summary::after { display: none !important; }
+    .flow-fold > summary { border: 0 !important; font-weight: 700; }
+    .flow-wins { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ========= PROBLEM-SPECIFIC PHOTOS + FIELD NOTES on error pages (solution.visuals / solution.field) ========= */
+  .fld-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .fld-card {
+    margin: 0; display: flex; flex-direction: column; min-width: 0;
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .fld-card.wide { grid-column: 1 / -1; }
+  .fld-img {
+    position: relative; display: flex; justify-content: center; align-items: center; width: 100%; padding: 0; margin: 0;
+    font: inherit; background: #101820; border: 0; border-bottom: 1px solid var(--line); cursor: zoom-in;
+  }
+  .fld-img img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: contain; }
+  .fld-card.wide .fld-img img { max-height: 520px; }
+  .fld-img:focus-visible { outline: 3px solid var(--accent-info); outline-offset: -3px; }
+  .fld-zoom {
+    position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; font-size: 12px; color: #fff; background: rgba(15, 31, 51, 0.78); border-radius: var(--radius-pill);
+    opacity: 0; transition: opacity var(--t-fast) var(--ease-out); pointer-events: none;
+  }
+  .fld-img:hover .fld-zoom, .fld-img:focus-visible .fld-zoom { opacity: 1; }
+  @media (pointer: coarse) { .fld-zoom { opacity: 1; } }
+  .fld-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 14px 14px; }
+  .fld-role {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; font-size: 12px; font-weight: 700;
+    border: 1px solid currentColor; border-radius: var(--radius-pill); line-height: 1.6;
+  }
+  .fld-role.where { color: #1d4ed8; background: #eff6ff; }
+  .fld-role.check { color: #b45309; background: #fff7e6; }
+  .fld-role.fix   { color: #166534; background: #f0f7f3; }
+  :root[data-theme="dark"] .fld-role.where { color: #93c5fd; background: #14233f; }
+  :root[data-theme="dark"] .fld-role.check { color: #fbbf24; background: #2e2410; }
+  :root[data-theme="dark"] .fld-role.fix   { color: #86efac; background: #122a20; }
+  .fld-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .fld-cap { font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+
+  .fld-field .fld-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .fld-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 13px; font-weight: 600;
+    color: var(--ink); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-pill);
+  }
+  .fld-pill.stop { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+  .fld-pill.run  { color: #b45309; background: #fff7e6; border-color: var(--tint-warn-border); }
+  :root[data-theme="dark"] .fld-pill.stop { color: #fca5a5; background: #3a1616; border-color: #7f1d1d; }
+  :root[data-theme="dark"] .fld-pill.run  { color: #fbbf24; background: #2e2410; border-color: var(--tint-warn-border); }
+  .fld-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .fld-col { padding: 12px 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .fld-col ul { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .fld-col li + li { margin-top: 3px; }
+  .fld-field .guide-note { margin-top: 12px; }
+  .fld-alarms { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .fld-alarms .guide-sec-label { margin: 0 4px 0 0; }
+  .fld-field .guide-verify { margin-top: 12px; }
+  @media print {
+    .fld-card { page-break-inside: avoid; border-color: #999; }
+    .fld-img { background: #fff !important; }
+    .fld-img img { max-height: 240pt; }
+    .fld-role { color: #000 !important; background: #fff !important; border-color: #333 !important; }
+    .fld-title, .fld-cap, .fld-col ul { color: #000 !important; }
+    .fld-pill { color: #000 !important; background: #fff !important; border-color: #666 !important; }
+    .fld-col { background: #fff !important; border-color: #999 !important; }
   }
 </style>
 <script>
@@ -3428,6 +4367,11 @@ const ICONS = {
   wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>',
   sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
   zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   unlock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
   settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -3469,6 +4413,13 @@ const ICONS = {
   'life-buoy': '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>',
   'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
   'party': '<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.19 1.57-.4 3.5-2.31 4.78"/><path d="m13.41 10.59 5.66 5.66"/>',
+  power: '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
+  monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+  plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  thermometer: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
 };
 function icon(name, size) {
   const p = ICONS[name];
@@ -3569,18 +4520,119 @@ let viewState = {
   searchQuery: '',
   searchBrandFilter: 'all',  // all | qw | wag
   diagramId: null,
-  brandTab: 'cm'  // topics | diagrams (when in brand view at top level)
+  guideId: null,
+  figureId: null,
+  brandTab: 'topics'  // topics | top | Repair | CM | guides | spareparts | diagrams (brand view, top level)
 };
 
 /* ============== STORAGE ============== */
+// Every brand always has diagrams[] and guides[] (older data.json / backups predate them).
+function normalizeBrands(data) {
+  for (const b of (data && data.brands) || []) {
+    if (!Array.isArray(b.diagrams)) b.diagrams = [];
+    b.guides = normalizeGuides(b.guides);
+    if (b.chains !== undefined && !Array.isArray(b.chains)) delete b.chains;   // signal chains: shape is checked when they are drawn (see chainModel)
+  }
+  return data;
+}
+// guides[] has no admin editor (it is edited in data.json), so be strict about its shape: keep only object entries
+// and force the list-valued fields to arrays so one bad entry can never break rendering or search for the whole site.
+function normalizeGuides(guides) {
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  const strs = v => (Array.isArray(v) ? v : []).filter(x => typeof x === 'string');
+  return (Array.isArray(guides) ? guides : []).filter(isObj).map(g => {
+    g.figures = (Array.isArray(g.figures) ? g.figures : []).filter(isObj).map(fig => {
+      fig.legend = (Array.isArray(fig.legend) ? fig.legend : []).filter(isObj).map(l => {
+        // optional relay-map fields: box = [x, y, w, h] as 0..1 fractions of the photo, meta = short chips, refs = links to other pages
+        if (l.box !== undefined) {
+          const b = Array.isArray(l.box) ? l.box.map(Number) : [];
+          if (b.length === 4 && b.every(v => isFinite(v) && v >= 0 && v <= 1) && b[2] > 0 && b[3] > 0) l.box = b; else delete l.box;
+        }
+        if (l.meta !== undefined) l.meta = strs(l.meta);
+        if (l.refs !== undefined) l.refs = (Array.isArray(l.refs) ? l.refs : []).filter(r => isObj(r) && typeof r.guideId === 'string' && typeof r.label === 'string');
+        return l;
+      });
+      fig.notes = strs(fig.notes);
+      fig.needsVerification = strs(fig.needsVerification);
+      if (fig.nodeIds !== undefined) fig.nodeIds = strs(fig.nodeIds);
+      if (fig.partIds !== undefined) fig.partIds = strs(fig.partIds);
+      return fig;
+    });
+    return g;
+  });
+}
+// A data set that predates "guides" (old local edits, old backup) must not erase the ones we already have:
+// copy them in from `source` (data.json or the data currently loaded) before the set is saved or published.
+// A missing or empty list is treated as "predates guides". With force=true the guides always come from `source`
+// (data.json is the only place guides are edited, so a stale local snapshot must never be re-published over it).
+function adoptMissingGuides(target, source, force) {
+  for (const b of (target && target.brands) || []) {
+    if (!force && Array.isArray(b.guides) && b.guides.length) continue;
+    const src = ((source && source.brands) || []).find(x => x.id === b.id);
+    if (src && Array.isArray(src.guides) && src.guides.length) b.guides = JSON.parse(JSON.stringify(src.guides));
+  }
+  return target;
+}
+
+// Photos/notes from the training deck (solution.visuals / solution.field) and whole topics flagged fieldNode have no editor,
+// so data.json is their only source: a stale local snapshot must neither hide them nor re-publish the data without them.
+function adoptFieldContent(target, source) {
+  const srcBrands = (source && source.brands) || [];
+  for (const b of (target && target.brands) || []) {
+    const sb = srcBrands.find(x => x && x.id === b.id);
+    if (!sb) continue;
+    // signal chains (brand.chains + solution.chains) have no editor either: data.json is their only source
+    if (Array.isArray(sb.chains) && sb.chains.length) b.chains = JSON.parse(JSON.stringify(sb.chains)); else delete b.chains;
+    const srcById = {};
+    (function walk(list) { for (const n of Array.isArray(list) ? list : []) { if (n && n.id) srcById[n.id] = n; if (n) walk(n.children); } })(sb.nodes);
+    (function walk(list) {
+      for (const n of Array.isArray(list) ? list : []) {
+        if (!n || typeof n !== 'object') continue;
+        const src = srcById[n.id];
+        if (n.solution && typeof n.solution === 'object' && src && src.solution) {
+          if (src.solution.visuals) n.solution.visuals = JSON.parse(JSON.stringify(src.solution.visuals)); else delete n.solution.visuals;
+          if (src.solution.field) n.solution.field = JSON.parse(JSON.stringify(src.solution.field)); else delete n.solution.field;
+          if (src.solution.chains) n.solution.chains = JSON.parse(JSON.stringify(src.solution.chains)); else delete n.solution.chains;
+          if (src.solution.related) n.solution.related = JSON.parse(JSON.stringify(src.solution.related)); else delete n.solution.related;
+          if (src.solution.tables) n.solution.tables = JSON.parse(JSON.stringify(src.solution.tables)); else delete n.solution.tables;
+          if (src.solution.flow) n.solution.flow = JSON.parse(JSON.stringify(src.solution.flow)); else delete n.solution.flow;
+        }
+        walk(n.children);
+      }
+    })(b.nodes);
+    if (!Array.isArray(b.nodes)) b.nodes = [];
+    // pages flagged fieldNode exist only in data.json: put each one back (at any depth, after the sibling it follows) when a stale local snapshot lacks it
+    const have = new Set();
+    const collect = list => { for (const x of Array.isArray(list) ? list : []) { if (x && x.id) have.add(x.id); if (x) collect(x.children); } };
+    const find = (list, id) => { for (const x of Array.isArray(list) ? list : []) { if (!x) continue; if (x.id === id) return x; const r = find(x.children, id); if (r) return r; } return null; };
+    collect(b.nodes);
+    (function restore(list, parentId) {
+      const arr = Array.isArray(list) ? list : [];
+      arr.forEach((n, i) => {
+        if (!n || typeof n !== 'object') return;
+        if (n.fieldNode && n.id && !have.has(n.id)) {
+          const parent = parentId ? find(b.nodes, parentId) : null;
+          let sibs = b.nodes;
+          if (parent) sibs = Array.isArray(parent.children) ? parent.children : (parent.children = []);
+          const prev = arr[i - 1];
+          const at = prev ? sibs.findIndex(x => x && x.id === prev.id) : -1;
+          const copy = JSON.parse(JSON.stringify(n));
+          sibs.splice(at >= 0 ? at + 1 : (prev ? sibs.length : 0), 0, copy);
+          collect([copy]);
+        } else if (n.children) restore(n.children, n.id);
+      });
+    })(sb.nodes, null);
+  }
+  return target;
+}
+
 async function fetchRemoteData() {
   // Bust cache so admin sees latest right after publish
   const url = DATA_URL + '?v=' + Date.now();
   const resp = await fetch(url, { cache: 'no-store' });
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   const data = await resp.json();
-  for (const b of data.brands || []) { if (!b.diagrams) b.diagrams = []; }
-  return data;
+  return normalizeBrands(data);
 }
 
 function loadData() {
@@ -3590,11 +4642,13 @@ function loadData() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw && (dirty || !DATA_LOADED)) {
       const data = JSON.parse(raw);
-      for (const b of data.brands || []) { if (!b.diagrams) b.diagrams = []; }
-      return data;
+      if (!data || !Array.isArray(data.brands)) throw new Error('bad local data');
+      adoptMissingGuides(data, DEFAULT_DATA, DATA_LOADED);
+      adoptFieldContent(data, DEFAULT_DATA);
+      return normalizeBrands(data);
     }
   } catch (e) { console.error(e); }
-  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  return normalizeBrands(JSON.parse(JSON.stringify(DEFAULT_DATA)));
 }
 
 async function initData() {
@@ -3936,8 +4990,8 @@ function printSolution() {
   `;
   article.appendChild(printFooter);
 
-  // Trigger print
-  setTimeout(() => {
+  // Trigger print (after the signal-path pictures, which load lazily, are in)
+  Promise.resolve(chainsPrepareForPrint()).then(() => setTimeout(() => {
     window.print();
     // Clean up after print dialog
     setTimeout(() => {
@@ -3946,7 +5000,7 @@ function printSolution() {
       if (ph) ph.remove();
       if (pf) pf.remove();
     }, 500);
-  }, 100);
+  }, 100));
 }
 
 /* ============== HELPERS ============== */
@@ -4014,7 +5068,9 @@ const historyStack = [];
 
 function pushHistory() {
   // Snapshot current state before changing
-  historyStack.push(JSON.parse(JSON.stringify(viewState)));
+  const snap = JSON.parse(JSON.stringify(viewState));
+  snap.scrollY = Math.round(window.scrollY || 0);
+  historyStack.push(snap);
   if (historyStack.length > 50) historyStack.shift();
 }
 
@@ -4029,19 +5085,21 @@ function goBack() {
     document.getElementById('searchBox').classList.toggle('has-value', !!searchInput.value);
   }
   render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (prev.mode === 'guide' && prev.scrollY > 0) window.scrollTo({ top: prev.scrollY });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+  revealActiveBrandTab();
 }
 
 function navigateHome() {
   pushHistory();
-  viewState = { mode: 'home', brandId: null, path: [], searchQuery: '', searchBrandFilter: 'all', diagramId: null, brandTab: 'cm' };
+  viewState = { mode: 'home', brandId: null, path: [], searchQuery: '', searchBrandFilter: 'all', diagramId: null, guideId: null, figureId: null, brandTab: 'topics' };
   document.getElementById('searchInput').value = '';
   document.getElementById('searchBox').classList.remove('has-value');
   render();
 }
 function navigateBrand(brandId, path=[]) {
   pushHistory();
-  viewState = { mode: 'brand', brandId, path, searchQuery: '', searchBrandFilter: 'all', diagramId: null, brandTab: viewState.brandTab || 'cm' };
+  viewState = { mode: 'brand', brandId, path, searchQuery: '', searchBrandFilter: 'all', diagramId: null, guideId: null, figureId: null, brandTab: viewState.brandTab || 'topics' };
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4173,9 +5231,28 @@ function navigateBreadcrumb(level) {
 }
 function navigateDiagram(brandId, diagramId) {
   pushHistory();
-  viewState = { mode: 'diagram', brandId, path: [], searchQuery: '', searchBrandFilter: 'all', diagramId, brandTab: 'diagrams' };
+  viewState = { mode: 'diagram', brandId, path: [], searchQuery: '', searchBrandFilter: 'all', diagramId, guideId: null, figureId: null, brandTab: 'diagrams' };
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+// Open a machine-guide page ("รู้จักเครื่อง"); with figureId it scrolls to and highlights that figure.
+function navigateGuide(brandId, guideId, figureId) {
+  pushHistory();
+  viewState = { mode: 'guide', brandId, path: [], searchQuery: '', searchBrandFilter: 'all', diagramId: null, guideId, figureId: figureId || null, brandTab: guideTabOf(brandId, guideId) };
+  const si = document.getElementById('searchInput');
+  if (si) { si.value = ''; document.getElementById('searchBox').classList.remove('has-value'); }
+  render();
+  if (figureId) scrollToGuideFigure(figureId);
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function scrollToGuideFigure(figureId) {
+  requestAnimationFrame(() => {
+    const el = document.getElementById('fig-' + figureId);
+    if (!el) { window.scrollTo({ top: 0 }); return; }
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.add('is-target');
+    setTimeout(() => el.classList.remove('is-target'), 2400);
+  });
 }
 function navigateToNode(brandId, path) {
   pushHistory();
@@ -4185,6 +5262,9 @@ function navigateToNode(brandId, path) {
   viewState.mode = isSolutionNode(node) ? 'solution' : 'brand';
   viewState.brandId = brandId;
   viewState.path = path;
+  viewState.guideId = null;
+  viewState.figureId = null;
+  if (viewState.brandTab === 'guides') viewState.brandTab = 'topics';
   viewState.stepperIdx = 0;
   viewState.solutionViewMode = undefined;
   // Track recent solutions only
@@ -4200,6 +5280,12 @@ function navigateToNode(brandId, path) {
 function switchBrandTab(tab) {
   viewState.brandTab = tab;
   render();
+  revealActiveBrandTab();
+}
+function revealActiveBrandTab() {
+  const a = document.querySelector('.brand-tabs .brand-tab.active');
+  const box = a && a.parentElement;
+  if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2);
 }
 
 function setSearchBrandFilter(filter) {
@@ -4236,6 +5322,7 @@ function render() {
   if (viewState.mode === 'solution') return renderSolution(main);
   if (viewState.mode === 'brand') return renderBrand(main);
   if (viewState.mode === 'diagram') return renderDiagramView(main);
+  if (viewState.mode === 'guide') return renderGuideView(main);
 }
 
 function updateUnpublishedBanner() {
@@ -4293,6 +5380,8 @@ function renderHome(root) {
   const totalSolutions = countAllSolutions();
   const totalDiagrams = appData.brands.reduce((s, b) => s + (b.diagrams || []).length, 0);
   const totalBrands = appData.brands.length;
+  const totalGuideFigures = appData.brands.reduce((s, b) => s + machineGuides(b).reduce((n, g) => n + (g.figures || []).length, 0), 0);
+  const totalSchematicSheets = appData.brands.reduce((s, b) => s + schematicGuides(b).reduce((n, g) => n + (g.figures || []).length, 0), 0);
 
   root.innerHTML = `
     <section class="hero">
@@ -4302,11 +5391,13 @@ function renderHome(root) {
         <span>v${escapeHtml(branding.version || '1.0')} · อัพเดต ${formatThaiDate(branding.lastUpdated)}</span>
       </div>
       <h1>คู่มืองานซ่อม<span class="accent"> สำหรับช่างและพนักงาน</span></h1>
-      <p>เลือกแบรนด์เครื่องล้างรถเพื่อดูรายการ Error Code, ไดอะแกรมเครื่อง, และวิธีแก้ปัญหาแบบ Step-by-Step</p>
+      <p>เลือกแบรนด์เครื่องล้างรถเพื่อดูรายการ Error Code, ไดอะแกรมเครื่อง${totalGuideFigures ? ', รูปอธิบายชิ้นส่วนในเครื่อง' : ''} และวิธีแก้ปัญหาแบบ Step-by-Step</p>
       <div class="hero-stats">
         <span class="hero-stat">${icon('tag', 15)} <strong>${totalBrands}</strong> แบรนด์</span>
         <span class="hero-stat">${icon('wrench', 15)} <strong>${totalSolutions}</strong> วิธีแก้</span>
         <span class="hero-stat">${icon('map', 15)} <strong>${totalDiagrams}</strong> ไดอะแกรม</span>
+        ${totalGuideFigures ? `<span class="hero-stat">${icon('book-open', 15)} <strong>${totalGuideFigures}</strong> รูปอธิบายเครื่อง</span>` : ''}
+        ${totalSchematicSheets ? `<span class="hero-stat">${icon('zap', 15)} <strong>${totalSchematicSheets}</strong> แผ่นแบบวงจร</span>` : ''}
       </div>
     </section>
 
@@ -4323,6 +5414,8 @@ function renderHome(root) {
               <div><span class="num">${b.solutionCount}</span><span class="lbl">วิธีแก้</span></div>
               <div><span class="num">${(b.diagrams || []).length}</span><span class="lbl">ไดอะแกรม</span></div>
               <div><span class="num">${(b.diagrams || []).reduce((s, d) => s + (d.hotspots || []).length, 0)}</span><span class="lbl">Hotspot</span></div>
+              ${machineGuides(b).length ? `<div><span class="num">${machineGuides(b).length}</span><span class="lbl">รู้จักเครื่อง</span></div>` : ''}
+              ${schematicGuides(b).length ? `<div><span class="num">${schematicGuides(b).reduce((n, g) => n + (g.figures || []).length, 0)}</span><span class="lbl">แผ่นวงจร</span></div>` : ''}
             </div>
             <div class="brand-card-cta">เข้าดูคู่มือ <span class="cta-arrow">${icon('arrow-right', 16)}</span></div>
           </div>
@@ -4391,13 +5484,27 @@ function renderBrand(root) {
   if (!brand) return navigateHome();
 
   const isTopLevel = viewState.path.length === 0;
-  const hasDiagrams = brand.diagrams && brand.diagrams.length > 0;
+  const hasDiagrams = (brand.diagrams && brand.diagrams.length > 0) || schematicGuides(brand).length > 0;
   const hasSpareParts = brand.spareParts && brand.spareParts.length > 0;
+  const hasGuides = machineGuides(brand).length > 0;
 
-  // Default tab: 'topics' (show all)
-  if (isTopLevel && !viewState.brandTab) viewState.brandTab = 'topics';
+  // Default tab: 'topics' (show all). A remembered tab this brand does not offer falls back to it.
+  if (isTopLevel) {
+    const t = viewState.brandTab;
+    const available =
+      t === 'topics' ||
+      (t === 'top' && collectTopItems(brand).length > 0) ||
+      (t === 'guides' && hasGuides) ||
+      (t === 'diagrams' && hasDiagrams) ||
+      (t === 'spareparts' && hasSpareParts) ||
+      ((t === 'CM' || t === 'Repair') && countTaskTypes(brand)[t] > 0);
+    if (!available) viewState.brandTab = 'topics';
+  }
 
   // Special tab renders
+  if (isTopLevel && viewState.brandTab === 'guides' && hasGuides) {
+    return renderBrandGuides(root, brand);
+  }
   if (isTopLevel && viewState.brandTab === 'diagrams' && hasDiagrams) {
     return renderBrandDiagrams(root, brand);
   }
@@ -4644,8 +5751,9 @@ function renderBrandTabs(brand, currentTab) {
   const isTopLevel = viewState.path.length === 0;
   if (!isTopLevel) return '';
   const counts = countTaskTypes(brand);
-  const hasDiagrams = brand.diagrams && brand.diagrams.length > 0;
+  const hasDiagrams = (brand.diagrams && brand.diagrams.length > 0) || schematicGuides(brand).length > 0;
   const hasSpareParts = brand.spareParts && brand.spareParts.length > 0;
+  const hasGuides = machineGuides(brand).length > 0;
   const topItems = collectTopItems(brand);
   const hasTop = topItems.length > 0;
   const totalSolutions = countNodes(brand).solutionCount;
@@ -4667,13 +5775,17 @@ function renderBrandTabs(brand, currentTab) {
       <button class="brand-tab task-tab ${currentTab === 'CM' ? 'active' : ''}" data-task="CM" onclick="switchBrandTab('CM')">
         ${icon('settings', 16)} CM <span class="tab-count">${counts.CM}</span>
       </button>` : ''}
+      ${hasGuides ? `
+      <button class="brand-tab ${currentTab === 'guides' ? 'active' : ''}" onclick="switchBrandTab('guides')">
+        ${icon('book-open', 16)} รู้จักเครื่อง <span class="tab-count">${machineGuides(brand).length}</span>
+      </button>` : ''}
       ${hasSpareParts ? `
       <button class="brand-tab ${currentTab === 'spareparts' ? 'active' : ''}" onclick="switchBrandTab('spareparts')">
         ${icon('package', 16)} อะไหล่ <span class="tab-count">${brand.spareParts.length}</span>
       </button>` : ''}
       ${hasDiagrams ? `
       <button class="brand-tab ${currentTab === 'diagrams' ? 'active' : ''}" onclick="switchBrandTab('diagrams')">
-        ${icon('map', 16)} ไดอะแกรม <span class="tab-count">${brand.diagrams.length}</span>
+        ${icon('map', 16)} ไดอะแกรม <span class="tab-count">${(brand.diagrams || []).length + schematicGuides(brand).length}</span>
       </button>` : ''}
     </div>
   `;
@@ -4696,7 +5808,9 @@ function renderBrandSpareParts(root, brand) {
 
     ${parts.length === 0 ? renderEmpty('ยังไม่มีอะไหล่', 'เพิ่มข้อมูลอะไหล่ผ่าน Admin → ไดอะแกรม + อะไหล่') : `
       <div class="spare-parts-grid">
-        ${parts.map(p => `
+        ${parts.map(p => {
+          const locFigures = p.id ? guideFiguresFor(brand, 'partIds', p.id) : [];
+          return `
           <article class="spare-part-card">
             <div class="spare-part-header">
               <div class="spare-part-icon" style="background: ${brand.color};">${icon('package', 22)}</div>
@@ -4705,6 +5819,16 @@ function renderBrandSpareParts(root, brand) {
                 ${p.description ? `<p>${escapeHtml(p.description)}</p>` : ''}
               </div>
             </div>
+            ${p.image ? `
+              <figure class="spare-part-photo" tabindex="0" role="button" aria-label="ขยายรูป ${escapeHtml(p.title)}" onclick="openLightbox(this.querySelector('img').getAttribute('src'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+              </figure>` : ''}
+            ${locFigures.length ? `
+              <div class="spare-part-section">
+                <div class="spare-part-label">${icon('book-open', 14)} ตำแหน่งบนเครื่อง:</div>
+                ${renderLocationLinks(brand, locFigures)}
+              </div>
+            ` : ''}
             ${p.usedInErrors && p.usedInErrors.length ? `
               <div class="spare-part-section">
                 <div class="spare-part-label">${icon('map-pin', 14)} ใช้กับ Error Code:</div>
@@ -4726,9 +5850,10 @@ function renderBrandSpareParts(root, brand) {
                 <span style="color: var(--ink-muted); display:inline-flex; align-items:center; gap:4px;">${icon('clock', 13)} Lead Time:</span> <strong>${escapeHtml(p.leadTime)}</strong>
               </div>
             ` : ''}
-            ${p.note ? `<div class="warning-box" style="margin-top: 12px; font-size: 13px; display:flex; gap:8px; align-items:flex-start;"><strong style="display:inline-flex;">${icon('alert-triangle', 15)}</strong>${escapeHtml(p.note)}</div>` : ''}
+            ${p.note ? `<div class="warning-box" style="margin-top: 12px; font-size: 13px; display:flex; gap:8px; align-items:flex-start;"><strong style="display:inline-flex;">${icon('alert-triangle', 15)}</strong>${escapeHtml(String(p.note).replace(/^\s*⚠️?\s*/, ''))}</div>` : ''}
           </article>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     `}
   `;
@@ -4847,15 +5972,9 @@ function renderBrandDiagrams(root, brand) {
       <span class="current">ไดอะแกรม</span>
     </nav>
 
-    <div class="brand-tabs">
-      <button class="brand-tab" onclick="switchBrandTab('cm')">
-        ${icon('clipboard-list', 16)} CM <span class="tab-count">${countNodes(brand).solutionCount}</span>
-      </button>
-      <button class="brand-tab active" onclick="switchBrandTab('diagrams')">
-        ${icon('map', 16)} ไดอะแกรม <span class="tab-count">${brand.diagrams.length}</span>
-      </button>
-    </div>
+    ${renderBrandTabs(brand, 'diagrams')}
 
+    ${(brand.diagrams || []).length ? `
     <div class="level-header">
       <div class="level-header-left" style="--brand-color: ${brand.color};">
         <div class="level-tag"><span class="dot"></span> ${escapeHtml(brand.name)} · ไดอะแกรมเครื่อง</div>
@@ -4874,7 +5993,19 @@ function renderBrandDiagrams(root, brand) {
           </div>
         </div>
       `).join('')}
+    </div>` : ''}
+    ${schematicGuides(brand).length ? `
+    <div class="level-header schem-header">
+      <div class="level-header-left" style="--brand-color: ${brand.color};">
+        <div class="level-tag"><span class="dot"></span> ${escapeHtml(brand.name)} · ${icon('zap', 13)} แบบวงจรไฟฟ้า</div>
+        <h2>แบบวงจรไฟฟ้า</h2>
+        <p style="color: var(--ink-soft); margin-top: 6px; max-width: 700px;">แบบเดินสายไฟและวงจรควบคุมทุกแผ่น แยกเป็นหมวด — ใช้ไล่หาว่าสายและอุปกรณ์ตัวไหนต่อกับอะไร เมื่อ Error ชี้ไปที่เซ็นเซอร์ มอเตอร์ หรือวาล์ว</p>
+      </div>
     </div>
+    <div class="guide-grid" style="--brand-color: ${brand.color};">
+      ${renderGuideCards(brand, schematicGuides(brand))}
+    </div>
+    <p class="guide-credit">แหล่งที่มา: ${[...new Set(schematicGuides(brand).map(g => String(g.source || '').split(' · ')[0]).filter(Boolean))].map(escapeHtml).join(' · ')}</p>` : ''}
   `;
 }
 
@@ -4914,6 +6045,821 @@ function renderBreadcrumb(brand) {
 }
 
 /* ============== SOLUTION VIEW ============== */
+/* solution.visuals = photos/drawings that belong to ONE problem:
+     { id, image, thumb?, width?, height?, bg?, role: 'where'|'check'|'fix', title, caption }
+   solution.field = what experienced technicians report (from the training deck):
+     { source, frequency, machineState, alarmNames[], symptoms[], checkPoints[], causes[], fixes[], tips[], verify[] } */
+const VISUAL_ROLES = {
+  where: { label: 'ตำแหน่ง', icon: 'map', rank: 0 },
+  check: { label: 'จุดตรวจเช็ค', icon: 'search', rank: 1 },
+  fix:   { label: 'วิธีแก้', icon: 'wrench', rank: 2 }
+};
+// a value placed inside '...' within an inline onclick="..." attribute
+function jsArg(v) { return escapeHtml(String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
+function solutionVisuals(sol) {
+  const list = sol && Array.isArray(sol.visuals) ? sol.visuals : [];
+  const rank = v => (VISUAL_ROLES[v.role] || VISUAL_ROLES.check).rank;
+  return list.filter(v => v && typeof v === 'object' && typeof v.image === 'string' && v.image && v.id)
+    .map((v, i) => ({ v, i })).sort((a, b) => (rank(a.v) - rank(b.v)) || (a.i - b.i)).map(x => x.v);
+}
+function renderSolutionVisuals(brand, node) {
+  const list = solutionVisuals(node.solution);
+  if (!list.length) return '';
+  return `
+        <section class="section-block fld-visuals">
+          <h3>ดูภาพจุดที่เกิดปัญหา</h3>
+          <p class="section-hint">ภาพที่ใช้กับปัญหานี้โดยเฉพาะ — แตะรูปเพื่อขยายดูรายละเอียด</p>
+          <div class="fld-grid">
+            ${list.map(v => {
+              const role = VISUAL_ROLES[v.role] ? v.role : 'check';
+              const ri = VISUAL_ROLES[role];
+              const wide = /^#[0-9a-f]{3,8}$/i.test(v.bg || '');           // drawings (white background) get the full row
+              const fw = Number(v.width), fh = Number(v.height);
+              const dims = fw > 0 && fh > 0 ? ` width="${Math.round(fw)}" height="${Math.round(fh)}"` : '';
+              const src = wide ? v.image : (v.thumb || v.image);
+              return `
+            <figure class="fld-card${wide ? ' wide' : ''}">
+              <button type="button" class="fld-img"${figureBgStyle(v)} aria-label="ขยายรูป: ${escapeHtml(v.title || '')}" onclick="openVisualLightbox('${jsArg(brand.id)}', '${jsArg(node.id)}', '${jsArg(v.id)}')">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(v.title || '')}" loading="lazy"${dims} onerror="this.outerHTML='<div class=&quot;img-placeholder&quot;>ไม่มีรูป</div>'">
+                <span class="fld-zoom no-print">${icon('zoom-in', 14)} ขยาย</span>
+              </button>
+              <figcaption class="fld-body">
+                <span class="fld-role ${role}">${icon(ri.icon, 12)} ${ri.label}</span>
+                ${v.title ? `<strong class="fld-title">${escapeHtml(v.title)}</strong>` : ''}
+                ${v.caption ? `<span class="fld-cap">${escapeHtml(v.caption)}</span>` : ''}
+              </figcaption>
+            </figure>`;
+            }).join('')}
+          </div>
+        </section>`;
+}
+function renderFieldKnowledge(sol) {
+  const f = sol && sol.field && typeof sol.field === 'object' && !Array.isArray(sol.field) ? sol.field : null;
+  if (!f) return '';
+  const list = v => (Array.isArray(v) ? v : []).filter(x => typeof x === 'string' && x.trim());
+  const checks = list(f.checkPoints), causes = list(f.causes), fixes = list(f.fixes), tips = list(f.tips), verify = list(f.verify), alarms = list(f.alarmNames);
+  const state = typeof f.machineState === 'string' ? f.machineState.trim() : '';
+  const freq = typeof f.frequency === 'string' ? f.frequency.trim() : '';
+  if (!(checks.length || causes.length || fixes.length || tips.length || state || freq)) return '';
+  const col = (title, items, ic) => items.length ? `
+          <div class="fld-col">
+            <div class="guide-sec-label">${icon(ic, 14)} ${title}</div>
+            <ul>${items.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+          </div>` : '';
+  return `
+        <section class="section-block fld-field">
+          <h3>ข้อมูลจากช่างหน้างาน</h3>
+          <p class="section-hint">สรุปจาก${escapeHtml(f.source || 'คู่มืออบรมช่าง')} — เป็นประสบการณ์จากการซ่อมจริง ใช้ควบคู่กับขั้นตอนด้านล่าง</p>
+          <div class="fld-pills">
+            ${state ? `<span class="fld-pill ${/ไม่หยุด/.test(state) ? 'run' : 'stop'}">${icon('alert-triangle', 13)} สถานะเครื่อง: ${escapeHtml(state)}</span>` : ''}
+            ${freq ? `<span class="fld-pill">${icon('gauge', 13)} ความถี่ของปัญหา: ${escapeHtml(freq)}</span>` : ''}
+          </div>
+          <div class="fld-cols">
+            ${col('จุดตรวจเช็ค', checks, 'search')}
+            ${col('สาเหตุที่พบจริง', causes, 'info')}
+            ${col('วิธีแก้ที่ช่างใช้', fixes, 'wrench')}
+          </div>
+          ${tips.map(t => `<div class="guide-note">${icon('lightbulb', 15)}<span>${escapeHtml(t)}</span></div>`).join('')}
+          ${alarms.length ? `<div class="fld-alarms"><span class="guide-sec-label">${icon('tag', 13)} ชื่อ Alarm ในสไลด์</span>${alarms.map(a => `<span class="chip">${escapeHtml(a)}</span>`).join('')}</div>` : ''}
+          ${verify.length ? `
+          <details class="guide-verify no-print">
+            <summary>${icon('alert-triangle', 15)}<span><strong>ควรตรวจสอบหน้างาน</strong> · ${verify.length} ข้อ</span></summary>
+            <ul>${verify.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
+          </details>` : ''}
+        </section>`;
+}
+
+/* ============== SIGNAL CHAINS (brand.chains + node.solution.chains) ==============
+   One chain = the whole path of ONE signal, from where the command starts down to the device it ends in:
+     output  board → Q channel → relay KA → contactor KM → thermal FR → motor        (the board commands, the machine moves)
+     input   sensor → junction box → terminal strip → I channel → board               (the machine reports back)
+   brand.chains[] = { id, title, short, kind: 'out'|'in'|'safety'|'power', summary, needsVerification[],
+                      lanes: [{ id, label, hint, steps: [step] }] }          (a lane = one signal line: the command, a feedback line, ...)
+   step = { id, kind, title, tag, dwg, does, via, level, check[], note, refs: [{guideId, figureId, label}], chainRefs: [{chainId, label}],
+            fig + hl + view  → a window on a drawing sheet:  hl = the part to frame, view = the area to show  ([x, y, w, h] as 0..1 fractions of the picture)
+            photo: { fig, hl, view, label }  → the same window on a photo of the real cabinet }
+   node.solution.chains[] = { id, role: 'main'|'related', focus: [stepId, ...] (steps to check first for this error), why }
+   Like guides, chains have no admin editor: data.json is their only source (see adoptFieldContent). */
+const CHAIN_KINDS = {
+  board:     { icon: 'cpu',      label: 'บอร์ด',        g: 'ctl' },
+  io:        { icon: 'layers',   label: 'ช่อง IO',      g: 'ctl' },
+  relay:     { icon: 'zap',      label: 'รีเลย์',        g: 'pwr' },
+  contactor: { icon: 'zap',      label: 'คอนแทคเตอร์',  g: 'pwr' },
+  breaker:   { icon: 'zap',      label: 'เบรกเกอร์',    g: 'pwr' },
+  power:     { icon: 'zap',      label: 'ไฟเลี้ยง',      g: 'pwr' },
+  thermal:   { icon: 'flame',    label: 'โอเวอร์โหลด',  g: 'pwr' },
+  inverter:  { icon: 'activity', label: 'อินเวอร์เตอร์', g: 'pwr' },
+  safety:    { icon: 'lock',     label: 'ความปลอดภัย',  g: 'pwr' },
+  motor:     { icon: 'settings', label: 'มอเตอร์',       g: 'load' },
+  valve:     { icon: 'droplet',  label: 'วาล์ว',         g: 'load' },
+  pump:      { icon: 'droplet',  label: 'ปั๊ม',          g: 'load' },
+  sensor:    { icon: 'eye',      label: 'เซ็นเซอร์',     g: 'sens' },
+  switch:    { icon: 'hand',     label: 'สวิตช์',        g: 'sens' },
+  junction:  { icon: 'package',  label: 'กล่องต่อสาย',   g: 'wire' },
+  terminal:  { icon: 'link',     label: 'เทอร์มินอล',    g: 'wire' },
+  network:   { icon: 'link',     label: 'สายสื่อสาร',    g: 'wire' },
+  ref:       { icon: 'map',      label: 'อ้างอิง',       g: 'wire' }
+};
+const CHAIN_LEVELS = {
+  draw:    { label: 'ตามแบบ A5UL',        hint: 'อ่านจากแบบวงจร A5UL ซึ่งเป็นแบบอ้างอิงของเครื่องรุ่นนี้' },
+  wire:    { label: 'ตรงกับป้ายหน้างาน',  hint: 'เทียบกับรูปตู้ WAG จริงแล้ว ชื่อและเลขตรงกับแบบ' },
+  diff:    { label: 'แบบ ≠ ตู้จริง',       hint: 'เลขหรืออุปกรณ์ในแบบ A5UL ไม่ตรงกับตู้ WAG ที่ถ่ายรูปไว้ — ให้ยึดป้ายและเลขสายในตู้' },
+  infer:   { label: 'อนุมาน · ควรตรวจ',   hint: 'ไม่มีวาดในแบบ สรุปจากหลักการทำงานและรูปตู้ — ต้องยืนยันที่หน้างาน' },
+  unknown: { label: 'ยังไม่ทราบ',          hint: 'ไม่พบข้อมูลยืนยันในเอกสารที่มี' }
+};
+const CHAIN_DIR = {
+  out: 'สั่งงานจากบอร์ด → อุปกรณ์ทำงาน',
+  in: 'สัญญาณจากเซ็นเซอร์ → เข้าบอร์ด',
+  safety: 'วงจรความปลอดภัย (E-Stop)',
+  power: 'ไฟเลี้ยงของระบบ'
+};
+const chainUI = {};     // nodeId → { chain, lane: { chainId: laneId }, done: { 'chain|lane|step': true } } — lives until the page is reloaded
+function chainState(nodeId) { return chainUI[nodeId] || (chainUI[nodeId] = { chain: '', lane: {}, done: {} }); }
+const chainKey = (cid, lid, sid) => cid + '|' + lid + '|' + sid;
+const chainDomId = (cid, lid, sid) => 'chn-' + cid + '-' + lid + '-' + sid;
+
+// brand.chains is data.json-only content, so it is checked here (once per data set) instead of being trusted: a bad entry is skipped, never thrown on
+const chainModelCache = new WeakMap();
+function chainModel(brand) {
+  const raw = brand && Array.isArray(brand.chains) ? brand.chains : null;
+  if (!raw) return null;
+  let m = chainModelCache.get(raw);
+  if (!m) { m = buildChainModel(raw); chainModelCache.set(raw, m); }
+  return m;
+}
+function buildChainModel(raw) {
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  const str = v => (typeof v === 'string' ? v : '');
+  const strs = v => (Array.isArray(v) ? v : []).filter(x => typeof x === 'string' && x.trim());
+  const box = v => { const b = Array.isArray(v) ? v.map(Number) : []; return b.length === 4 && b.every(n => isFinite(n) && n >= 0 && n <= 1) && b[2] > 0 && b[3] > 0 ? b : null; };
+  const win = o => { if (!isObj(o) || typeof o.fig !== 'string' || !o.fig) return null; const hl = box(o.hl), view = box(o.view); return hl && view ? { fig: o.fig, hl, view } : null; };
+  const byId = new Map();
+  for (const c of raw) {
+    if (!isObj(c) || typeof c.id !== 'string' || !c.id || byId.has(c.id)) continue;
+    const lanes = [];
+    for (const l of Array.isArray(c.lanes) ? c.lanes : []) {
+      if (!isObj(l) || typeof l.id !== 'string' || !l.id) continue;
+      const steps = [];
+      for (const s of Array.isArray(l.steps) ? l.steps : []) {
+        if (!isObj(s) || typeof s.id !== 'string' || !s.id) continue;
+        const p = win(s.photo);
+        steps.push({
+          id: s.id, kind: CHAIN_KINDS[s.kind] ? s.kind : 'ref', title: str(s.title), tag: str(s.tag), dwg: str(s.dwg), does: str(s.does), via: str(s.via), note: str(s.note),
+          level: CHAIN_LEVELS[s.level] ? s.level : '', check: strs(s.check),
+          refs: (Array.isArray(s.refs) ? s.refs : []).filter(r => isObj(r) && typeof r.guideId === 'string' && typeof r.label === 'string'),
+          chainRefs: (Array.isArray(s.chainRefs) ? s.chainRefs : []).filter(r => isObj(r) && typeof r.chainId === 'string' && typeof r.label === 'string'),
+          sch: win(s), photo: p ? { fig: p.fig, hl: p.hl, view: p.view, label: str(s.photo.label) } : null
+        });
+      }
+      if (steps.length) lanes.push({ id: l.id, label: str(l.label), hint: str(l.hint), steps });
+    }
+    if (lanes.length) byId.set(c.id, { id: c.id, title: str(c.title), short: str(c.short) || str(c.title), kind: str(c.kind), summary: str(c.summary), lanes, verify: strs(c.needsVerification) });
+  }
+  return { byId };
+}
+// every picture of the brand by figure id → { guide, fig }
+function chainFigIndex(brand) {
+  const m = new Map();
+  for (const g of (brand && Array.isArray(brand.guides) ? brand.guides : [])) {
+    for (const f of (g && Array.isArray(g.figures) ? g.figures : [])) if (f && f.id && f.image && !m.has(f.id)) m.set(f.id, { guide: g, fig: f });
+  }
+  return m;
+}
+// how to place a picture inside its window: the picture is made 1/view-width times wider than the box and shifted so that `view` is what shows
+function chainWinGeom(fig, w) {
+  const W = Number(fig.width) > 0 ? Number(fig.width) : 1600, H = Number(fig.height) > 0 ? Number(fig.height) : 1200;
+  const [vx, vy, vw, vh] = w.view, [hx, hy, hw, hh] = w.hl;
+  const p = n => (Math.round(n * 10000) / 100) + '%';
+  return {
+    ar: ((vw * W) / (vh * H)).toFixed(4),
+    img: `left:${p(-vx / vw)};top:${p(-vy / vh)};width:${p(1 / vw)}`,
+    box: `left:${p((hx - vx) / vw)};top:${p((hy - vy) / vh)};width:${p(hw / vw)};height:${p(hh / vh)}`,
+    px: Math.round(vw * W)
+  };
+}
+function chainPillLabel(s) {
+  if (s.kind === 'io') return /^\s*Q/i.test(s.tag) ? 'ช่อง Q' : /^\s*(I|AI|AM)/i.test(s.tag) ? 'ช่อง I' : 'ช่อง IO';
+  return (CHAIN_KINDS[s.kind] || CHAIN_KINDS.ref).label;
+}
+// one picture window (a real photo or a drawing) with its caption: shared by the signal paths and the repair flow
+function winFigureHtml(F, w, which, title, onclick, cap) {
+  const g = chainWinGeom(F.fig, w);
+  const esc = escapeHtml;
+  const kindLabel = which === 'photo' ? 'ตู้จริง' : 'แบบวงจร';
+  return `
+              <figure class="chn-fig">
+                <button type="button" class="chn-win ${which === 'photo' ? 'photo' : 'sch'}" style="aspect-ratio:${g.ar}" aria-label="ขยายภาพ${kindLabel}: ${esc(title)}" onclick="${onclick}">
+                  <img class="chn-img" src="${esc(F.fig.image)}" alt="${kindLabel}: ${esc(title)}" style="${g.img}" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('is-broken')">
+                  <span class="chn-hl" style="${g.box}"></span>
+                  <span class="chn-zoom no-print">${icon('zoom-in', 13)} ขยาย</span>
+                </button>
+                <figcaption class="chn-cap"><span class="chn-cap-k ${which === 'photo' ? 'photo' : ''}">${kindLabel}</span><span class="chn-cap-t">${esc(cap)}</span></figcaption>
+              </figure>`;
+}
+function chainWinFigure(ctx, it, laneId, s, which) {
+  const w = which === 'photo' ? s.photo : s.sch;
+  const F = w && ctx.figs.get(w.fig);
+  if (!F) return '';
+  const cap = which === 'photo' ? (s.photo.label || F.fig.title || '') : (F.fig.title || '');
+  return winFigureHtml(F, w, which, s.title, `chainOpenWin('${jsArg(ctx.brand.id)}', '${jsArg(it.c.id)}', '${jsArg(laneId)}', '${jsArg(s.id)}', '${which}')`, cap);
+}
+function renderChainStep(ctx, it, lane, s, i, next, everyFocus) {
+  const esc = escapeHtml;
+  const cid = it.c.id;
+  const relevant = it.focus.has(s.id);                                 // one of the steps to check for this error
+  const focus = relevant && !everyFocus;                               // ... and worth a mark only when it is not simply every step of the lane
+  const done = !!ctx.st.done[chainKey(cid, lane.id, s.id)];
+  const K = CHAIN_KINDS[s.kind] || CHAIN_KINDS.ref;
+  const lv = s.level ? CHAIN_LEVELS[s.level] : null;
+  if (lv) ctx.levels.add(s.level);
+  const winSch = chainWinFigure(ctx, it, lane.id, s, 'sch'), winPhoto = chainWinFigure(ctx, it, lane.id, s, 'photo');
+  const winN = (winSch ? 1 : 0) + (winPhoto ? 1 : 0);
+  const warn = s.level === 'diff' || s.level === 'infer' || s.level === 'unknown';
+  const showNote = !!s.note && (relevant || warn);                        // a note that says "the drawing and the cabinet disagree" must never be hidden
+  const noteHtml = s.note ? `<div class="chn-note${warn ? '' : ' is-info'}">${icon(warn ? 'alert-triangle' : 'info', 15)}<span>${esc(s.note)}</span></div>` : '';
+  const checkItems = s.check.map(t => `<li>${esc(t)}</li>`).join('');
+  let body = showNote ? noteHtml : '';
+  if (relevant && s.check.length) {
+    body += `<div class="chn-check"><div class="guide-sec-label">${icon('search', 14)} เช็คที่จุดนี้</div><ul>${checkItems}</ul></div>`;
+  } else if (s.check.length || (s.note && !showNote)) {
+    body += `<details class="chn-det"><summary>${icon(s.check.length ? 'search' : 'info', 14)}<span>${s.check.length ? 'วิธีเช็คจุดนี้' : 'หมายเหตุ'}${s.check.length && s.note && !showNote ? ' + หมายเหตุ' : ''}</span></summary>${s.check.length ? `<ul>${checkItems}</ul>` : ''}${s.note && !showNote ? noteHtml : ''}</details>`;
+  }
+  const refs = s.refs.map(r => `<button type="button" class="chn-ref" onclick="navigateGuide('${jsArg(ctx.brand.id)}', '${jsArg(r.guideId)}'${r.figureId ? `, '${jsArg(r.figureId)}'` : ''})">${esc(r.label)}${icon('arrow-right', 12)}</button>`).join('');
+  const crefs = s.chainRefs.filter(r => ctx.model.byId.has(r.chainId)).map(r => `<button type="button" class="chn-ref is-chain" onclick="chainPickChain('${jsArg(ctx.node.id)}', '${jsArg(r.chainId)}', true)">${icon('arrow-right', 12)} ดูเส้นทาง: ${esc(r.label)}</button>`).join('');
+  const domId = chainDomId(cid, lane.id, s.id);
+  return `
+          <li class="chn-step${s.level ? ' l-' + s.level : ''}${focus ? ' is-focus' : ''}${done ? ' is-done' : ''}" id="${esc(domId)}">
+            <div class="chn-rail" aria-hidden="true"><span class="chn-num"><span class="chn-n">${i + 1}</span><span class="chn-ck">${icon('check', 18)}</span></span></div>
+            <div class="chn-card">
+              ${focus ? `<div class="chn-ribbon">${icon('alert-triangle', 13)} เกี่ยวกับ error นี้ — เช็คจุดนี้ก่อน</div>` : ''}
+              <div class="chn-head">
+                <span class="chn-kind g-${K.g}" title="${esc(K.label)}">${icon(K.icon, 20)}</span>
+                <div class="chn-titles">
+                  <h5 class="chn-title">${esc(s.title)}</h5>
+                  ${s.tag || s.dwg ? `<div class="chn-sub">${s.tag ? `<span class="chn-tag">${esc(s.tag)}</span>` : ''}${s.dwg ? `<span class="chn-dwg" title="ตำแหน่งในแบบวงจร">${icon('map-pin', 12)}${esc(s.dwg)}</span>` : ''}</div>` : ''}
+                </div>
+                ${lv ? `<span class="chn-lv l-${s.level}" title="${esc(lv.hint)}">${esc(lv.label)}</span>` : ''}
+              </div>
+              ${s.does ? `<p class="chn-does">${esc(s.does)}</p>` : ''}
+              ${winN ? `<div class="chn-vis">${winSch}${winPhoto}${winN === 1 && body ? `
+                <div class="chn-side">${body}</div>` : ''}
+              </div>` : ''}
+              ${winN === 1 && body ? '' : body}
+              <div class="chn-acts no-print">
+                ${refs}${crefs}
+                <label class="chn-done"><input type="checkbox"${done ? ' checked' : ''} onchange="chainToggleDone(this, '${jsArg(ctx.node.id)}', '${jsArg(cid)}', '${jsArg(lane.id)}', '${jsArg(s.id)}')"> ตรวจแล้ว</label>
+              </div>
+            </div>
+            ${next ? `<div class="chn-via">${icon('arrow-down', 15)}${s.via ? `<span>${esc(s.via)}</span>` : ''}</div>` : ''}
+          </li>`;
+}
+function renderChainLane(ctx, it, lane, active) {
+  const esc = escapeHtml;
+  const cid = it.c.id;
+  const doneN = lane.steps.filter(s => ctx.st.done[chainKey(cid, lane.id, s.id)]).length;
+  const everyFocus = lane.steps.length > 1 && lane.steps.every(s => it.focus.has(s.id));
+  const pills = lane.steps.map((s, i) => {
+    const K = CHAIN_KINDS[s.kind] || CHAIN_KINDS.ref;
+    const domId = chainDomId(cid, lane.id, s.id);
+    const pill = `<li><button type="button" class="chn-pill${it.focus.has(s.id) && !everyFocus ? ' is-focus' : ''}${ctx.st.done[chainKey(cid, lane.id, s.id)] ? ' is-done' : ''}" data-step="${esc(domId)}" title="${esc(s.title)}" onclick="chainJump('${jsArg(domId)}')"><span class="chn-pill-k"><b>${i + 1}</b>${icon(K.icon, 13)}${esc(chainPillLabel(s))}</span>${s.tag ? `<small>${esc(s.tag)}</small>` : ''}</button></li>`;
+    return (i ? `<li class="chn-flow-sep" aria-hidden="true">${icon('arrow-right', 15)}</li>` : '') + pill;
+  }).join('');
+  return `
+        <div class="chn-lane${active ? ' is-active' : ''}" data-lane="${esc(lane.id)}">
+          <div class="chn-lane-head">
+            <strong class="chn-lane-title">${esc(lane.label)}</strong>
+            ${lane.hint ? `<span class="chn-lane-hint">${esc(lane.hint)}</span>` : ''}
+            <span class="chn-progress no-print" data-progress>ตรวจแล้ว <b>${doneN}</b>/${lane.steps.length}</span>
+          </div>
+          <ol class="chn-flow no-print" aria-label="ภาพรวมเส้นทาง">${pills}</ol>
+          <ol class="chn-steps">${lane.steps.map((s, i) => renderChainStep(ctx, it, lane, s, i, i < lane.steps.length - 1, everyFocus)).join('')}
+          </ol>
+        </div>`;
+}
+function renderChainPanel(ctx, it) {
+  const esc = escapeHtml;
+  const c = it.c, st = ctx.st;
+  let laneId = st.lane[c.id];
+  if (!c.lanes.some(l => l.id === laneId)) {                          // open on the lane that holds the first step to check for this error
+    laneId = (c.lanes.find(l => l.steps.some(s => it.focus.has(s.id))) || c.lanes[0]).id;
+    st.lane[c.id] = laneId;
+  }
+  const focusSteps = [];
+  for (const l of c.lanes) l.steps.forEach((s, idx) => { if (it.focus.has(s.id)) focusSteps.push({ l, s, n: idx + 1 }); });
+  const allFocus = focusSteps.length > 1 && focusSteps.length === c.lanes.reduce((a, l) => a + l.steps.length, 0);
+  const chipBtn = f => `<button type="button" class="chn-chip" onclick="chainGoStep('${jsArg(ctx.node.id)}', '${jsArg(c.id)}', '${jsArg(f.l.id)}', '${jsArg(f.s.id)}')"><b>${f.n}</b>${esc(chainPillLabel(f.s))}${f.s.tag ? ` · ${esc(f.s.tag)}` : ''}</button>`;
+  // a chain with several lanes numbers its steps per lane, so the shortcuts are grouped by lane
+  const chipsMulti = `<div class="chn-chipgroup no-print"><span class="chn-chips-k">จุดที่ควรเช็คก่อน:</span>${c.lanes.filter(l => focusSteps.some(f => f.l === l)).map(l => `<div class="chn-chips"><span class="chn-chips-lane">${esc(l.label)}</span>${focusSteps.filter(f => f.l === l).slice(0, 8).map(chipBtn).join('')}</div>`).join('')}</div>`;
+  const why = it.why || focusSteps.length ? `
+      <div class="chn-why">
+        ${icon('alert-triangle', 17)}
+        <div class="chn-why-body">
+          ${it.why ? `<div><strong>${it.role === 'main' ? 'ทำไมต้องดูเส้นทางนี้' : 'เกี่ยวข้องอย่างไร'}:</strong> ${esc(it.why)}</div>` : ''}
+          ${allFocus ? `<div>ทุกจุดในเส้นทางนี้เกี่ยวข้องกับ error นี้ — ไล่เช็คทีละจุดตามลำดับ</div>` : c.lanes.length > 1 && focusSteps.length ? chipsMulti : focusSteps.length ? `<div class="chn-chips no-print"><span class="chn-chips-k">จุดที่ควรเช็คก่อน:</span>${focusSteps.slice(0, 8).map(f => `<button type="button" class="chn-chip" onclick="chainGoStep('${jsArg(ctx.node.id)}', '${jsArg(c.id)}', '${jsArg(f.l.id)}', '${jsArg(f.s.id)}')"><b>${f.n}</b>${esc(chainPillLabel(f.s))}${f.s.tag ? ` · ${esc(f.s.tag)}` : ''}</button>`).join('')}</div>` : ''}
+        </div>
+      </div>` : '';
+  const laneTabs = c.lanes.length > 1 ? `
+      <div class="chn-lanes no-print" role="tablist" aria-label="เส้นทางย่อยของ ${esc(c.short)}" onkeydown="chainTabKey(event)">
+        ${c.lanes.map(l => `<button type="button" role="tab" class="chn-lane-tab${l.id === laneId ? ' is-active' : ''}" data-lane="${esc(l.id)}" aria-selected="${l.id === laneId}" tabindex="${l.id === laneId ? 0 : -1}" onclick="chainPickLane('${jsArg(ctx.node.id)}', '${jsArg(c.id)}', '${jsArg(l.id)}')">${esc(l.label)}</button>`).join('')}
+      </div>` : '';
+  return `
+    <div class="chn-panel${c.id === st.chain ? ' is-active' : ''}${it.role === 'main' ? ' is-main' : ''}" data-chain="${esc(c.id)}" id="chn-panel-${esc(c.id)}"${ctx.multi ? ' role="tabpanel"' : ''}>
+      <div class="chn-chain-head">
+        ${CHAIN_DIR[c.kind] ? `<span class="chn-dir">${icon('arrow-right', 13)} ${esc(CHAIN_DIR[c.kind])}</span>` : ''}
+        <h4 class="chn-chain-title">${esc(c.title)}</h4>
+        ${c.summary ? `<p class="chn-summary">${esc(c.summary)}</p>` : ''}
+      </div>
+      ${why}
+      ${laneTabs}
+      ${c.lanes.map(l => renderChainLane(ctx, it, l, l.id === laneId)).join('')}
+      ${c.verify.length ? `
+      <details class="guide-verify chn-more-verify no-print">
+        <summary>${icon('alert-triangle', 15)}<span><strong>ต้องยืนยันที่ตู้จริง</strong> · ${c.verify.length} ข้อ</span></summary>
+        <ul>${c.verify.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+      </details>` : ''}
+    </div>`;
+}
+function renderSolutionChains(brand, node) {
+  try { return renderSolutionChainsInner(brand, node); } catch (e) { console.error('signal chains', e); return ''; }
+}
+function renderSolutionChainsInner(brand, node) {
+  const esc = escapeHtml;
+  const maps = node && node.solution && Array.isArray(node.solution.chains) ? node.solution.chains : [];
+  const model = maps.length ? chainModel(brand) : null;
+  if (!model) return '';
+  const items = [], seen = new Set();
+  const add = (c, role, focus, why) => { if (c && !seen.has(c.id)) { seen.add(c.id); items.push({ c, role, focus: new Set(focus), why }); } };
+  for (const m of maps) {
+    if (m && typeof m === 'object' && typeof m.id === 'string') add(model.byId.get(m.id), m.role === 'related' ? 'related' : 'main', Array.isArray(m.focus) ? m.focus.filter(x => typeof x === 'string') : [], typeof m.why === 'string' ? m.why : '');
+  }
+  for (const it of items.slice()) {                                   // a step may point at another chain ("check the wheel sensors too"): give the link a tab to land on
+    for (const l of it.c.lanes) for (const s of l.steps) for (const r of s.chainRefs) add(model.byId.get(r.chainId), 'related', [], `อ้างถึงจากขั้น “${s.title}”`);
+  }
+  if (!items.length) return '';
+  items.sort((a, b) => (a.role === 'main' ? 0 : 1) - (b.role === 'main' ? 0 : 1));
+  const st = chainState(node.id);
+  if (!items.some(it => it.c.id === st.chain)) st.chain = items[0].c.id;
+  const ctx = { brand, node, model, st, figs: chainFigIndex(brand), levels: new Set(), multi: items.length > 1 };
+  const panels = items.map(it => renderChainPanel(ctx, it)).join('');
+  const tabs = ctx.multi ? `
+      <div class="chn-tabs no-print" role="tablist" aria-label="เส้นทางสัญญาณที่เกี่ยวข้องกับ error นี้" onkeydown="chainTabKey(event)">
+        ${items.map(it => `<button type="button" role="tab" class="chn-tab${it.c.id === st.chain ? ' is-active' : ''}" data-chain="${esc(it.c.id)}" aria-selected="${it.c.id === st.chain}" aria-controls="chn-panel-${esc(it.c.id)}" tabindex="${it.c.id === st.chain ? 0 : -1}" onclick="chainPickChain('${jsArg(node.id)}', '${jsArg(it.c.id)}')"><span>${esc(it.c.short)}</span><span class="chn-role">${it.role === 'main' ? 'หลัก' : 'เกี่ยวข้อง'}</span></button>`).join('')}
+      </div>` : '';
+  const keys = Object.keys(CHAIN_LEVELS).filter(k => ctx.levels.has(k));
+  const key = keys.length ? `
+      <div class="chn-key no-print"><span class="chn-key-t">ความมั่นใจของข้อมูลแต่ละจุด:</span>${keys.map(k => `<span><span class="chn-lv l-${k}">${esc(CHAIN_LEVELS[k].label)}</span>${esc(CHAIN_LEVELS[k].hint)}</span>`).join('')}</div>` : '';
+  return `
+        <section class="section-block chn-sec" id="chainSection">
+          <h3>เส้นทางสัญญาณ — ไล่จากต้นทางถึงปลายทาง</h3>
+          <p class="section-hint">ไล่ทีละจุดตามแบบวงจร ตั้งแต่ต้นทางที่สั่งงาน (หรือที่เซ็นเซอร์ส่งสัญญาณ) ไปจนถึงปลายทาง · กรอบสีส้มในรูปคือตำแหน่งของจุดนั้น แตะรูปเพื่อขยาย · ป้ายสีส้ม “เกี่ยวกับ error นี้” คือจุดที่ควรเช็คก่อน</p>
+          ${tabs}${panels}${key}
+        </section>`;
+}
+function chainPickChain(nodeId, chainId, scrollTo) {
+  const sec = document.getElementById('chainSection');
+  if (!sec) return;
+  chainState(nodeId).chain = chainId;
+  sec.querySelectorAll('.chn-tab').forEach(b => { const on = b.dataset.chain === chainId; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+  sec.querySelectorAll('.chn-panel').forEach(p => p.classList.toggle('is-active', p.dataset.chain === chainId));
+  if (scrollTo) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function chainPickLane(nodeId, chainId, laneId) {
+  const sec = document.getElementById('chainSection');
+  const panel = sec && [...sec.querySelectorAll('.chn-panel')].find(p => p.dataset.chain === chainId);
+  if (!panel) return;
+  chainState(nodeId).lane[chainId] = laneId;
+  panel.querySelectorAll('.chn-lane-tab').forEach(b => { const on = b.dataset.lane === laneId; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+  panel.querySelectorAll('.chn-lane').forEach(l => l.classList.toggle('is-active', l.dataset.lane === laneId));
+}
+function chainJump(domId) {
+  const el = document.getElementById(domId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.add('is-flash');
+  setTimeout(() => el.classList.remove('is-flash'), 1600);
+}
+function chainGoStep(nodeId, chainId, laneId, stepId) {
+  chainPickChain(nodeId, chainId);
+  chainPickLane(nodeId, chainId, laneId);
+  chainJump(chainDomId(chainId, laneId, stepId));
+}
+function chainToggleDone(el, nodeId, chainId, laneId, stepId) {
+  const st = chainState(nodeId), key = chainKey(chainId, laneId, stepId);
+  if (el.checked) st.done[key] = true; else delete st.done[key];
+  const li = el.closest('.chn-step'), lane = el.closest('.chn-lane');
+  if (!li || !lane) return;
+  li.classList.toggle('is-done', el.checked);
+  const pill = [...lane.querySelectorAll('.chn-pill')].find(p => p.dataset.step === li.id);
+  if (pill) pill.classList.toggle('is-done', el.checked);
+  const n = lane.querySelectorAll('.chn-step.is-done').length, b = lane.querySelector('[data-progress] b');
+  if (b) b.textContent = String(n);
+}
+// ← → Home End move between the tabs of a tab bar (the focused tab is also opened)
+function chainTabKey(e) {
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+  const tabs = [...e.currentTarget.querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  e.stopPropagation();                                                // ← → are also the shortcut of the repair-step stepper (document level): they must not move that too
+  const j = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[j].focus();
+  tabs[j].click();
+}
+// a window opened full-screen: the same cut of the picture, bigger, with a way to the whole sheet / its page
+function chainOpenWin(brandId, chainId, laneId, stepId, which) {
+  const brand = findBrand(brandId), model = brand && chainModel(brand);
+  const c = model && model.byId.get(chainId), lane = c && c.lanes.find(l => l.id === laneId), s = lane && lane.steps.find(x => x.id === stepId);
+  const w = s && (which === 'photo' ? s.photo : s.sch);
+  const F = w && chainFigIndex(brand).get(w.fig);
+  if (!F) return;
+  const photo = which === 'photo';
+  openWinLightbox(brandId, F, w, {
+    photo, name: s.title,
+    title: `${photo ? 'ภาพตู้จริง' : 'แบบวงจร'} · ${s.title}`,
+    sub: photo ? (s.photo.label || F.fig.title || '') : (F.fig.title || ''),
+    cap: [s.tag, s.dwg].filter(Boolean).join(' · ')
+  });
+}
+// the same cut of a picture opened full-screen (signal-path windows and repair-flow windows)
+function openWinLightbox(brandId, F, w, o) {
+  const g = chainWinGeom(F.fig, w), esc = escapeHtml;
+  const { photo, title, sub, cap } = o;
+  document.getElementById('lightboxRoot').innerHTML = `
+    <div class="lightbox lightbox-figure" role="dialog" aria-modal="true" aria-label="${esc(title)}" onclick="if(event.target===this) closeLightbox()">
+      <div class="lightbox-bar">
+        <div class="lightbox-bar-text"><strong>${esc(title)}</strong><span>${esc(sub)}</span></div>
+        <div class="lightbox-bar-acts">
+          <button type="button" class="lightbox-act" onclick="chainViewWhole('${jsArg(brandId)}', '${jsArg(F.fig.id)}')">${icon('image', 14)} ดูทั้งแผ่น</button>
+          <button type="button" class="lightbox-act" onclick="chainGoGuide('${jsArg(brandId)}', '${jsArg(F.guide.id)}', '${jsArg(F.fig.id)}')">${icon('book-open', 14)} ไปหน้ารูป</button>
+          <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="ปิด">${icon('x', 20)}</button>
+        </div>
+      </div>
+      <div class="lightbox-scroll chn-scroll" id="lightboxScroll" onclick="if(event.target===this) closeLightbox()">
+        <div class="chn-big ${photo ? 'photo' : 'sch'}" id="chnBig" tabindex="0" role="button" aria-label="ขยายหรือย่อรูป: ${esc(o.name || title)}" style="aspect-ratio:${g.ar};--chn-fit:${Math.round(g.px * 1.6)}px;--chn-large:${Math.round(g.px * 1.3)}px" onclick="chainBigToggle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chainBigToggle(event);}">
+          <img class="chn-img" src="${esc(F.fig.image)}" alt="${esc(title)}" style="${g.img}" draggable="false" onerror="this.parentNode.classList.add('is-broken')">
+          <span class="chn-hl" style="${g.box}"></span>
+        </div>
+        ${cap ? `<p class="chn-big-cap">${esc(cap)}</p>` : ''}
+      </div>
+    </div>`;
+  lightboxOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  document.body.classList.add('lightbox-open');
+  const closeBtn = document.querySelector('.lightbox-figure .lightbox-close');
+  if (closeBtn) closeBtn.focus();
+}
+function chainBigToggle(e) {
+  if (e) e.stopPropagation();
+  const big = document.getElementById('chnBig'), sc = document.getElementById('lightboxScroll');
+  if (!big || !sc) return;
+  const on = big.classList.toggle('is-large');
+  sc.classList.toggle('is-large', on);
+  if (!on) sc.scrollTo(0, 0);
+}
+function chainViewWhole(brandId, figureId) {
+  const brand = findBrand(brandId), F = brand && chainFigIndex(brand).get(figureId);
+  if (!F) return;
+  const opener = lightboxOpener;                                      // showFigureViewer would remember the (now removed) button instead of the real opener
+  showFigureViewer(F.fig, F.guide.title);
+  lightboxOpener = opener;
+}
+function chainGoGuide(brandId, guideId, figureId) {
+  closeLightbox();
+  navigateGuide(brandId, guideId, figureId);
+}
+// words in the steps of the chains an error page shows (so that a search for "Q1-06", "INV2" or "KA11" also finds the errors it can cause)
+function chainSearchHits(brand, node, q) {
+  const maps = node && node.solution && Array.isArray(node.solution.chains) ? node.solution.chains : [];
+  const model = maps.length ? chainModel(brand) : null;
+  const out = [];
+  if (!model) return out;
+  for (const m of maps) {
+    const c = m && model.byId.get(m.id);
+    if (!c) continue;
+    const hay = [c.title, c.short, c.summary];
+    for (const l of c.lanes) for (const s of l.steps) hay.push(s.title, s.tag, s.dwg);
+    const hit = hay.find(t => t && t.toLowerCase().includes(q));
+    if (hit) out.push({ field: 'chain', text: `${c.short} — ${hit}` });
+  }
+  return out;
+}
+// before printing: load the (lazy) pictures of the paths that are printed and open every "how to check" box
+function chainsPrepareForPrint() {
+  const imgs = [...document.querySelectorAll('#printableSolution .chn-panel.is-main .chn-img, #printableSolution .chn-panel.is-active .chn-img, #printableSolution .flow-sec .chn-img')];
+  imgs.forEach(im => { im.loading = 'eager'; });
+  const decoded = Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())));
+  return Promise.race([decoded, new Promise(r => setTimeout(r, 3000))]);
+}
+window.addEventListener('beforeprint', () => { document.querySelectorAll('.chn-det:not([open]), .flow-more:not([open]), .flow-safe-more:not([open]), .flow-fold:not([open])').forEach(d => { d.open = true; d.setAttribute('data-print-open', '1'); }); });
+window.addEventListener('afterprint', () => { document.querySelectorAll('details[data-print-open]').forEach(d => { d.open = false; d.removeAttribute('data-print-open'); }); });
+
+/* ============== REPAIR FLOW on field pages (solution.flow) ==============
+   solution.flow = {
+     safety?: [{ icon, text }],                    // "ความปลอดภัยก่อนเริ่ม": icon tiles — the long solution.warning stays behind "อ่านคำเตือนฉบับเต็ม"
+     where?:  { title, wins: [window] },           // real photos that say where the thing is
+     cards:   [{ icon, tone: 'read'|'stop'|'check'|'test'|'call', title, hint?, tiles?: [tile], wins?: [window],
+                 chainStep?: { chain, lane, step, show?: 'photo'|'sch' },   // borrow the picture windows (real photo + drawing) of one step of a signal path
+                 steps: [index into solution.steps], links?: [{ id, label }] }]
+   }
+   window = { kind?: 'photo'|'sch', fig, hl: [x,y,w,h], view: [x,y,w,h], label? }   (fractions of the figure picture — the same windows as the signal paths)
+   tile   = { icon? | code?, text, go?: <page id>, win?: window }                      (a short fact; with go the tile opens that page)
+   Every solution.steps[i] must be named by exactly one card: the card keeps the original text behind "รายละเอียดเต็ม" (and the printout lists it open).
+   A page whose flow does not check out is drawn the old way (warning, stepper), so a bad entry can never hide a repair step.
+   Like chains, flow has no admin editor: data.json is its only source (see adoptFieldContent). */
+const FLOW_TONES = { read: 1, stop: 1, check: 1, test: 1, call: 1 };
+const flowUI = {};      // nodeId → { done: { cardIndex: true } } — lives until the page is reloaded
+function flowState(nodeId) { return flowUI[nodeId] || (flowUI[nodeId] = { done: {} }); }
+function flowModel(sol) {
+  const f = sol && sol.flow;
+  if (!f || typeof f !== 'object' || !Array.isArray(f.cards) || !f.cards.length) return null;
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  const str = v => (typeof v === 'string' ? v : '');
+  const box = v => { const b = Array.isArray(v) ? v.map(Number) : []; return b.length === 4 && b.every(n => isFinite(n) && n >= 0 && n <= 1) && b[2] > 0 && b[3] > 0 ? b : null; };
+  const win = o => { if (!isObj(o) || typeof o.fig !== 'string' || !o.fig) return null; const hl = box(o.hl), view = box(o.view); return hl && view ? { kind: o.kind === 'sch' ? 'sch' : 'photo', fig: o.fig, hl, view, label: str(o.label) } : null; };
+  const steps = Array.isArray(sol.steps) ? sol.steps : [];
+  const cards = [];
+  for (const c of f.cards) {
+    if (!isObj(c) || !str(c.title)) continue;
+    const cs = isObj(c.chainStep) && str(c.chainStep.chain) && str(c.chainStep.lane) && str(c.chainStep.step)
+      ? { chain: c.chainStep.chain, lane: c.chainStep.lane, step: c.chainStep.step, show: c.chainStep.show === 'photo' || c.chainStep.show === 'sch' ? c.chainStep.show : 'both' } : null;
+    cards.push({
+      icon: ICONS[c.icon] ? c.icon : 'footprints', tone: FLOW_TONES[c.tone] ? c.tone : 'check', title: str(c.title), hint: str(c.hint),
+      tiles: (Array.isArray(c.tiles) ? c.tiles : []).filter(t => isObj(t) && str(t.text)).map(t => ({ icon: ICONS[t.icon] ? t.icon : '', code: str(t.code), text: str(t.text), go: str(t.go), win: win(t.win) })),
+      wins: (Array.isArray(c.wins) ? c.wins : []).map(win).filter(Boolean),
+      chainStep: cs,
+      steps: (Array.isArray(c.steps) ? c.steps : []).filter(i => Number.isInteger(i) && i >= 0 && i < steps.length),
+      links: (Array.isArray(c.links) ? c.links : []).filter(l => isObj(l) && str(l.id) && str(l.label)).map(l => ({ id: l.id, label: l.label }))
+    });
+  }
+  if (!cards.length) return null;
+  const covered = new Set();
+  for (const c of cards) for (const i of c.steps) covered.add(i);
+  if (covered.size < steps.length) return null;                         // a repair step that no card shows → draw the page the old way
+  const safety = (Array.isArray(f.safety) ? f.safety : []).filter(s => isObj(s) && str(s.text)).map(s => ({ icon: ICONS[s.icon] ? s.icon : 'alert-triangle', text: s.text }));
+  const wh = isObj(f.where) ? { title: str(f.where.title), wins: (Array.isArray(f.where.wins) ? f.where.wins : []).map(win).filter(Boolean) } : null;
+  return { safety, where: wh && wh.wins.length ? wh : null, cards };
+}
+// the picture windows of one card: those of a signal-path step it borrows + its own, real photos first
+function flowCardWins(ctx, c) {
+  const out = [];
+  const add = (w, kind, cap) => { const F = w && ctx.figs.get(w.fig); if (F) out.push({ w, F, kind, title: c.title, cap: cap || F.fig.title || '' }); };
+  const cs = c.chainStep;
+  if (cs && ctx.chains) {
+    const ch = ctx.chains.byId.get(cs.chain), lane = ch && ch.lanes.find(l => l.id === cs.lane), s = lane && lane.steps.find(x => x.id === cs.step);
+    if (s) {
+      if (cs.show !== 'sch' && s.photo) add(s.photo, 'photo', s.photo.label);
+      if (cs.show !== 'photo' && s.sch) add(s.sch, 'sch', '');
+    }
+  }
+  for (const w of c.wins) add(w, w.kind, w.label);
+  return out.map((x, i) => ({ x, i })).sort((a, b) => ((a.x.kind === 'photo' ? 0 : 1) - (b.x.kind === 'photo' ? 0 : 1)) || (a.i - b.i)).map(o => o.x);
+}
+function flowCtx(brand, node, model) { return { brand, node, model, figs: chainFigIndex(brand), chains: chainModel(brand) }; }
+function renderSolutionFlow(brand, node, model) {
+  try { return renderSolutionFlowInner(brand, node, model); } catch (e) { console.error('repair flow', e); return ''; }
+}
+function renderSolutionFlowInner(brand, node, model) {
+  const esc = escapeHtml, sol = node.solution, st = flowState(node.id);
+  const ctx = flowCtx(brand, node, model);
+  const steps = Array.isArray(sol.steps) ? sol.steps : [];
+  const stepText = i => { const s = steps[i]; return typeof s === 'string' ? s : (s && typeof s.text === 'string' ? s.text : ''); };
+  const nid = jsArg(node.id);
+  const total = model.cards.length;
+  const doneN = model.cards.filter((c, i) => st.done[i]).length;
+  const thumb = w => {
+    const F = w && ctx.figs.get(w.fig);
+    if (!F) return '';
+    const g = chainWinGeom(F.fig, w);
+    return `<span class="flow-thumb" style="aspect-ratio:${g.ar}"><img class="chn-img" src="${esc(F.fig.image)}" alt="" style="${g.img}" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('is-broken')"><span class="chn-hl" style="${g.box}"></span></span>`;
+  };
+  const tile = t => {
+    const th = thumb(t.win);
+    const lead = t.code ? `<span class="flow-code">${esc(t.code)}</span>` : t.icon ? `<span class="flow-tile-ic" aria-hidden="true">${icon(t.icon, 18)}</span>` : '';
+    const body = `${th}<span class="flow-tile-b">${lead}<span class="flow-tile-t">${esc(t.text)}</span></span>`;
+    const go = t.go && findNodeAndBrandById(t.go) ? t.go : '';
+    return go
+      ? `<li class="flow-tile-li${th ? ' has-thumb' : ''}"><button type="button" class="flow-tile is-go" onclick="relOpen('${jsArg(go)}')">${body}<span class="flow-tile-go" aria-hidden="true">${icon('chevron-right', 15)}</span></button></li>`
+      : `<li class="flow-tile-li${th ? ' has-thumb' : ''}"><div class="flow-tile">${body}</div></li>`;
+  };
+  const card = (c, i) => {
+    const wins = flowCardWins(ctx, c);
+    const done = !!st.done[i];
+    const links = c.links.filter(l => findNodeAndBrandById(l.id)).map(l => `<button type="button" class="chn-ref" onclick="relOpen('${jsArg(l.id)}')">${esc(l.label)}${icon('arrow-right', 12)}</button>`).join('');
+    return `
+          <li class="flow-step t-${c.tone}${done ? ' is-done' : ''}" id="flow-${esc(node.id)}-${i}">
+            <div class="flow-rail" aria-hidden="true"><span class="flow-num"><span class="flow-n">${i + 1}</span><span class="flow-ck">${icon('check', 18)}</span></span></div>
+            <div class="flow-card">
+              <div class="flow-head">
+                <span class="flow-ic" aria-hidden="true">${icon(c.icon, 24)}</span>
+                <div class="flow-ttl"><h4 class="flow-title">${esc(c.title)}</h4>${c.hint ? `<p class="flow-hint">${esc(c.hint)}</p>` : ''}</div>
+              </div>
+              ${c.tiles.length ? `<ul class="flow-tiles">${c.tiles.map(tile).join('')}</ul>` : ''}
+              ${wins.length ? `<div class="flow-wins">${wins.map((x, wi) => winFigureHtml(x.F, x.w, x.kind, c.title, `flowOpenWin('${nid}', ${i}, ${wi})`, x.cap)).join('')}</div>` : ''}
+              ${c.steps.length ? `<details class="flow-more"><summary>${icon('list', 14)}<span>รายละเอียดเต็ม · ขั้นที่ ${c.steps.map(k => k + 1).join(', ')}</span></summary><ol class="flow-orig">${c.steps.map(k => `<li value="${k + 1}">${esc(stepText(k))}</li>`).join('')}</ol></details>` : ''}
+              <div class="flow-acts no-print">
+                ${links}
+                <label class="flow-done"><input type="checkbox"${done ? ' checked' : ''} onchange="flowToggleDone(this, '${nid}', ${i})"> ทำแล้ว</label>
+              </div>
+            </div>
+            ${i < total - 1 ? `<div class="flow-via" aria-hidden="true">${icon('arrow-down', 15)}</div>` : ''}
+          </li>`;
+  };
+  const safety = model.safety.length || sol.warning ? `
+          <div class="flow-safety" role="group" aria-label="ความปลอดภัยก่อนเริ่ม">
+            <div class="flow-safety-t">${icon('shield-check', 20)}<strong>ความปลอดภัยก่อนเริ่ม</strong></div>
+            ${model.safety.length ? `<ul class="flow-safe">${model.safety.map(s => `<li class="flow-safe-i"><span class="flow-safe-ic" aria-hidden="true">${icon(s.icon, 22)}</span><span>${esc(s.text)}</span></li>`).join('')}</ul>` : ''}
+            ${sol.warning ? `<details class="flow-safe-more"><summary>${icon('alert-triangle', 14)}<span>อ่านคำเตือนฉบับเต็ม</span></summary><p>${esc(sol.warning)}</p></details>` : ''}
+          </div>` : '';
+  const wh = model.where;
+  const where = wh ? `
+          <div class="flow-where">
+            <h3 class="flow-h">${icon('map-pin', 18)}<span>${esc(wh.title || 'อยู่ตรงไหนบนเครื่อง')}</span></h3>
+            <div class="flow-wins">${wh.wins.map((w, wi) => { const F = ctx.figs.get(w.fig); return F ? winFigureHtml(F, w, w.kind, wh.title || 'ตำแหน่ง', `flowOpenWin('${nid}', 'w', ${wi})`, w.label || F.fig.title || '') : ''; }).join('')}</div>
+          </div>` : '';
+  return `
+        <section class="section-block flow-sec" id="flowSection">
+          ${safety}${where}
+          <div class="flow-bar">
+            <h3 class="flow-h">${icon('footprints', 18)}<span>ทำตามลำดับ 1 → ${total}</span></h3>
+            <span class="flow-progress no-print">ทำแล้ว <b data-flow-done>${doneN}</b>/${total}</span>
+          </div>
+          <div class="flow-meter no-print" aria-hidden="true"><span class="flow-meter-fill" style="width:${Math.round(doneN / total * 100)}%"></span></div>
+          <ol class="flow-steps">${model.cards.map(card).join('')}
+          </ol>
+        </section>`;
+}
+function flowToggleDone(el, nodeId, i) {
+  const st = flowState(nodeId);
+  if (el.checked) st.done[i] = true; else delete st.done[i];
+  const li = el.closest('.flow-step'), sec = el.closest('.flow-sec');
+  if (li) li.classList.toggle('is-done', el.checked);
+  if (!sec) return;
+  const total = sec.querySelectorAll('.flow-step').length, n = sec.querySelectorAll('.flow-step.is-done').length;
+  sec.querySelectorAll('[data-flow-done]').forEach(b => { b.textContent = String(n); });
+  const fill = sec.querySelector('.flow-meter-fill');
+  if (fill) fill.style.width = (total ? Math.round(n / total * 100) : 0) + '%';
+}
+// a picture window of the flow opened full-screen (ci = card index, or 'w' for the "where" photos)
+function flowOpenWin(nodeId, ci, wi) {
+  const hit = findNodeAndBrandById(nodeId);
+  const model = hit && flowModel(hit.node.solution);
+  if (!model) return;
+  const ctx = flowCtx(hit.brand, hit.node, model);
+  let r = null;
+  if (ci === 'w') {
+    const w = model.where && model.where.wins[wi], F = w && ctx.figs.get(w.fig);
+    if (F) r = { F, w, kind: w.kind, title: model.where.title || 'ตำแหน่ง', cap: w.label || F.fig.title || '' };
+  } else {
+    const c = model.cards[ci];
+    r = c ? flowCardWins(ctx, c)[wi] : null;
+  }
+  if (!r) return;
+  const photo = r.kind === 'photo';
+  openWinLightbox(hit.brand.id, r.F, r.w, { photo, name: r.title, title: `${photo ? 'ภาพตู้จริง' : 'แบบวงจร'} · ${r.title}`, sub: r.cap, cap: '' });
+}
+// the "related problems" and the reference tables of a flow page sit behind folds (the steps come first)
+function renderSolutionFolds(brand, node, sol) {
+  try {
+    const rel = relatedEntries(sol, node.id);
+    const relHtml = rel.length ? `
+        <details class="flow-fold rel-fold">
+          <summary>${icon('link', 16)}<strong>ปัญหาที่เกี่ยวข้อง</strong><span class="flow-fold-n">${rel.length} หน้า</span></summary>
+          ${renderSolutionRelated(brand, node)}
+        </details>` : '';
+    return relHtml + renderSolutionTables(sol, true);
+  } catch (e) { console.error('flow folds', e); return ''; }
+}
+
+/* ============== RELATED PROBLEMS + REFERENCE TABLES (solution.related / solution.tables) ==============
+   solution.related = [{ id: <id of another page or category>, why: 'one line — why look there', group?: 'heading to file it under' }]
+     -> "ปัญหาที่เกี่ยวข้อง": one button per entry that opens that page (an id that no longer exists is skipped)
+   solution.tables  = [{ id, title, intro?, columns: [label, ...], rows: [[cell, ...], ...], codeColumn?: false, note?, source? }]
+     -> a reference table (for example the codes an inverter shows on its display). A cell is a text ("\n" = line break) or a list of texts.
+        The first column is drawn as a code chip (codeColumn:false = plain text); on a phone every row becomes a card.
+   Like chains, neither has an admin editor: data.json is their only source (see adoptFieldContent). */
+function relatedEntries(sol, selfId) {
+  const list = sol && Array.isArray(sol.related) ? sol.related : [];
+  const seen = new Set(), out = [];
+  for (const r of list) {
+    if (!r || typeof r !== 'object' || typeof r.id !== 'string' || r.id === selfId || seen.has(r.id)) continue;
+    const hit = findNodeAndBrandById(r.id);
+    if (!hit || !hit.node) continue;
+    seen.add(r.id);
+    out.push({ hit, why: typeof r.why === 'string' ? r.why.trim() : '', group: typeof r.group === 'string' ? r.group.trim() : '' });
+  }
+  return out;
+}
+function relOpen(nodeId) {
+  const hit = findNodeAndBrandById(nodeId);
+  if (hit) navigateToNode(hit.brand.id, hit.path);
+}
+function renderSolutionRelated(brand, node) {
+  try {
+    const esc = escapeHtml;
+    const items = relatedEntries(node.solution, node.id);
+    if (!items.length) return '';
+    const groups = [];
+    for (const it of items) {
+      let g = groups.find(x => x.name === it.group);
+      if (!g) { g = { name: it.group, items: [] }; groups.push(g); }
+      g.items.push(it);
+    }
+    const row = it => {
+      const title = String(it.hit.node.title || '');
+      const m = /^(\S+)\s+[-–—]\s+([\s\S]+)$/.exec(title);
+      const code = m ? m[1] : '', name = m ? m[2] : title;
+      return `
+            <button type="button" class="rel-item" onclick="relOpen('${jsArg(it.hit.node.id)}')">
+              ${code ? `<span class="rel-code">${esc(code)}</span>` : `<span class="rel-code" aria-hidden="true">${icon('list', 14)}</span>`}
+              <span class="rel-text"><span class="rel-name">${esc(name)}</span>${it.why ? `<span class="rel-why">${esc(it.why)}</span>` : ''}</span>
+              <span class="rel-go" aria-hidden="true">${icon('chevron-right', 16)}</span>
+            </button>`;
+    };
+    return `
+        <section class="section-block rel-sec" id="relatedSection">
+          <h3>ปัญหาที่เกี่ยวข้อง</h3>
+          <p class="section-hint">แตะเพื่อเปิดหน้านั้น — ใช้ดูควบคู่กับขั้นตอนของหน้านี้</p>
+          ${groups.map(g => `
+          <div class="rel-group">
+            ${g.name || groups.length > 1 ? `<div class="guide-sec-label rel-glabel">${icon('link', 14)} ${esc(g.name || 'เกี่ยวข้องอื่น ๆ')}</div>` : ''}
+            <div class="rel-list">${g.items.map(row).join('')}</div>
+          </div>`).join('')}
+        </section>`;
+  } catch (e) { console.error('related problems', e); return ''; }
+}
+function solutionTables(sol) {
+  const list = sol && Array.isArray(sol.tables) ? sol.tables : [];
+  const str = v => (typeof v === 'string' ? v : '');
+  const cell = c => (Array.isArray(c) ? c.filter(x => typeof x === 'string') : str(c));
+  return list.filter(t => t && typeof t === 'object' && Array.isArray(t.columns) && Array.isArray(t.rows)).map((t, i) => ({
+    id: str(t.id) || ('tbl' + i), title: str(t.title), intro: str(t.intro), note: str(t.note), source: str(t.source),
+    codeColumn: t.codeColumn !== false,
+    columns: t.columns.map(str),
+    rows: t.rows.filter(Array.isArray).map(r => r.map(cell))
+  })).filter(t => t.columns.length && t.rows.length);
+}
+const tableCellText = c => (Array.isArray(c) ? c.join(' ') : String(c == null ? '' : c));
+function renderTableCell(c) {
+  const esc = escapeHtml;
+  if (Array.isArray(c)) return c.length === 1 ? esc(c[0]) : `<ol class="tbl-list">${c.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  return esc(c).replace(/\n/g, '<br>');
+}
+function renderSolutionTables(sol, fold) {
+  try {
+    const tables = solutionTables(sol);
+    if (!tables.length) return '';
+    const esc = escapeHtml;
+    // fold = true (flow pages): every table sits behind its own closed fold
+    const wrap = (html, t) => (fold ? `<details class="flow-fold tbl-fold"><summary>${icon('layers', 16)}<strong>${esc(t.title || 'ตารางอ้างอิง')}</strong><span class="flow-fold-n">${t.rows.length} แถว</span></summary>${html}</details>` : html);
+    return tables.map(t => wrap(`
+        <section class="section-block tbl-sec">
+          <h3>${esc(t.title || 'ตารางอ้างอิง')}</h3>
+          ${t.intro ? `<p class="section-hint">${esc(t.intro)}</p>` : ''}
+          ${t.rows.length >= 8 ? `
+          <div class="tbl-tools no-print"><input type="search" class="tbl-filter" placeholder="พิมพ์เพื่อกรองตาราง เช่น OC หรือ THT" aria-label="กรองแถวของตาราง: ${esc(t.title)}" oninput="tblFilter(this)"></div>` : ''}
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr>${t.columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+              <tbody>${t.rows.map(r => `<tr>${t.columns.map((c, ci) => {
+                const v = r[ci] === undefined ? '' : r[ci];
+                if (ci === 0) {
+                  const parts = Array.isArray(v) ? v : String(v).split('\n');
+                  return `<th scope="row">${t.codeColumn ? `<span class="tbl-code">${esc(parts[0])}</span>` : `<strong>${esc(parts[0])}</strong>`}${parts.length > 1 ? `<span class="tbl-sub">${esc(parts.slice(1).join(' '))}</span>` : ''}</th>`;
+                }
+                return `<td data-label="${esc(c)}">${renderTableCell(v)}</td>`;
+              }).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <p class="tbl-empty" hidden>ไม่พบแถวที่ตรงกับคำที่พิมพ์</p>
+          ${t.note ? `<div class="guide-note">${icon('info', 15)}<span>${esc(t.note)}</span></div>` : ''}
+          ${t.source ? `<p class="tbl-source">${icon('book-open', 13)}<span>ที่มา: ${esc(t.source)}</span></p>` : ''}
+        </section>`, t)).join('');
+  } catch (e) { console.error('reference tables', e); return ''; }
+}
+function tblFilter(inp) {
+  const sec = inp.closest('.tbl-sec');
+  if (!sec) return;
+  const q = inp.value.trim().toLowerCase();
+  let n = 0;
+  sec.querySelectorAll('tbody tr').forEach(tr => { const hit = !q || tr.textContent.toLowerCase().includes(q); tr.hidden = !hit; if (hit) n++; });
+  const e = sec.querySelector('.tbl-empty');
+  if (e) e.hidden = n > 0;
+}
+// words inside the reference tables of a page (so that a search for "OC1" or "THT" finds the page that explains the code)
+function tableSearchHits(node, q) {
+  const out = [];
+  for (const t of solutionTables(node && node.solution)) {
+    for (const r of t.rows) {
+      const flat = r.map(tableCellText).join(' · ');
+      if (flat.toLowerCase().includes(q)) {
+        out.push({ field: 'table', text: `${t.title ? t.title + ' — ' : ''}${flat}` });
+        if (out.length >= 6) return out;
+      }
+    }
+  }
+  return out;
+}
+
 function renderSolution(root) {
   const brand = findBrand(viewState.brandId);
   if (!brand) return navigateHome();
@@ -4934,6 +6880,11 @@ function renderSolution(root) {
   }
 
   const viewMode = viewState.solutionViewMode;
+  const locFigures = node.id ? guideFiguresFor(brand, 'nodeIds', node.id) : [];
+  // a page with solution.flow is drawn as a numbered visual flow (safety icons, real photos, short steps); anything wrong with the flow → the old layout
+  const flowM = flowModel(sol);
+  const flowHtml = flowM ? renderSolutionFlow(brand, node, flowM) : '';
+  const useFlow = !!flowHtml;
 
   root.innerHTML = `
     ${renderBackBar(brand)}
@@ -4951,19 +6902,32 @@ function renderSolution(root) {
           <div class="meta-item"><span class="label">แบรนด์</span><span class="value">${escapeHtml(brand.name)}</span></div>
         </div>
       </header>
-      <div class="solution-body">
-        ${sol.warning ? `<div class="warning-box"><strong>${icon('alert-triangle', 15)} ข้อควรระวัง</strong>${escapeHtml(sol.warning)}</div>` : ''}
+      <div class="solution-body${useFlow ? ' has-flow' : ''}">
+        ${sol.warning && !useFlow ? `<div class="warning-box"><strong>${icon('alert-triangle', 15)} ข้อควรระวัง</strong>${escapeHtml(sol.warning)}</div>` : ''}
         ${sol.symptoms && sol.symptoms.length ? `
           <section class="section-block">
             <h3>อาการที่พบ</h3>
             <div class="symptoms-list">${sol.symptoms.map(s => `<span class="chip">${escapeHtml(s)}</span>`).join('')}</div>
           </section>` : ''}
+        ${flowHtml}
+        ${useFlow ? '' : renderSolutionRelated(brand, node)}
+        ${renderSolutionVisuals(brand, node)}
+        ${renderFieldKnowledge(sol)}
+        ${useFlow ? '' : renderSolutionTables(sol)}
+        ${renderSolutionChains(brand, node)}
         ${sol.tools && sol.tools.length ? `
           <section class="section-block">
             <h3>เครื่องมือที่ต้องใช้</h3>
             <div class="tools-list">${sol.tools.map(t => `<span class="chip">${icon('wrench', 13)} ${escapeHtml(t)}</span>`).join('')}</div>
           </section>` : ''}
-        ${totalSteps ? `
+        ${useFlow ? renderSolutionFolds(brand, node, sol) : ''}
+        ${locFigures.length ? `
+          <section class="section-block no-print">
+            <h3>${solutionVisuals(sol).length ? 'ภาพรวมในหน้ารู้จักเครื่อง' : 'ตำแหน่งบนเครื่อง'}</h3>
+            <p class="section-hint">แตะรูปเพื่อดูภาพประกอบที่เกี่ยวข้อง — ตำแหน่ง ชื่อเรียก หรือจุดต่อสายของชิ้นส่วนนั้น</p>
+            ${renderLocationLinks(brand, locFigures)}
+          </section>` : ''}
+        ${totalSteps && !useFlow ? `
           <section class="section-block no-print" style="margin-bottom: 8px;">
             <div class="solution-mode-toggle">
               <h3 style="margin: 0;">ขั้นตอนการแก้ไข</h3>
@@ -5244,6 +7208,17 @@ function searchNodes(query, brandFilter = 'all') {
           if (stepText && stepText.toLowerCase().includes(q)) matches.push({ field: 'step', text: stepText });
         }
         if (n.solution.warning && n.solution.warning.toLowerCase().includes(q)) matches.push({ field: 'warning', text: n.solution.warning });
+        const fk = n.solution.field;
+        if (fk && typeof fk === 'object') {
+          for (const key of ['alarmNames', 'symptoms', 'checkPoints', 'causes', 'fixes', 'tips']) {
+            for (const t of (Array.isArray(fk[key]) ? fk[key] : [])) if (typeof t === 'string' && t.toLowerCase().includes(q)) matches.push({ field: 'fieldnote', text: t });
+          }
+        }
+        for (const vz of (Array.isArray(n.solution.visuals) ? n.solution.visuals : [])) {
+          if (vz && typeof vz.title === 'string' && vz.title.toLowerCase().includes(q)) matches.push({ field: 'visual', text: vz.title });
+        }
+        matches.push(...chainSearchHits(brand, n, q));
+        matches.push(...tableSearchHits(n, q));
       }
       if (matches.length > 0) {
         results.push({ brand, node: n, path: newPath, matches });
@@ -5268,28 +7243,46 @@ function highlight(text, query) {
 
 const FIELD_LABELS = {
   title: 'ชื่อ', description: 'คำอธิบาย', symptom: 'อาการ',
-  tool: 'เครื่องมือ', step: 'ขั้นตอน', warning: 'คำเตือน'
+  tool: 'เครื่องมือ', step: 'ขั้นตอน', warning: 'คำเตือน',
+  summary: 'สรุป', caption: 'คำบรรยายรูป', legend: 'ป้ายกำกับในรูป', note: 'หมายเหตุ', fieldnote: 'ข้อมูลช่างหน้างาน', visual: 'ภาพประกอบปัญหา', chain: 'เส้นทางสัญญาณ', table: 'ตารางอ้างอิง'
 };
+
+function renderGuideSearchResult(r, q) {
+  const title = r.figure ? (r.figure.title || r.guide.title) : r.guide.title;
+  const shown = r.matches.find(m => m.field !== 'title') || r.matches[0];
+  const fieldsHit = [...new Set(r.matches.map(m => m.field))];
+  const figArg = r.figure ? `, '${r.figure.id}'` : '';
+  return `
+    <div class="search-result-item" onclick="navigateGuide('${r.brand.id}', '${r.guide.id}'${figArg})">
+      <div class="search-result-path">${escapeHtml(r.brand.name)} / ${isSchematic(r.guide) ? 'แบบวงจรไฟฟ้า' : 'รู้จักเครื่อง'} / ${escapeHtml(r.guide.title)}</div>
+      <div class="search-result-title">${highlight(title, q)}</div>
+      ${shown && shown.field !== 'title' ? `<div class="search-result-snippet">${FIELD_LABELS[shown.field] || ''}: ${highlight(shortText(shown.text, 200), q)}</div>` : ''}
+      <div class="search-result-tags">
+        ${fieldsHit.map(f => `<span class="result-tag">match: ${FIELD_LABELS[f] || f}</span>`).join('')}
+        <span class="result-tag" style="color: var(--accent-info); border-color: var(--accent-info);">${isSchematic(r.guide) ? 'แบบวงจรไฟฟ้า' : 'รู้จักเครื่อง'}</span>
+      </div>
+    </div>`;
+}
 
 function renderSearch(root) {
   const q = viewState.searchQuery;
   const brandFilter = viewState.searchBrandFilter || 'all';
   const allResults = searchNodes(q, 'all');
+  const allGuideResults = searchGuides(q, 'all');
   const results = brandFilter === 'all' ? allResults : allResults.filter(r => r.brand.id === brandFilter);
+  const guideResults = brandFilter === 'all' ? allGuideResults : allGuideResults.filter(r => r.brand.id === brandFilter);
 
   // Count per brand for filter pills
-  const counts = { all: allResults.length };
+  const counts = { all: allResults.length + allGuideResults.length };
   for (const b of appData.brands) {
-    counts[b.id] = allResults.filter(r => r.brand.id === b.id).length;
+    counts[b.id] = allResults.filter(r => r.brand.id === b.id).length + allGuideResults.filter(r => r.brand.id === b.id).length;
   }
 
   // Group by brand (only when showing all)
   const byBrand = {};
-  for (const r of results) {
-    const k = r.brand.id;
-    if (!byBrand[k]) byBrand[k] = { brand: r.brand, items: [] };
-    byBrand[k].items.push(r);
-  }
+  const slot = (brand) => (byBrand[brand.id] = byBrand[brand.id] || { brand, items: [], guideItems: [] });
+  for (const r of results) slot(r.brand).items.push(r);
+  for (const r of guideResults) slot(r.brand).guideItems.push(r);
 
   root.innerHTML = `
     ${renderBackBar(null)}
@@ -5297,7 +7290,7 @@ function renderSearch(root) {
       <div class="level-header-left">
         <div class="level-tag"><span class="dot"></span> ผลการค้นหา</div>
         <h2>"${escapeHtml(q)}"</h2>
-        <p class="search-results-meta">พบ <strong>${results.length}</strong> รายการ</p>
+        <p class="search-results-meta">พบ <strong>${results.length + guideResults.length}</strong> รายการ</p>
       </div>
     </div>
 
@@ -5313,10 +7306,10 @@ function renderSearch(root) {
       `).join('')}
     </div>
 
-    ${results.length === 0
+    ${results.length + guideResults.length === 0
       ? renderEmpty('ไม่พบผลลัพธ์', 'ลองค้นหาด้วยคำอื่น เช่น เลข Error Code (201, 27), ชื่อชิ้นส่วน (เซ็นเซอร์, มอเตอร์), หรืออาการ (timeout, overload)')
       : Object.values(byBrand).map(group => `
-        <div class="search-section-title">${escapeHtml(group.brand.name)} · ${escapeHtml(group.brand.fullName)} (${group.items.length})</div>
+        <div class="search-section-title">${escapeHtml(group.brand.name)} · ${escapeHtml(group.brand.fullName)} (${group.items.length + group.guideItems.length})</div>
         <div class="search-results">
           ${group.items.map(r => {
             const pathLabels = [];
@@ -5344,10 +7337,348 @@ function renderSearch(root) {
               </div>
             `;
           }).join('')}
+          ${group.guideItems.map(r => renderGuideSearchResult(r, q)).join('')}
         </div>
       `).join('')
     }
   `;
+}
+
+/* ============== MACHINE GUIDE ("รู้จักเครื่อง") ============== */
+/* brand.guides[] = pages of annotated photos that show where parts are and what they are called.
+   guide  = { id, title, subtitle, icon, summary, source, warning?, figures[] }
+   figure = { id, image, width?, height?, title, caption, sourceSlide?, legend[{label,text}], notes[],
+              needsVerification[], nodeIds[] (related error pages), partIds[] (related spare parts) } */
+const isSchematic = g => !!g && g.kind === 'schematic';
+function machineGuides(brand) { return ((brand && brand.guides) || []).filter(g => !isSchematic(g)); }
+function schematicGuides(brand) { return ((brand && brand.guides) || []).filter(isSchematic); }
+// the brand tab a guide page belongs to: machine atlas -> "รู้จักเครื่อง", electrical drawings -> "ไดอะแกรม"
+function guideTabOf(brandId, guideId) {
+  const b = findBrand(brandId);
+  const g = b && (b.guides || []).find(x => x && x.id === guideId);
+  return isSchematic(g) ? 'diagrams' : 'guides';
+}
+function renderGuideCards(brand, list) {
+  return list.map((g, i) => {
+    const cover = (g.figures || [])[0];
+    const unit = isSchematic(g) ? 'แผ่น' : 'รูป';
+    return `
+        <button type="button" class="guide-card" onclick="navigateGuide('${brand.id}', '${g.id}')">
+          <div class="guide-card-cover"${figureBgStyle(cover)}>
+            ${cover ? `<img src="${escapeHtml(cover.thumb || cover.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            <span class="guide-card-num">${i + 1}</span>
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-title">${escapeHtml(g.title)}</div>
+            ${g.subtitle ? `<div class="guide-card-sub">${escapeHtml(g.subtitle)}</div>` : ''}
+            ${g.summary ? `<div class="guide-card-desc">${escapeHtml(g.summary)}</div>` : ''}
+            <div class="guide-card-meta"><span>${icon('image', 13)} ${(g.figures || []).length} ${unit}</span></div>
+          </div>
+        </button>`;
+  }).join('');
+}
+function guideIconName(g) { return g && ICONS[g.icon] ? g.icon : 'book-open'; }
+function shortText(t, n) { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t; }
+// figure.bg = the photo's own backdrop colour; used for the frame so a cropped slide blends in instead of showing grey bars
+function figureBgStyle(f) { return f && /^#[0-9a-f]{3,8}$/i.test(f.bg || '') ? ` style="background:${f.bg}"` : ''; }
+
+// Figures that point at an error page / a spare part (reverse lookup used by those pages)
+function guideFiguresFor(brand, key, id) {
+  const out = [];
+  for (const g of (brand && brand.guides) || []) {
+    for (const f of g.figures || []) {
+      if ((f[key] || []).includes(id)) out.push({ guide: g, figure: f });
+    }
+  }
+  return out;
+}
+function renderLocationLinks(brand, items) {
+  return `<div class="loc-links">${items.map(({ guide, figure }) => `
+    <button type="button" class="loc-link" onclick="navigateGuide('${brand.id}', '${guide.id}', '${figure.id}')">
+      <img src="${escapeHtml(figure.thumb || figure.image)}" alt="" loading="lazy"${figureBgStyle(figure)} onerror="this.style.visibility='hidden'">
+      <span class="loc-link-text">
+        <span class="loc-link-title">${escapeHtml(figure.title || guide.title)}</span>
+        <span class="loc-link-sub">${icon('book-open', 12)} ${escapeHtml(guide.title)}</span>
+      </span>
+    </button>`).join('')}</div>`;
+}
+
+function navigateBrandTab(brandId, tab) {
+  pushHistory();
+  viewState = { mode: 'brand', brandId, path: [], searchQuery: '', searchBrandFilter: 'all', diagramId: null, guideId: null, figureId: null, brandTab: tab };
+  render();
+  revealActiveBrandTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderBrandGuides(root, brand) {
+  const guides = machineGuides(brand);
+  const sources = [...new Set(guides.map(g => String(g.source || '').split(' · ')[0]).filter(Boolean))];
+  root.innerHTML = `
+    ${renderBackBar(brand)}
+    ${renderBreadcrumb(brand)}
+    ${renderBrandTabs(brand, 'guides')}
+
+    <div class="level-header">
+      <div class="level-header-left" style="--brand-color: ${brand.color};">
+        <div class="level-tag"><span class="dot"></span> ${escapeHtml(brand.name)} · ${icon('book-open', 13)} รู้จักเครื่อง</div>
+        <h2>รู้จักเครื่อง ${escapeHtml(brand.name)}</h2>
+        <p style="color: var(--ink-soft); margin-top: 6px; max-width: 680px;">ชิ้นส่วนแต่ละอย่างอยู่ตรงไหนของเครื่อง และเรียกว่าอะไร — รูปถ่ายจริงพร้อมป้ายกำกับ ใช้ดูคู่กับขั้นตอนแก้ Error Code</p>
+      </div>
+    </div>
+
+    <div class="guide-grid" style="--brand-color: ${brand.color};">
+      ${renderGuideCards(brand, guides)}
+    </div>
+    ${sources.length ? `<p class="guide-credit">แหล่งที่มา: ${sources.map(escapeHtml).join(' · ')}</p>` : ''}
+  `;
+}
+
+function renderGuideFigure(brand, guide, f, i) {
+  const legend = (f.legend || []).filter(l => l && (l.label || l.text));
+  const notes = (f.notes || []).filter(Boolean);
+  const verify = (f.needsVerification || []).filter(Boolean);
+  const relNodes = (f.nodeIds || []).map(id => { const r = searchInBrand(brand, id); return r ? { node: r.node, path: r.path } : null; }).filter(Boolean);
+  const relParts = (f.partIds || []).map(id => (brand.spareParts || []).find(p => p.id === id)).filter(Boolean);
+  const fw = Number(f.width), fh = Number(f.height);
+  const dims = fw > 0 && fh > 0 ? ` width="${Math.round(fw)}" height="${Math.round(fh)}"` : '';
+  const frameBg = figureBgStyle(f);
+  const mapped = legend.some(l => Array.isArray(l.box));            // relay-map figure: tappable hotspots on the photo + searchable list
+  const openArgs = `'${jsArg(brand.id)}', '${jsArg(guide.id)}', '${jsArg(f.id)}'`;
+  const imgTag = `<img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.title || guide.title)}" loading="lazy"${dims}
+             onerror="this.outerHTML='<div class=&quot;img-placeholder&quot;>ไม่มีรูป</div>'">`;
+  const imgBlock = mapped ? `
+      <div class="guide-figure-img rl-stage"${frameBg} onclick="openFigureLightbox(${openArgs})">
+        <div class="rl-canvas" style="max-width:calc(78vh * ${(fw > 0 && fh > 0 ? fw / fh : 2).toFixed(3)})">
+          ${imgTag}
+          ${legend.map((l, k) => Array.isArray(l.box) ? `<button type="button" class="rl-hs" data-k="${k}" style="left:${(l.box[0] * 100).toFixed(2)}%;top:${(l.box[1] * 100).toFixed(2)}%;width:${(l.box[2] * 100).toFixed(2)}%;height:${(l.box[3] * 100).toFixed(2)}%" aria-label="${escapeHtml(l.label || '')}" onclick="event.stopPropagation(); selectRelay('${jsArg(f.id)}', ${k})"><span>${escapeHtml(l.label || '')}</span></button>` : '').join('')}
+        </div>
+        <button type="button" class="guide-figure-zoom rl-zoom no-print" onclick="event.stopPropagation(); openFigureLightbox(${openArgs})">${icon('zoom-in', 14)} ขยายรูป</button>
+      </div>` : `
+      <div class="guide-figure-img" role="button" tabindex="0"${frameBg} aria-label="ขยายรูป: ${escapeHtml(f.title || guide.title)}"
+           onclick="openFigureLightbox('${brand.id}', '${guide.id}', '${f.id}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFigureLightbox('${brand.id}', '${guide.id}', '${f.id}')}">
+        ${imgTag}
+        <span class="guide-figure-zoom no-print">${icon('zoom-in', 14)} แตะเพื่อขยาย</span>
+      </div>`;
+  return `
+    <section class="guide-figure" id="fig-${escapeHtml(f.id)}">
+      <div class="guide-figure-head">
+        <span class="guide-figure-num">${i + 1}</span>
+        <div class="guide-figure-head-text">
+          <h3 class="guide-figure-title">${escapeHtml(f.title || guide.title)}</h3>
+          ${f.caption ? `<p class="guide-figure-caption">${escapeHtml(f.caption)}</p>` : ''}
+        </div>
+      </div>
+      ${imgBlock}
+      ${legend.length || notes.length || verify.length || relNodes.length || relParts.length ? `
+      <div class="guide-figure-body">
+        ${mapped ? renderRelayMap(brand, f, legend) : legend.length ? `
+          <div>
+            <div class="guide-sec-label">${icon('list', 14)} ${isSchematic(guide) ? 'อุปกรณ์ในแผ่นนี้' : 'ป้ายกำกับในรูป'}</div>
+            <ul class="guide-legend">
+              ${legend.map(l => `<li><span class="lg-label">${escapeHtml(l.label || '')}</span>${l.text ? `<span class="lg-text">${escapeHtml(l.text)}</span>` : ''}</li>`).join('')}
+            </ul>
+          </div>` : ''}
+        ${notes.map(n => `<div class="guide-note">${icon('info', 15)}<span>${escapeHtml(n)}</span></div>`).join('')}
+        ${verify.length ? `
+          <details class="guide-verify no-print">
+            <summary>${icon('alert-triangle', 15)}<span><strong>ควรตรวจสอบหน้างาน</strong> · ${verify.length} ข้อ</span></summary>
+            <ul>${verify.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
+          </details>` : ''}
+        ${relNodes.length || relParts.length ? `
+          <div class="guide-related no-print">
+            ${relNodes.length ? `
+              <div class="guide-related-row">
+                <span class="guide-sec-label">${icon('wrench', 14)} เกี่ยวข้องกับ Error</span>
+                ${relNodes.map(r => `<button type="button" class="guide-chip" title="${escapeHtml(r.node.title)}" onclick="navigateToNode('${brand.id}', ${JSON.stringify(r.path).replace(/"/g, '&quot;')})">${escapeHtml(shortText(r.node.title, 64))}</button>`).join('')}
+              </div>` : ''}
+            ${relParts.length ? `
+              <div class="guide-related-row">
+                <span class="guide-sec-label">${icon('package', 14)} อะไหล่ที่เกี่ยวข้อง</span>
+                ${relParts.map(p => `<button type="button" class="guide-chip" onclick="navigateBrandTab('${brand.id}', 'spareparts')">${escapeHtml(shortText(p.title, 48))}</button>`).join('')}
+              </div>` : ''}
+          </div>` : ''}
+      </div>` : ''}
+    </section>`;
+}
+
+/* ---- Relay map: a figure whose legend rows carry `box` (where the part is on the photo) gets tappable hotspots on the photo,
+   a "selected" card and a find box over a list grouped by function.
+   legend row = { label:'KA12', text, group?, meta?:[chips], level?:'wire'|'infer'|'unknown', box?:[x,y,w,h], refs?:[{guideId, figureId?, label}] } */
+const RELAY_LEVELS = {
+  wire:    { label: 'ตรงกับเลขสาย',     hint: 'เบอร์ปลอกสายที่หน้าสัมผัสของรีเลย์ตรงกับชื่อในแถบป้ายเทอร์มินอล' },
+  infer:   { label: 'อนุมาน · ควรตรวจ', hint: 'สรุปจากเลขช่องเอาต์พุตของคอยล์ + รายการเพาเวอร์รีเลย์ ไม่มีเอกสารบอกตรง ๆ' },
+  unknown: { label: 'ยังไม่ทราบ',        hint: 'เห็นแค่เบอร์สาย ไม่พบชื่ออุปกรณ์ในเอกสารที่มี' }
+};
+function relayLevel(l) { return l && RELAY_LEVELS[l.level] ? l.level : ''; }
+function relayHint() { return `<div class="rl-pop-hint">${icon('info', 15)}<span>แตะรีเลย์ในรูป หรือแตะแถวในรายการ เพื่อดูว่าควบคุมอะไร</span></div>`; }
+function renderRelayMap(brand, f, legend) {
+  const groups = [];                       // neighbouring rows with the same group share one heading
+  legend.forEach((l, k) => {
+    const g = l.group || '', last = groups[groups.length - 1];
+    if (last && last.name === g) last.rows.push({ l, k }); else groups.push({ name: g, rows: [{ l, k }] });
+  });
+  const used = [...new Set(legend.map(relayLevel).filter(Boolean))];
+  const fid = jsArg(f.id);
+  const refBtn = r => `<button type="button" class="rl-ref" onclick="navigateGuide('${jsArg(brand.id)}', '${jsArg(r.guideId)}'${r.figureId ? `, '${jsArg(r.figureId)}'` : ''})">${escapeHtml(r.label)}${icon('arrow-right', 12)}</button>`;
+  const rowHtml = ({ l, k }) => {
+    const lv = relayLevel(l);
+    const q = [l.label, l.text, l.group, (l.meta || []).join(' ')].join(' ').toLowerCase();
+    return `
+      <li class="rl-row${lv ? ' lv-' + lv : ''}" data-k="${k}" data-q="${escapeHtml(q)}">
+        <button type="button" class="rl-sel" aria-pressed="false" onclick="selectRelay('${fid}', ${k})">
+          <span class="rl-ka">${escapeHtml(l.label || '')}</span>
+          <span class="rl-main">
+            <span class="rl-name">${escapeHtml(l.text || '')}</span>
+            ${(l.meta || []).length || lv ? `<span class="rl-meta">${(l.meta || []).map(m => `<span class="rl-chip">${escapeHtml(m)}</span>`).join('')}${lv ? `<span class="rl-lv lv-${lv}">${escapeHtml(RELAY_LEVELS[lv].label)}</span>` : ''}</span>` : ''}
+          </span>
+        </button>
+        <span class="rl-refs no-print">
+          ${Array.isArray(l.box) ? `<button type="button" class="rl-ref rl-where" onclick="showRelayOnPhoto('${fid}')">${icon('image', 12)} ดูตำแหน่งในรูป</button>` : ''}
+          ${(l.refs || []).map(refBtn).join('')}
+        </span>
+      </li>`;
+  };
+  return `
+    <div class="rl-wrap">
+      <div class="rl-pop" aria-live="polite">${relayHint()}</div>
+      <div class="rl-tools no-print">
+        <input type="search" class="rl-find" placeholder="ค้นหา เช่น KA12 · วาล์วโฟม · 302 · Q2-05" aria-label="ค้นหารีเลย์ในรายการ" oninput="filterRelays('${fid}', this.value)">
+        <span class="rl-count" aria-live="polite"></span>
+      </div>
+      <div class="rl-key no-print">${used.map(k => `<span><span class="rl-lv lv-${k}">${escapeHtml(RELAY_LEVELS[k].label)}</span>${escapeHtml(RELAY_LEVELS[k].hint)}</span>`).join('')}</div>
+      ${groups.map(g => `
+        <section class="rl-group">
+          ${g.name ? `<h4 class="rl-group-h">${escapeHtml(g.name)}</h4>` : ''}
+          <ul class="rl-list">${g.rows.map(rowHtml).join('')}</ul>
+        </section>`).join('')}
+      <div class="rl-empty" hidden>ไม่พบรายการที่ตรงกับคำค้น</div>
+    </div>`;
+}
+function selectRelay(figId, k) {
+  const sec = document.getElementById('fig-' + figId);
+  const row = sec && sec.querySelector('.rl-row[data-k="' + k + '"]');
+  if (!row) return;
+  const pop = sec.querySelector('.rl-pop');
+  const same = row.classList.contains('is-active');
+  sec.querySelectorAll('.rl-row.is-active, .rl-hs.is-active').forEach(e => e.classList.remove('is-active'));
+  sec.querySelectorAll('.rl-sel[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  if (same) { pop.classList.remove('has-sel'); pop.innerHTML = relayHint(); return; }     // tapping the same relay again clears the selection
+  row.classList.add('is-active');
+  row.querySelector('.rl-sel').setAttribute('aria-pressed', 'true');
+  const hs = sec.querySelector('.rl-hs[data-k="' + k + '"]');
+  if (hs) hs.classList.add('is-active');
+  const lvCls = (row.className.match(/lv-\w+/) || [''])[0];
+  const refs = row.querySelector('.rl-refs');
+  pop.classList.add('has-sel');
+  pop.innerHTML = `<div class="rl-pop-row ${lvCls}">${row.querySelector('.rl-sel').innerHTML}</div>${refs ? refs.outerHTML : ''}`;
+}
+function showRelayOnPhoto(figId) {
+  const el = document.querySelector('#fig-' + figId + ' .guide-figure-img');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function filterRelays(figId, val) {
+  const sec = document.getElementById('fig-' + figId);
+  if (!sec) return;
+  const terms = String(val || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let shown = 0, total = 0;
+  sec.querySelectorAll('.rl-row').forEach(r => {
+    total++;
+    const ok = terms.every(t => (r.dataset.q || '').includes(t));
+    r.hidden = !ok; if (ok) shown++;
+    const hs = sec.querySelector('.rl-hs[data-k="' + r.dataset.k + '"]');
+    if (hs) hs.classList.toggle('is-dim', !ok);
+  });
+  sec.querySelectorAll('.rl-group').forEach(g => { g.hidden = !g.querySelector('.rl-row:not([hidden])'); });
+  const c = sec.querySelector('.rl-count'); if (c) c.textContent = terms.length ? `พบ ${shown} จาก ${total}` : '';
+  const e = sec.querySelector('.rl-empty'); if (e) e.hidden = !(terms.length && !shown);
+}
+
+function renderGuideView(root) {
+  const brand = findBrand(viewState.brandId);
+  if (!brand) return navigateHome();
+  const allGuides = brand.guides || [];
+  const guide = allGuides.find(g => g && g.id === viewState.guideId);
+  if (!guide) { viewState.brandTab = 'guides'; return navigateBrand(brand.id); }
+  const sch = isSchematic(guide);
+  const guides = allGuides.filter(g => isSchematic(g) === sch);   // previous / next stay inside the same kind of page
+  const gi = guides.indexOf(guide);
+  const figures = guide.figures || [];
+  const prev = guides[gi - 1], next = guides[gi + 1];
+
+  root.innerHTML = `
+    ${renderBackBar(brand)}
+    <nav class="breadcrumb">
+      <a onclick="navigateHome()">หน้าแรก</a>
+      <span class="sep">/</span>
+      <a onclick="navigateBrandTab('${brand.id}', 'topics')">${escapeHtml(brand.name)}</a>
+      <span class="sep">/</span>
+      <a onclick="navigateBrandTab('${brand.id}', '${sch ? 'diagrams' : 'guides'}')">${sch ? 'ไดอะแกรม' : 'รู้จักเครื่อง'}</a>
+      <span class="sep">/</span>
+      <span class="current">${escapeHtml(guide.title)}</span>
+    </nav>
+
+    <article class="guide-page" style="--brand-color: ${brand.color};" id="printableGuide">
+      <header class="guide-header">
+        <div class="guide-header-icon">${icon(guideIconName(guide), 24)}</div>
+        <div class="guide-header-main">
+          <div class="guide-header-top">
+            <div class="guide-kicker">${escapeHtml(brand.name)} · ${sch ? 'แบบวงจรไฟฟ้า' : 'รู้จักเครื่อง'} ${gi + 1}/${guides.length}</div>
+            <button type="button" class="btn btn-sm no-print" onclick="window.print()" title="พิมพ์/บันทึกเป็น PDF">${icon('printer', 15)} พิมพ์ / PDF</button>
+          </div>
+          <h2>${escapeHtml(guide.title)}</h2>
+          ${guide.subtitle ? `<div class="guide-sub">${escapeHtml(guide.subtitle)}</div>` : ''}
+          ${guide.summary ? `<p class="guide-summary">${escapeHtml(guide.summary)}</p>` : ''}
+          ${guide.source ? `<div class="guide-source">${icon('file-text', 13)} อ้างอิง: ${escapeHtml(guide.source)}</div>` : ''}
+        </div>
+      </header>
+
+      ${guide.warning ? `<div class="warning-box"><strong>${icon('alert-triangle', 15)} ข้อควรระวัง</strong>${escapeHtml(guide.warning)}</div>` : ''}
+
+      ${figures.length > 1 ? `
+        <nav class="guide-toc no-print" aria-label="สารบัญรูปในหน้านี้">
+          ${figures.map((f, i) => `<button type="button" class="guide-toc-chip" onclick="scrollToGuideFigure('${f.id}')"><span>${i + 1}</span>${escapeHtml(shortText(f.title, 34))}</button>`).join('')}
+        </nav>` : ''}
+
+      ${figures.length ? figures.map((f, i) => renderGuideFigure(brand, guide, f, i)).join('') : renderEmpty('หน้านี้ยังไม่มีรูป', 'เพิ่มรูปในไฟล์ data.json (brands → guides → figures)')}
+
+      <nav class="guide-pager no-print">
+        ${prev ? `<button type="button" class="guide-pager-btn" onclick="navigateGuide('${brand.id}', '${prev.id}')">${icon('arrow-left', 16)}<span><small>หน้าก่อนหน้า</small>${escapeHtml(prev.title)}</span></button>` : '<span></span>'}
+        ${next ? `<button type="button" class="guide-pager-btn next" onclick="navigateGuide('${brand.id}', '${next.id}')"><span><small>หน้าถัดไป</small>${escapeHtml(next.title)}</span>${icon('arrow-right', 16)}</button>` : '<span></span>'}
+      </nav>
+    </article>
+  `;
+}
+
+/* Search inside guides: page title/summary, figure title/caption, legend labels+text, notes */
+function searchGuides(query, brandFilter = 'all') {
+  const q = query.toLowerCase();
+  const has = (s) => s && String(s).toLowerCase().includes(q);
+  const results = [];
+  for (const brand of appData.brands) {
+    if (brandFilter !== 'all' && brand.id !== brandFilter) continue;
+    for (const guide of brand.guides || []) {
+      const gm = [];
+      if (has(guide.title)) gm.push({ field: 'title', text: guide.title });
+      if (has(guide.subtitle)) gm.push({ field: 'title', text: guide.subtitle });
+      if (has(guide.summary)) gm.push({ field: 'summary', text: guide.summary });
+      if (gm.length) results.push({ brand, guide, figure: null, matches: gm });
+      for (const f of guide.figures || []) {
+        const m = [];
+        if (has(f.title)) m.push({ field: 'title', text: f.title });
+        if (has(f.caption)) m.push({ field: 'caption', text: f.caption });
+        for (const l of f.legend || []) {
+          if (has(l.label)) m.push({ field: 'legend', text: l.text ? `${l.label} — ${l.text}` : l.label });
+          else if (has(l.text)) m.push({ field: 'legend', text: l.label ? `${l.label} — ${l.text}` : l.text });
+          else if (Array.isArray(l.meta) && has(l.meta.join(' '))) m.push({ field: 'legend', text: `${l.label || ''} — ${l.text || ''} · ${l.meta.join(' · ')}` });
+        }
+        for (const n of f.notes || []) if (has(n)) m.push({ field: 'note', text: n });
+        if (m.length) results.push({ brand, guide, figure: f, matches: m });
+      }
+    }
+  }
+  return results;
 }
 
 /* ============== LIGHTBOX ============== */
@@ -5356,7 +7687,75 @@ function openLightbox(url) {
   document.getElementById('lightboxRoot').innerHTML =
     `<div class="lightbox" onclick="closeLightbox()"><img src="${escapeHtml(url)}" alt=""></div>`;
 }
-function closeLightbox() { document.getElementById('lightboxRoot').innerHTML = ''; }
+let lightboxOpener = null;
+function closeLightbox() {
+  const root = document.getElementById('lightboxRoot');
+  const wasFigure = !!root.querySelector('.lightbox-figure');
+  root.innerHTML = '';
+  document.body.classList.remove('lightbox-open');
+  if (wasFigure && lightboxOpener && lightboxOpener.isConnected) { try { lightboxOpener.focus({ preventScroll: true }); } catch (e) {} }
+  lightboxOpener = null;
+}
+// keep Tab inside the figure viewer (close button <-> picture) while it is open
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !document.body.classList.contains('lightbox-open')) return;
+  const items = [...document.querySelectorAll('.lightbox-figure .lightbox-close, .lightbox-figure .lightbox-act, .lightbox-figure .lightbox-scroll > img, .lightbox-figure .chn-big')];
+  if (!items.length) return;
+  const i = items.indexOf(document.activeElement);
+  e.preventDefault();
+  items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+});
+
+// Figure viewer: tap the picture to switch between "fit to screen" and "full size" (scroll/pan to read small labels)
+function openFigureLightbox(brandId, guideId, figureId) {
+  const brand = findBrand(brandId);
+  const guide = brand && (brand.guides || []).find(g => g.id === guideId);
+  const f = guide && (guide.figures || []).find(x => x.id === figureId);
+  if (!f) return;
+  showFigureViewer(f, guide.title);
+}
+// a photo attached to an error page (solution.visuals) opens in the same zoomable viewer
+function openVisualLightbox(brandId, nodeId, visualId) {
+  const brand = findBrand(brandId);
+  const r = brand && searchInBrand(brand, nodeId);
+  const v = r && r.node.solution && (r.node.solution.visuals || []).find(x => x && x.id === visualId);
+  if (!v) return;
+  showFigureViewer(v, r.node.title);
+}
+function showFigureViewer(f, fallbackTitle) {
+  document.getElementById('lightboxRoot').innerHTML = `
+    <div class="lightbox lightbox-figure" role="dialog" aria-modal="true" aria-label="${escapeHtml(f.title || fallbackTitle)}" onclick="if(event.target===this) closeLightbox()">
+      <div class="lightbox-bar">
+        <div class="lightbox-bar-text">
+          <strong>${escapeHtml(f.title || fallbackTitle)}</strong>
+          <span>แตะรูปเพื่อขยายเต็มขนาด / ย่อ</span>
+        </div>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="ปิด">${icon('x', 20)}</button>
+      </div>
+      <div class="lightbox-scroll" id="lightboxScroll" onclick="if(event.target===this) closeLightbox()">
+        <img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.title || '')}" tabindex="0" role="button" aria-label="ขยายหรือย่อรูป: ${escapeHtml(f.title || fallbackTitle)}" onclick="toggleLightboxZoom(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLightboxZoom(event);}">
+      </div>
+    </div>`;
+  lightboxOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  document.body.classList.add('lightbox-open');
+  const closeBtn = document.querySelector('.lightbox-figure .lightbox-close');
+  if (closeBtn) closeBtn.focus();
+}
+function toggleLightboxZoom(e) {
+  if (e) e.stopPropagation();
+  const box = document.getElementById('lightboxScroll');
+  const img = box && box.querySelector('img');
+  if (!img) return;
+  const zoomed = box.classList.toggle('zoomed');
+  if (zoomed) {
+    // full size so small labels can be read by panning; never enlarge a small photo more than 1.5x (it would only blur)
+    const fit = box.clientWidth, nat = img.naturalWidth || fit;
+    img.style.width = Math.max(nat, Math.min(Math.round(fit * 1.6), Math.round(nat * 1.5))) + 'px';
+  } else {
+    img.style.width = '';
+    box.scrollTo(0, 0);
+  }
+}
 
 
 
@@ -6173,6 +8572,14 @@ function openNodeEdit(brandId, parentPathStr, nodeId) {
           tools: [...editFormState.tools],
           steps: editFormState.steps.map(s => typeof s === 'string' ? { text: s, image: '' } : { text: s.text || '', image: s.image || '' })
         };
+        // content that has no form field (photos / field notes) must survive an edit of the text fields
+        const prevSol = node.solution && typeof node.solution === 'object' ? node.solution : {};
+        if (prevSol.visuals) updated.solution.visuals = prevSol.visuals;
+        if (prevSol.field) updated.solution.field = prevSol.field;
+        if (prevSol.chains) updated.solution.chains = prevSol.chains;
+        if (prevSol.related) updated.solution.related = prevSol.related;
+        if (prevSol.tables) updated.solution.tables = prevSol.tables;
+        if (node.fieldNode) updated.fieldNode = true;
       } else {
         updated.children = node.children || [];
       }
@@ -6784,7 +9191,10 @@ function importJSON() {
       if (!parsed.brands[1].diagrams) parsed.brands[1].diagrams = parsed.diagrams;
       delete parsed.diagrams;
     }
-    for (const b of parsed.brands) if (!b.diagrams) b.diagrams = [];
+    // A backup made before "รู้จักเครื่อง" existed has no guides: keep the ones already loaded instead of wiping them
+    adoptMissingGuides(parsed, appData);
+    adoptFieldContent(parsed, appData);
+    normalizeBrands(parsed);
     appData = parsed;
     saveData();
     toast('Import สำเร็จ'); render();
@@ -6808,7 +9218,7 @@ function copyJSON() {
 
 
 function renderAdminReset() {
-  let defaultDiagrams = 0, currentDiagrams = 0;
+  let defaultCount = 0, currentCount = 0, defaultDiagrams = 0, currentDiagrams = 0;
   function count(nodes) {
     let n = 0;
     for (const node of nodes) { n++; if (node.children) n += count(node.children); }
@@ -6902,6 +9312,7 @@ function applyBranding() {
     document.title = `คู่มืองานซ่อม · ${branding.companyName}`;
   }
 }
+// Branding lives in data.json, so apply it once the data has arrived (calling it only here left the logo empty)
 applyBranding();
 
 /* ============== THEME (light / dark) ============== */
@@ -6981,6 +9392,7 @@ applyTheme(getTheme());
 // Show a loading hint while fetching data.json
 document.getElementById('mainView').innerHTML = '<div style="padding: 80px 20px; text-align: center; color: var(--ink-muted);"><span class="spin" style="display:inline-block;">' + icon('refresh-cw', 22) + '</span><div style="margin-top:10px;">กำลังโหลดข้อมูล...</div></div>';
 initData().then(() => {
+  applyBranding();
   updatePublishButton();
   render();
 });
