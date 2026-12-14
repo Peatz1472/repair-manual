@@ -2245,6 +2245,95 @@
     text-transform: uppercase;
   }
 
+  /* ========= RODENT NOTE (หนูกัดสายไฟ) — field knowledge from the site team; deliberately loud, first block of the page ========= */
+  .rodent-note {
+    --rn-ink: #5c3d00; --rn-ink-soft: #7a5a14; --rn-line: #d9960b;
+    --rn-bg: linear-gradient(135deg, #fff1c4 0%, #ffdf8f 100%);
+    --rn-disk: #fff8e1; --rn-hot: #b42318; --rn-hot-bg: #fee4e2; --rn-wire-bg: #fff8e1;
+    display: flex; gap: 22px; align-items: center;
+    background: var(--rn-bg); border: 2px solid var(--rn-line);
+    border-radius: var(--radius-lg); padding: 20px 24px; margin: 0 0 26px;
+    box-shadow: 0 6px 20px rgba(217, 150, 11, .22);
+  }
+  :root[data-theme="dark"] .rodent-note {
+    --rn-ink: #ffe9b0; --rn-ink-soft: #e8c768; --rn-line: #f0b429;
+    --rn-bg: linear-gradient(135deg, #46320a 0%, #2e2108 100%);
+    --rn-disk: #1d1505; --rn-hot: #ffb4ab; --rn-hot-bg: #5c1d17; --rn-wire-bg: #1d1505;
+    box-shadow: 0 6px 22px rgba(240, 180, 41, .16);
+  }
+  .rodent-note .rn-disk {
+    flex: none; width: 104px; height: 104px; border-radius: 50%;
+    background: var(--rn-disk); border: 2px solid var(--rn-line);
+    display: grid; place-items: center;
+  }
+  .rodent-note svg.rodent-ico { width: 78px; height: 49px; }
+  .rodent-note .rn-body { min-width: 0; color: var(--rn-ink); }
+  .rodent-note .rn-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+  .rodent-note .rn-title { font-weight: 800; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; color: var(--rn-ink); }
+  .rodent-note .rn-badge {
+    font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px;
+    background: var(--rn-line); color: #2b1d00; white-space: nowrap;
+  }
+  .rodent-note .rn-check { font-size: 17px; line-height: 1.55; margin: 0 0 12px; }
+  .rodent-note .rn-wire {
+    background: var(--rn-wire-bg); color: var(--rn-ink); font-weight: 700;
+    padding: 1px 9px; border-radius: 6px; border: 1px solid var(--rn-line);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 2;
+  }
+  .rodent-note .rn-effect { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .rodent-note .rn-pill {
+    font-size: 14.5px; font-weight: 700; padding: 6px 14px; border-radius: 10px; line-height: 1.35;
+  }
+  .rodent-note .rn-pill.cut { background: var(--rn-disk); color: var(--rn-ink); border: 1px solid var(--rn-line); }
+  .rodent-note .rn-pill.hot { background: var(--rn-hot-bg); color: var(--rn-hot); border: 1px solid var(--rn-hot); }
+  .rodent-note .rn-arrow { font-size: 20px; font-weight: 800; color: var(--rn-hot); }
+  .rodent-note .rn-src { display: block; margin-top: 10px; font-size: 12px; color: var(--rn-ink-soft); }
+  @media (max-width: 640px) {
+    .rodent-note { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; margin-bottom: 20px; }
+    .rodent-note .rn-disk { width: 76px; height: 76px; }
+    .rodent-note svg.rodent-ico { width: 56px; height: 35px; }
+    .rodent-note .rn-title { font-size: 22px; }
+    .rodent-note .rn-check { font-size: 16px; }
+  }
+
+  /* ========= CABINET PARTS ON A PROBLEM PAGE — which KM / FR / INV is involved and what it controls ========= */
+  .cab-sec { margin-bottom: 28px; }
+  .cab-sec .section-hint { margin: -6px 0 14px; }
+  .cab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .cab-card {
+    display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 14px; align-items: start;
+    padding: 10px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .cab-card.is-focus { border: 2px solid var(--accent-warn); background: var(--tint-warn-bg); padding: 9px; }
+  .cab-card.no-win { grid-template-columns: minmax(0, 1fr); }
+  .cab-card .chn-fig { width: 176px; }
+  .cab-card .chn-cap { margin-top: 4px; }
+  .cab-info { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .cab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .cab-tag {
+    padding: 1px 10px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800; line-height: 24px;
+    color: #1f1700; background: #ffd102; border-radius: var(--radius-sm);
+  }
+  .cab-dev { font-size: 12.5px; color: var(--ink-soft); }
+  .cab-focus {
+    padding: 0 9px; font-size: 11.5px; font-weight: 700; line-height: 20px; white-space: nowrap;
+    color: #92400e; background: #fef3c7; border: 1px solid var(--accent-warn); border-radius: var(--radius-pill);
+  }
+  :root[data-theme="dark"] .cab-focus { color: #fbbf24; background: #2e2410; }
+  .cab-ctl { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+  .cab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .cab-meta .rl-chip { font-size: 11.5px; }
+  .cab-link {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; font: inherit; font-size: 12.5px;
+    color: var(--accent-info); background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer;
+  }
+  .cab-link:hover { background: var(--bg-soft); }
+  @media (max-width: 560px) {
+    .cab-grid { grid-template-columns: minmax(0, 1fr); }
+    .cab-card { grid-template-columns: minmax(0, 1fr); }
+    .cab-card .chn-fig { width: 100%; }
+  }
+
   /* ========= INTERACTIVE DIAGRAM (HOTSPOTS) ========= */
   .diagram-viewer {
     background: var(--bg-card);
@@ -6678,7 +6767,7 @@ function renderSolutionFlowInner(brand, node, model) {
           </div>` : '';
   return `
         <section class="section-block flow-sec" id="flowSection">
-          ${safety}${where}
+          ${safety}${where}${renderCabinetParts(brand, node)}
           <div class="flow-bar">
             <h3 class="flow-h">${icon('footprints', 18)}<span>ทำตามลำดับ 1 → ${total}</span></h3>
             <span class="flow-progress no-print">ทำแล้ว <b data-flow-done>${doneN}</b>/${total}</span>
@@ -6860,6 +6949,154 @@ function tableSearchHits(node, q) {
   return out;
 }
 
+/* ============== RODENT NOTE — หนูกัดสายไฟ ==============
+   Field knowledge from the site team (2026-12-14): rodents chew the cables, which stops inverters / motors / sensors.
+   It is NOT in the original training deck, so it lives in code (not data.json): the admin Publish button writes the browser's whole
+   data.json and a stale copy could drop a new data field, whereas this table can't be overwritten.
+   RODENT_PAGES lists the pages that show the note, by group; a page that isn't listed shows nothing (e.g. wag-err-273 = user stopped it
+   from the app, not a fault; QW belt-only / door / program-state pages). To add or remove a page, edit the id lists below. */
+const RODENT_GROUPS = {
+  motor:  { wires: 'สายไฟมอเตอร์ / สายอินเวอร์เตอร์',               effect: 'อินเวอร์เตอร์หรือมอเตอร์ไม่ทำงาน' },
+  sensor: { wires: 'สายเซ็นเซอร์ / สายลิมิต',                        effect: 'เซ็นเซอร์ไม่ทำงาน (เครื่องขึ้นแจ้งเตือนหรือหยุด)' },
+  comm:   { wires: 'สายสื่อสารของชุดนั้น',                           effect: 'สื่อสารกับชุดนั้นไม่ได้' },
+  step:   { wires: 'สายเซ็นเซอร์และสายมอเตอร์ของขั้นตอนนั้น',        effect: 'ขั้นตอนนั้นทำไม่เสร็จจนหมดเวลา' },
+  power:  { wires: 'สายไฟเข้า / สายไฟเลี้ยง / สายสัญญาณของอุปกรณ์', effect: 'อุปกรณ์ไม่ได้รับไฟหรือสัญญาณ' },
+  signal: { wires: 'สายสัญญาณของวงจรหยุดฉุกเฉิน',                    effect: 'วงจรหยุดฉุกเฉินทำงานผิดปกติ' },
+  valve:  { wires: 'สายโซลินอยด์วาล์ว / สายปั๊ม',                    effect: 'วาล์วหรือปั๊มไม่ทำงาน' },
+};
+const RODENT_PAGES = {
+  motor: ["wag-err-226","wag-err-230","wag-err-232","wag-err-240","wag-err-296","wag-err-297","wag-err-303","wag-err-227","wag-err-228","wag-err-234","wag-err-236","wag-err-237","wag-err-309","wag-err-225","wag-err-350","wag-err-351","wag-err-352","wag-err-353","wag-err-354","wag-err-355","wag-inv-hub","wag-inv-1","wag-inv-2","wag-inv-3","wag-inv-4","wag-inv-5","wag-inv-nocode","wag-inv-codes","wag-inv-care","wag-fld-water-pump","wag-fld-air-compressor","qw-msg-28","qw-msg-29","qw-msg-32","qw-msg-34","qw-msg-35","qw-msg-38","qw-msg-39","qw-msg-40","qw-msg-45","qw-msg-49","qw-msg-26","qw-msg-47","qw-msg-16","qw-msg-37","qw-msg-coil-broken"],
+  sensor: ["wag-err-201","wag-err-207","wag-err-215","wag-err-252","wag-err-344","wag-err-340","wag-err-341","wag-err-300","wag-err-301","wag-err-302","wag-err-342","wag-err-343","wag-err-293","wag-err-294","wag-err-295","wag-err-242","wag-err-243","wag-err-284","wag-err-262","wag-err-263","wag-err-345","wag-err-346","wag-err-271","wag-err-291","wag-err-292","wag-err-202","wag-err-203","wag-err-286","node-an4g0f","qw-msg-3","qw-msg-4","qw-msg-5","qw-msg-8","qw-msg-10","qw-msg-11","qw-msg-25","qw-msg-15","qw-msg-27","qw-msg-30"],
+  comm: ["wag-err-274","wag-err-277","wag-err-280","wag-err-304","wag-err-305","qw-msg-56"],
+  step: ["wag-err-208","wag-err-209","wag-err-210","wag-err-211","wag-err-212","wag-err-213","wag-err-214","wag-err-241","wag-err-290"],
+  power: ["wag-fld-box-offline","wag-fld-cctv"],
+  signal: ["wag-err-224"],
+  valve: ["wag-err-219","qw-msg-chemical-not-out","qw-msg-chemicals"],
+};
+const RODENT_BY_ID = (() => { const m = {}; for (const [g, ids] of Object.entries(RODENT_PAGES)) for (const id of ids) m[id] = g; return m; })();
+const RODENT_SVG = '<svg class="rodent-ico" viewBox="0 0 64 40" aria-hidden="true"><path d="M6 27C1 27-1 18 4 12" fill="none" stroke="#8A93A6" stroke-width="2.4" stroke-linecap="round"/><path d="M8 28C8 18 18 12 30 12C40 12 46 15 50 19L59 22L50 26C48 31 42 34 34 34L14 34C10 34 8 31 8 28Z" fill="#7A8499"/><circle cx="39" cy="12.5" r="5.4" fill="#5A6A84"/><circle cx="39" cy="12.5" r="2.6" fill="#E9A9A9"/><ellipse cx="20" cy="35" rx="5" ry="2.2" fill="#5A6A84"/><ellipse cx="41" cy="35" rx="5" ry="2.2" fill="#5A6A84"/><circle cx="49.5" cy="21" r="1.5" fill="#fff"/><circle cx="59" cy="22" r="2" fill="#E9A9A9"/><path d="M52 24L63 22.5M52 26L62 27.5" stroke="#5A6A84" stroke-width=".8"/></svg>';
+function rodentFor(node) { const g = node && node.id ? RODENT_BY_ID[node.id] : null; return g ? RODENT_GROUPS[g] : null; }
+function rodentSearchText(g) { return 'หนูกัดสายไฟ กัดสาย ' + g.wires + ' ' + g.effect; }
+function renderRodentNote(brand, node) {
+  const g = rodentFor(node);
+  if (!g) return '';
+  return `
+        <aside class="rodent-note" role="note" aria-label="หนูกัดสายไฟ">
+          <div class="rn-disk">${RODENT_SVG}</div>
+          <div class="rn-body">
+            <div class="rn-head">
+              <div class="rn-title">ระวัง! หนูกัดสายไฟ</div>
+              <span class="rn-badge">พบบ่อยหน้างาน</span>
+            </div>
+            <p class="rn-check">ตรวจรอยกัดแทะที่ <span class="rn-wire">${escapeHtml(g.wires)}</span> ด้วย</p>
+            <div class="rn-effect">
+              <span class="rn-pill cut">สายถูกหนูกัด</span>
+              <span class="rn-arrow" aria-hidden="true">→</span>
+              <span class="rn-pill hot">${escapeHtml(g.effect)}</span>
+            </div>
+            <span class="rn-src">ข้อมูลจากทีมหน้างาน · ยังไม่อยู่ในคู่มืออบรมช่างเดิม</span>
+          </div>
+        </aside>`;
+}
+
+/* ============== CABINET PARTS ON A PROBLEM PAGE ==============
+   For a problem page that is tied to a signal path (node.solution.chains), list the power relays (KM), overload relays (FR) and inverters (INV)
+   of those paths with a cropped real photo and what the part controls. Nothing is typed per page: the parts come from the signal paths,
+   the "controls what" text and the photo box from the legend of the relay/inverter guide figures (rows with a `box` = the new close-up photos),
+   and a slide crop already stored on the path step is the fallback photo. A "related" path only contributes the parts it marks as focus. */
+const CAB_GUIDE_ID = 'wag-guide-relays-inverters';
+const CAB_PART_KINDS = { contactor: 'เพาเวอร์รีเลย์ (คอนแทคเตอร์)', thermal: 'รีเลย์โอเวอร์โหลด (Thermal Overload)', inverter: 'อินเวอร์เตอร์ (Shihlin SC3)' };
+function cabLegendIndex(brand) {
+  const idx = new Map();
+  const g = ((brand && brand.guides) || []).find(x => x.id === CAB_GUIDE_ID);
+  if (!g) return idx;
+  for (const f of g.figures || []) {
+    for (const l of f.legend || []) {
+      const key = String((l && l.label) || '').trim().toUpperCase();
+      if (!key || !String(l.text || '').trim()) continue;
+      const box = Array.isArray(l.box) && l.box.length === 4 && l.box.every(n => isFinite(Number(n))) ? l.box.map(Number) : null;
+      const cur = idx.get(key);
+      if (!cur || (box && !cur.box)) idx.set(key, { guide: g, fig: f, row: l, box });   // a row with a photo box wins over a text-only row
+    }
+  }
+  return idx;
+}
+// a window around the part (about 3:2) so the part is seen in its surroundings; the orange frame marks the part itself
+function cabView(box, W, H) {
+  const AR = 1.5, [x, y, w, h] = box;
+  let vw = Math.max(w * 1.8, 0.2), vh = vw * W / (AR * H);
+  if (h * 1.35 > vh) { vh = h * 1.35; vw = vh * AR * H / W; }
+  if (vw > 1) { vw = 1; vh = vw * W / (AR * H); }
+  if (vh > 1) { vh = 1; vw = vh * AR * H / W; }
+  const vx = Math.min(Math.max(x + w / 2 - vw / 2, 0), 1 - vw), vy = Math.min(Math.max(y + h / 2 - vh / 2, 0), 1 - vh);
+  return [vx, vy, vw, vh];
+}
+function renderCabinetParts(brand, node) {
+  try { return renderCabinetPartsInner(brand, node); } catch (e) { console.error('cabinet parts', e); return ''; }
+}
+function renderCabinetPartsInner(brand, node) {
+  const esc = escapeHtml;
+  const maps = node && node.solution && Array.isArray(node.solution.chains) ? node.solution.chains : [];
+  const model = maps.length ? chainModel(brand) : null;
+  if (!model) return '';
+  const idx = cabLegendIndex(brand), figs = chainFigIndex(brand);
+  const parts = new Map();
+  for (const m of maps) {
+    const c = m && typeof m.id === 'string' ? model.byId.get(m.id) : null;
+    if (!c || c.kind !== 'out') continue;                    // only the motor-drive paths; the emergency-stop / power paths use terminal names, not cabinet parts
+    const main = m.role !== 'related';
+    const focus = new Set(Array.isArray(m.focus) ? m.focus : []);
+    for (const lane of c.lanes) for (const st of lane.steps) {
+      if (!CAB_PART_KINDS[st.kind]) continue;
+      const isFocus = focus.has(st.id);
+      if (!main && !isFocus) continue;
+      for (const raw of String(st.tag || '').split('/')) {
+        const label = raw.trim(), key = label.toUpperCase();
+        if (!label) continue;
+        let p = parts.get(key);
+        if (!p) { p = { label, key, kind: st.kind, does: st.does, focus: false, main: false, chainId: c.id, chainShort: c.short, photo: null }; parts.set(key, p); }
+        if (isFocus) p.focus = true;
+        if (main) p.main = true;
+        if (!p.photo && st.photo) p.photo = st.photo;
+      }
+    }
+  }
+  if (!parts.size) return '';
+  const list = [...parts.values()].sort((a, b) => (b.focus - a.focus) || (b.main - a.main));
+  const cards = list.map(p => {
+    const hit = idx.get(p.key);
+    if (!hit) return '';                                      // no "controls what" text in the guide for this part → say nothing rather than guess
+    const row = hit.row, text = row.text;
+    let win = '';
+    if (hit && hit.box && figs.get(hit.fig.id)) {
+      const F = figs.get(hit.fig.id), W = Number(F.fig.width) || 1600, H = Number(F.fig.height) || 1200;
+      win = winFigureHtml(F, { hl: hit.box, view: cabView(hit.box, W, H) }, 'photo', p.label, `openFigureLightbox('${jsArg(brand.id)}', '${jsArg(F.guide.id)}', '${jsArg(F.fig.id)}')`, p.label + ' ในตู้ไฟ');
+    } else if (p.photo && figs.get(p.photo.fig)) {
+      const F = figs.get(p.photo.fig);
+      win = winFigureHtml(F, p.photo, 'photo', p.label, `openFigureLightbox('${jsArg(brand.id)}', '${jsArg(F.guide.id)}', '${jsArg(F.fig.id)}')`, p.label + ' ในตู้ไฟ');
+    }
+    const lv = row && RELAY_LEVELS[row.level] ? row.level : '';
+    const chips = ((row && row.meta) || []).map(x => `<span class="rl-chip">${esc(x)}</span>`).join('') + (lv ? `<span class="rl-lv lv-${lv}">${esc(RELAY_LEVELS[lv].label)}</span>` : '');
+    return `
+          <article class="cab-card${p.focus ? ' is-focus' : ''}${win ? '' : ' no-win'}">
+            ${win}
+            <div class="cab-info">
+              <div class="cab-head"><span class="cab-tag">${esc(p.label)}</span><span class="cab-dev">${esc(CAB_PART_KINDS[p.kind])}</span>${p.focus ? '<span class="cab-focus">เกี่ยวกับ error นี้</span>' : ''}</div>
+              <p class="cab-ctl">${esc(text)}</p>
+              ${chips ? `<div class="cab-meta">${chips}</div>` : ''}
+              <button type="button" class="cab-link no-print" onclick="chainPickChain('${jsArg(node.id)}', '${jsArg(p.chainId)}', true)">${icon('arrow-right', 12)} ดูเส้นทางสัญญาณ: ${esc(p.chainShort)}</button>
+            </div>
+          </article>`;
+  }).join('');
+  if (!cards.trim()) return '';
+  return `
+        <section class="section-block cab-sec" id="cabinetParts">
+          <h3>อุปกรณ์ในตู้ไฟที่เกี่ยวข้อง — แต่ละตัวควบคุมอะไร</h3>
+          <p class="section-hint">รูปถ่ายในตู้ไฟ กรอบสีส้มคืออุปกรณ์ตัวนั้น (แตะรูปเพื่อขยาย) · หน้าที่ตามสไลด์อบรมและแบบวงจร ตัวที่ติดป้าย “อนุมาน” ต้องตรวจกับเครื่องจริง</p>
+          <div class="cab-grid">${cards}</div>
+        </section>`;
+}
+
 function renderSolution(root) {
   const brand = findBrand(viewState.brandId);
   if (!brand) return navigateHome();
@@ -6903,6 +7140,7 @@ function renderSolution(root) {
         </div>
       </header>
       <div class="solution-body${useFlow ? ' has-flow' : ''}">
+        ${renderRodentNote(brand, node)}
         ${sol.warning && !useFlow ? `<div class="warning-box"><strong>${icon('alert-triangle', 15)} ข้อควรระวัง</strong>${escapeHtml(sol.warning)}</div>` : ''}
         ${sol.symptoms && sol.symptoms.length ? `
           <section class="section-block">
@@ -6914,6 +7152,7 @@ function renderSolution(root) {
         ${renderSolutionVisuals(brand, node)}
         ${renderFieldKnowledge(sol)}
         ${useFlow ? '' : renderSolutionTables(sol)}
+        ${useFlow ? '' : renderCabinetParts(brand, node)}
         ${renderSolutionChains(brand, node)}
         ${sol.tools && sol.tools.length ? `
           <section class="section-block">
@@ -7217,6 +7456,7 @@ function searchNodes(query, brandFilter = 'all') {
         for (const vz of (Array.isArray(n.solution.visuals) ? n.solution.visuals : [])) {
           if (vz && typeof vz.title === 'string' && vz.title.toLowerCase().includes(q)) matches.push({ field: 'visual', text: vz.title });
         }
+        { const rg = rodentFor(n); if (rg && rodentSearchText(rg).toLowerCase().includes(q)) matches.push({ field: 'fieldnote', text: 'หนูกัดสายไฟ — ตรวจรอยกัดแทะที่' + rg.wires }); }
         matches.push(...chainSearchHits(brand, n, q));
         matches.push(...tableSearchHits(n, q));
       }
