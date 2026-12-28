@@ -2218,6 +2218,13 @@
     background: var(--bg-card);
   }
 
+  /* a picture that could not be loaded stays visible as a tappable "try again" box - it never silently disappears */
+  img.img-failed { display: none !important; }
+  .img-retry {
+    border: 1px dashed var(--line); border-radius: var(--radius-sm); cursor: pointer; padding: 12px; text-align: center;
+    font-family: inherit !important; font-size: 13px !important; line-height: 1.5; color: var(--ink-soft) !important; min-height: 96px;
+  }
+  .img-retry:hover, .img-retry:focus-visible { border-color: var(--brand-disraptor-light, #5aa0ff); color: var(--ink) !important; }
   .img-placeholder {
     width: 100%; aspect-ratio: 4/3;
     background:
@@ -3615,6 +3622,9 @@
 
   /* "where on the machine" thumbnails shown on error pages / spare parts */
   .loc-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .loc-links + .loc-fold { margin-top: 12px; }
+  .loc-fold { margin-bottom: 0; }
+  .loc-fold-body { padding: 12px 16px 16px; }
   .loc-link {
     display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px;
     font-family: inherit; text-align: left; color: var(--ink);
@@ -3740,6 +3750,7 @@
     padding: 1px 7px; background: #1d4ed8; color: #fff; border-radius: 4px; white-space: nowrap; pointer-events: none;
     font: 700 12px/18px 'JetBrains Mono', monospace;
   }
+  .rl-stage.is-generic .rl-hs > span { display: block; left: 3px; top: 3px; bottom: auto; transform: none; }
   .rl-hs:hover, .rl-hs:focus-visible { background: rgba(37, 99, 235, 0.24); border-color: #1d4ed8; outline: none; }
   .rl-hs:hover > span, .rl-hs:focus-visible > span, .rl-hs.is-active > span { display: block; }
   .rl-hs.is-active { background: transparent; border-color: #ffd102; z-index: 2; box-shadow: 0 0 0 3px #1d4ed8, 0 0 0 9999px rgba(8, 16, 30, 0.58); }
@@ -4032,7 +4043,7 @@
     position: absolute; box-sizing: border-box; border: 3px solid #f97316; border-radius: 5px; background: rgba(249, 115, 22, 0.14);
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 0 12px rgba(249, 115, 22, 0.55); pointer-events: none;
   }
-  .chn-win.is-broken::after, .chn-big.is-broken::after { content: 'ไม่มีรูป'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--ink-muted); }
+  .chn-win.is-broken::after, .chn-big.is-broken::after { content: 'โหลดรูปไม่สำเร็จ · แตะเพื่อลองใหม่'; position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-size: 13px; color: var(--ink-muted); cursor: pointer; }
   .chn-zoom {
     position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; font-size: 12px; color: #fff;
     background: rgba(15, 31, 51, 0.78); border-radius: var(--radius-pill); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); pointer-events: none;
@@ -4218,7 +4229,7 @@
   .flow-tile-li.has-thumb .flow-tile-b { flex: 0 0 auto; }
   .flow-thumb { position: relative; display: block; width: 100%; overflow: hidden; background: #101820; border-radius: var(--radius-sm); }
   .flow-thumb .chn-img { position: absolute; display: block; height: auto; max-width: none; max-height: none; object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-  .flow-thumb.is-broken::after { content: 'ไม่มีรูป'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #cbd5e1; }
+  .flow-thumb.is-broken::after { content: 'โหลดรูปไม่สำเร็จ · แตะเพื่อลองใหม่'; position: absolute; inset: 0; display: grid; place-items: center; padding: 4px; text-align: center; font-size: 11px; line-height: 1.3; color: #cbd5e1; cursor: pointer; }
   .flow-thumb .chn-hl { border-width: 2px; }
 
   .flow-orig { margin: 6px 0 0; padding: 10px 14px 10px 36px; background: var(--bg-soft); border-radius: var(--radius-sm); }
@@ -4334,6 +4345,66 @@
     .fld-pill { color: #000 !important; background: #fff !important; border-color: #666 !important; }
     .fld-col { background: #fff !important; border-color: #999 !important; }
   }
+
+  /* ===== reading order, reference pages and phone layout (2026-12-28) ===== */
+  .only-phone { display: none; }
+  .fld-count { margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+  .tbl-intro { margin: -4px 0 12px; padding-left: 20px; font-size: 13.5px; line-height: 1.65; color: var(--ink-soft); }
+  .tbl-intro li + li { margin-top: 3px; }
+  .tbl-sec { scroll-margin-top: 80px; }
+  .tools-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -8px 0 18px; }
+  .tools-line-l { display: inline-flex; align-items: center; gap: 5px; margin-right: 2px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+  .tbl-sec[hidden] { display: none !important; }
+  .tbl-tools-top { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .tbl-tools-top .tbl-filter { margin: 0; }
+  .tbl-tools-top .tbl-empty { margin: 0; }
+  .tbl-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tbl-jump-l { margin-right: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+  .tbl-jump-b { font-family: inherit; font-size: 13px; padding: 5px 11px; color: var(--ink-soft); background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer; }
+  .tbl-jump-b:hover, .tbl-jump-b:focus-visible { color: var(--accent-ink); background: var(--brand-disraptor-pale); border-color: var(--accent-info); outline: none; }
+  @media (max-width: 720px) {
+    .only-phone { display: inline; }
+    /* the navigation above a page takes less room, so the title and the first steps come up the screen */
+    .back-bar { margin-bottom: 8px; }
+    .breadcrumb { flex-wrap: nowrap; overflow: hidden; gap: 2px; margin-bottom: 12px; padding: 6px 10px; }
+    .breadcrumb > * { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .breadcrumb > .sep { flex: 0 0 auto; }
+    .breadcrumb > :nth-last-child(n+4) { display: none; }
+    .solution-header-actions { position: absolute; top: 10px; right: 10px; margin: 0; }
+    .solution-header-actions .btn-label { display: none; }
+    .solution-header h2 { font-size: 22px; padding-right: 46px; }
+    .solution-header p { font-size: 14px; }
+    .solution-meta { gap: 14px; margin-top: 10px; padding-top: 10px; }
+    .brand-tabs { gap: 2px; }
+    .brand-tab { padding: 8px 10px; gap: 5px; font-size: 13px; }
+    .brand-tab > svg { display: none; }                      /* text + count is enough; saves room so the first three tabs fit */
+    .brand-tab .tab-count { padding: 1px 6px; }
+    /* photos of one problem: a swipeable strip instead of a long stack */
+    .fld-strip .fld-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-right: -18px; padding-right: 18px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .fld-strip .fld-grid::-webkit-scrollbar { display: none; }
+    .fld-strip .fld-card, .fld-strip .fld-card.wide { flex: 0 0 82%; scroll-snap-align: start; }
+    .fld-strip .fld-img img, .fld-strip .fld-card.wide .fld-img img { height: 250px; max-height: none; object-fit: contain; }
+    /* a code plus a few short values stays a real table (one row = one line) instead of one tall card per row */
+    .tbl-wrap.tbl-compact { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+    .tbl-compact .tbl { display: table; }
+    .tbl-compact .tbl thead { display: table-header-group; }
+    .tbl-compact .tbl tbody { display: table-row-group; }
+    .tbl-compact .tbl tr { display: table-row; }
+    .tbl-compact .tbl thead th { white-space: normal; line-height: 1.35; padding: 8px 8px; }
+    .tbl-compact .tbl th, .tbl-compact .tbl td { display: table-cell; padding: 8px 8px; border-bottom: 1px solid var(--line); }
+    .tbl-compact .tbl tbody tr { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+    .tbl-compact .tbl tbody tr:last-child > * { border-bottom: 0; }
+    .tbl-compact .tbl td[data-label]::before { display: none; }
+    .tbl-compact .tbl-sub { display: block; margin: 4px 0 0; }
+    /* medium text per row (I/O lists, check values): code + main text on the first line, the rest small underneath - about a third of the height */
+    .tbl-dense .tbl tbody tr { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 1px; align-items: baseline; margin: 0 0 8px; padding: 9px 12px; }
+    .tbl-dense .tbl tbody th { grid-column: 1; grid-row: 1; padding: 0; }
+    .tbl-dense .tbl td { grid-column: 2; padding: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+    .tbl-dense .tbl td:nth-of-type(1) { grid-row: 1; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .tbl-dense .tbl td[data-label]::before { display: inline; margin: 0 5px 0 0; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); content: attr(data-label) ' ·'; }
+    .tbl-dense .tbl td:nth-of-type(1)[data-label]::before { display: none; }
+    .tbl-dense .tbl-sub { display: inline; margin: 0 0 0 8px; }
+  }
 </style>
 <script>
   /* Apply saved/system theme before first paint (no flash) */
@@ -4343,6 +4414,83 @@
       if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
+  })();
+</script>
+<script>
+  /* Picture resilience. On a phone the connection drops for a few seconds (weak signal, tab in the background) and a picture
+     that fails once used to be hidden for good. Now: retry 3 times with growing pauses; if it still fails (or the phone is offline)
+     show a "tap to retry" box; retry everything automatically when the network comes back or the tab returns to the front. */
+  (function () {
+    var DELAYS = [1500, 4000, 9000];
+    var RETRY_TXT = 'โหลดรูปไม่สำเร็จ · แตะเพื่อลองใหม่';
+    var st = new WeakMap();      // img -> { n: retries done, timer, src0: the address as first written in the page }
+    var failed = new Set();      // pictures that gave up and wait for a tap / the network
+    function state(img) {
+      var cur = img.getAttribute('src') || '';
+      var s = st.get(img);
+      if (s && cur && (cur === s.src0 || cur.indexOf(s.src0 + '?_r=') === 0 || cur.indexOf(s.src0 + '&_r=') === 0)) return s;
+      if (s) clearTimeout(s.timer);
+      s = { n: 0, timer: 0, src0: cur };                  // a new picture was put on this element
+      st.set(img, s);
+      return s;
+    }
+    function reload(img, s) {
+      if (!img.isConnected || !s.src0) return;
+      var u = s.src0;
+      if (/^https?:/i.test(img.src)) u += (u.indexOf('?') < 0 ? '?' : '&') + '_r=' + Date.now();   // skip any cached failure
+      img.setAttribute('src', u);
+    }
+    function giveUp(img) {
+      failed.add(img);
+      var mode = img.getAttribute('data-fail') || 'quiet';
+      if (mode === 'ph' && !img._ph) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'img-placeholder img-retry'; b.textContent = RETRY_TXT;
+        img.classList.add('img-failed');
+        img.insertAdjacentElement('afterend', b);
+        img._ph = b;
+      } else if (mode === 'broken' && img.parentNode && img.parentNode.classList) {
+        img.parentNode.classList.add('is-broken');
+      }
+    }
+    function restore(img) {
+      failed.delete(img);
+      var s = state(img);
+      s.n = 0; clearTimeout(s.timer);
+      if (img._ph) { img._ph.remove(); img._ph = null; }
+      img.classList.remove('img-failed');
+      if (img.parentNode && img.parentNode.classList) img.parentNode.classList.remove('is-broken');
+      reload(img, s);
+    }
+    function recoverAll() {
+      failed.forEach(function (img) { if (img.isConnected) restore(img); else failed.delete(img); });
+    }
+    window.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      var s = state(img);
+      if (!s.src0) return;
+      if (/^(data|blob):/i.test(s.src0) || navigator.onLine === false || s.n >= DELAYS.length) return giveUp(img);
+      clearTimeout(s.timer);
+      s.timer = setTimeout(function () { s.n++; reload(img, s); }, DELAYS[s.n]);
+    }, true);
+    window.addEventListener('load', function (e) {
+      var img = e.target;
+      if (img && img.tagName === 'IMG' && failed.has(img)) { failed.delete(img); var s = st.get(img); if (s) s.n = 0; }
+    }, true);
+    window.addEventListener('online', recoverAll);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) recoverAll(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') recoverAll(); });
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.img-retry, .is-broken') : null;
+      if (!t) return;
+      var list = t.classList.contains('img-retry') ? [t.previousElementSibling] : [].slice.call(t.querySelectorAll('img'));
+      list = list.filter(function (i) { return i && failed.has(i); });
+      if (!list.length) return;
+      e.preventDefault(); e.stopPropagation();           // the tap means "try again", not "open the picture"
+      list.forEach(restore);
+    }, true);
+    window.__imgRetry = { failed: failed, recoverAll: recoverAll };   // for the tests
   })();
 </script>
 </head>
@@ -5847,35 +5995,19 @@ function renderBrandTabs(brand, currentTab) {
   const hasTop = topItems.length > 0;
   const totalSolutions = countNodes(brand).solutionCount;
 
+  // order: all problems · machine guide · diagrams · spare parts · then the filters (frequent / Repair / CM)
+  const tabs = [
+    `<button class="brand-tab ${currentTab === 'topics' ? 'active' : ''}" onclick="switchBrandTab('topics')">${icon('clipboard-list', 16)} ทั้งหมด <span class="tab-count">${totalSolutions}</span></button>`,
+    hasGuides ? `<button class="brand-tab ${currentTab === 'guides' ? 'active' : ''}" onclick="switchBrandTab('guides')">${icon('book-open', 16)} รู้จักเครื่อง <span class="tab-count">${machineGuides(brand).length}</span></button>` : '',
+    hasDiagrams ? `<button class="brand-tab ${currentTab === 'diagrams' ? 'active' : ''}" onclick="switchBrandTab('diagrams')">${icon('map', 16)} ไดอะแกรม <span class="tab-count">${(brand.diagrams || []).length + schematicGuides(brand).length}</span></button>` : '',
+    hasSpareParts ? `<button class="brand-tab ${currentTab === 'spareparts' ? 'active' : ''}" onclick="switchBrandTab('spareparts')">${icon('package', 16)} อะไหล่ <span class="tab-count">${brand.spareParts.length}</span></button>` : '',
+    hasTop ? `<button class="brand-tab ${currentTab === 'top' ? 'active' : ''}" onclick="switchBrandTab('top')">${icon('flame', 16)} ใช้บ่อย <span class="tab-count">${topItems.length}</span></button>` : '',
+    counts.Repair > 0 ? `<button class="brand-tab task-tab ${currentTab === 'Repair' ? 'active' : ''}" data-task="Repair" onclick="switchBrandTab('Repair')">${icon('wrench', 16)} Repair <span class="tab-count">${counts.Repair}</span></button>` : '',
+    counts.CM > 0 ? `<button class="brand-tab task-tab ${currentTab === 'CM' ? 'active' : ''}" data-task="CM" onclick="switchBrandTab('CM')">${icon('settings', 16)} CM <span class="tab-count">${counts.CM}</span></button>` : '',
+  ];
   return `
     <div class="brand-tabs">
-      <button class="brand-tab ${currentTab === 'topics' ? 'active' : ''}" onclick="switchBrandTab('topics')">
-        ${icon('clipboard-list', 16)} ทั้งหมด <span class="tab-count">${totalSolutions}</span>
-      </button>
-      ${hasTop ? `
-      <button class="brand-tab ${currentTab === 'top' ? 'active' : ''}" onclick="switchBrandTab('top')">
-        ${icon('flame', 16)} ใช้บ่อย <span class="tab-count">${topItems.length}</span>
-      </button>` : ''}
-      ${counts.Repair > 0 ? `
-      <button class="brand-tab task-tab ${currentTab === 'Repair' ? 'active' : ''}" data-task="Repair" onclick="switchBrandTab('Repair')">
-        ${icon('wrench', 16)} Repair <span class="tab-count">${counts.Repair}</span>
-      </button>` : ''}
-      ${counts.CM > 0 ? `
-      <button class="brand-tab task-tab ${currentTab === 'CM' ? 'active' : ''}" data-task="CM" onclick="switchBrandTab('CM')">
-        ${icon('settings', 16)} CM <span class="tab-count">${counts.CM}</span>
-      </button>` : ''}
-      ${hasGuides ? `
-      <button class="brand-tab ${currentTab === 'guides' ? 'active' : ''}" onclick="switchBrandTab('guides')">
-        ${icon('book-open', 16)} รู้จักเครื่อง <span class="tab-count">${machineGuides(brand).length}</span>
-      </button>` : ''}
-      ${hasSpareParts ? `
-      <button class="brand-tab ${currentTab === 'spareparts' ? 'active' : ''}" onclick="switchBrandTab('spareparts')">
-        ${icon('package', 16)} อะไหล่ <span class="tab-count">${brand.spareParts.length}</span>
-      </button>` : ''}
-      ${hasDiagrams ? `
-      <button class="brand-tab ${currentTab === 'diagrams' ? 'active' : ''}" onclick="switchBrandTab('diagrams')">
-        ${icon('map', 16)} ไดอะแกรม <span class="tab-count">${(brand.diagrams || []).length + schematicGuides(brand).length}</span>
-      </button>` : ''}
+      ${tabs.join('')}
     </div>
   `;
 }
@@ -5910,7 +6042,7 @@ function renderBrandSpareParts(root, brand) {
             </div>
             ${p.image ? `
               <figure class="spare-part-photo" tabindex="0" role="button" aria-label="ขยายรูป ${escapeHtml(p.title)}" onclick="openLightbox(this.querySelector('img').getAttribute('src'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" data-fail="ph">
               </figure>` : ''}
             ${locFigures.length ? `
               <div class="spare-part-section">
@@ -6075,7 +6207,7 @@ function renderBrandDiagrams(root, brand) {
     <div class="diagram-grid">
       ${brand.diagrams.map(d => `
         <div class="diagram-card" onclick="navigateDiagram('${brand.id}', '${d.id}')">
-          <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title)}" onerror="this.outerHTML='<div class=&quot;img-placeholder&quot;>ไม่มีรูป</div>'">
+          <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title)}" data-fail="ph">
           <div class="diagram-card-body">
             <div class="diagram-card-title">${escapeHtml(d.title)}</div>
             <div class="diagram-card-desc">${(d.hotspots || []).length} จุด hotspot</div>
@@ -6088,7 +6220,7 @@ function renderBrandDiagrams(root, brand) {
       <div class="level-header-left" style="--brand-color: ${brand.color};">
         <div class="level-tag"><span class="dot"></span> ${escapeHtml(brand.name)} · ${icon('zap', 13)} แบบวงจรไฟฟ้า</div>
         <h2>แบบวงจรไฟฟ้า</h2>
-        <p style="color: var(--ink-soft); margin-top: 6px; max-width: 700px;">แบบเดินสายไฟและวงจรควบคุมทุกแผ่น แยกเป็นหมวด — ใช้ไล่หาว่าสายและอุปกรณ์ตัวไหนต่อกับอะไร เมื่อ Error ชี้ไปที่เซ็นเซอร์ มอเตอร์ หรือวาล์ว</p>
+        <p style="color: var(--ink-soft); margin-top: 6px; max-width: 700px;">แบบเดินสายไฟและวงจรควบคุม แยกเป็นหมวด — ใช้ไล่หาว่าสายและอุปกรณ์ตัวไหนต่อกับอะไร เมื่อ Error ชี้ไปที่เซ็นเซอร์ มอเตอร์ หรือวาล์ว</p>
       </div>
     </div>
     <div class="guide-grid" style="--brand-color: ${brand.color};">
@@ -6151,13 +6283,14 @@ function solutionVisuals(sol) {
   return list.filter(v => v && typeof v === 'object' && typeof v.image === 'string' && v.image && v.id)
     .map((v, i) => ({ v, i })).sort((a, b) => (rank(a.v) - rank(b.v)) || (a.i - b.i)).map(x => x.v);
 }
-function renderSolutionVisuals(brand, node) {
+function renderSolutionVisuals(brand, node, opts) {
   const list = solutionVisuals(node.solution);
   if (!list.length) return '';
+  const strip = !!(opts && opts.strip) && list.length > 1;     // phone: swipe sideways instead of a long stack of big photos
   return `
-        <section class="section-block fld-visuals">
-          <h3>ดูภาพจุดที่เกิดปัญหา</h3>
-          <p class="section-hint">ภาพที่ใช้กับปัญหานี้โดยเฉพาะ — แตะรูปเพื่อขยายดูรายละเอียด</p>
+        <section class="section-block fld-visuals${strip ? ' fld-strip' : ''}">
+          <h3>ดูภาพจุดที่เกิดปัญหา${strip ? ` <span class="fld-count">${list.length} รูป</span>` : ''}</h3>
+          <p class="section-hint">${strip ? '<span class="only-phone">ปัดซ้าย–ขวาดูรูปถัดไป · </span>' : ''}ภาพที่ใช้กับปัญหานี้โดยเฉพาะ — แตะรูปเพื่อขยายดูรายละเอียด</p>
           <div class="fld-grid">
             ${list.map(v => {
               const role = VISUAL_ROLES[v.role] ? v.role : 'check';
@@ -6169,7 +6302,7 @@ function renderSolutionVisuals(brand, node) {
               return `
             <figure class="fld-card${wide ? ' wide' : ''}">
               <button type="button" class="fld-img"${figureBgStyle(v)} aria-label="ขยายรูป: ${escapeHtml(v.title || '')}" onclick="openVisualLightbox('${jsArg(brand.id)}', '${jsArg(node.id)}', '${jsArg(v.id)}')">
-                <img src="${escapeHtml(src)}" alt="${escapeHtml(v.title || '')}" loading="lazy"${dims} onerror="this.outerHTML='<div class=&quot;img-placeholder&quot;>ไม่มีรูป</div>'">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(v.title || '')}" loading="lazy"${dims} data-fail="ph">
                 <span class="fld-zoom no-print">${icon('zoom-in', 14)} ขยาย</span>
               </button>
               <figcaption class="fld-body">
@@ -6338,7 +6471,7 @@ function winFigureHtml(F, w, which, title, onclick, cap) {
   return `
               <figure class="chn-fig">
                 <button type="button" class="chn-win ${which === 'photo' ? 'photo' : 'sch'}" style="aspect-ratio:${g.ar}" aria-label="ขยายภาพ${kindLabel}: ${esc(title)}" onclick="${onclick}">
-                  <img class="chn-img" src="${esc(F.fig.image)}" alt="${kindLabel}: ${esc(title)}" style="${g.img}" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('is-broken')">
+                  <img class="chn-img" src="${esc(F.fig.image)}" alt="${kindLabel}: ${esc(title)}" style="${g.img}" loading="lazy" decoding="async" draggable="false" data-fail="broken">
                   <span class="chn-hl" style="${g.box}"></span>
                   <span class="chn-zoom no-print">${icon('zoom-in', 13)} ขยาย</span>
                 </button>
@@ -6586,7 +6719,7 @@ function openWinLightbox(brandId, F, w, o) {
       </div>
       <div class="lightbox-scroll chn-scroll" id="lightboxScroll" onclick="if(event.target===this) closeLightbox()">
         <div class="chn-big ${photo ? 'photo' : 'sch'}" id="chnBig" tabindex="0" role="button" aria-label="ขยายหรือย่อรูป: ${esc(o.name || title)}" style="aspect-ratio:${g.ar};--chn-fit:${Math.round(g.px * 1.6)}px;--chn-large:${Math.round(g.px * 1.3)}px" onclick="chainBigToggle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chainBigToggle(event);}">
-          <img class="chn-img" src="${esc(F.fig.image)}" alt="${esc(title)}" style="${g.img}" draggable="false" onerror="this.parentNode.classList.add('is-broken')">
+          <img class="chn-img" src="${esc(F.fig.image)}" alt="${esc(title)}" style="${g.img}" draggable="false" data-fail="broken">
           <span class="chn-hl" style="${g.box}"></span>
         </div>
         ${cap ? `<p class="chn-big-cap">${esc(cap)}</p>` : ''}
@@ -6719,7 +6852,7 @@ function renderSolutionFlowInner(brand, node, model) {
     const F = w && ctx.figs.get(w.fig);
     if (!F) return '';
     const g = chainWinGeom(F.fig, w);
-    return `<span class="flow-thumb" style="aspect-ratio:${g.ar}"><img class="chn-img" src="${esc(F.fig.image)}" alt="" style="${g.img}" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add('is-broken')"><span class="chn-hl" style="${g.box}"></span></span>`;
+    return `<span class="flow-thumb" style="aspect-ratio:${g.ar}"><img class="chn-img" src="${esc(F.fig.image)}" alt="" style="${g.img}" loading="lazy" decoding="async" draggable="false" data-fail="broken"><span class="chn-hl" style="${g.box}"></span></span>`;
   };
   const tile = t => {
     const th = thumb(t.win);
@@ -6842,8 +6975,9 @@ function relOpen(nodeId) {
   const hit = findNodeAndBrandById(nodeId);
   if (hit) navigateToNode(hit.brand.id, hit.path);
 }
-function renderSolutionRelated(brand, node) {
+function renderSolutionRelated(brand, node, opts) {
   try {
+    const after = !!(opts && opts.after);
     const esc = escapeHtml;
     const items = relatedEntries(node.solution, node.id);
     if (!items.length) return '';
@@ -6867,7 +7001,7 @@ function renderSolutionRelated(brand, node) {
     return `
         <section class="section-block rel-sec" id="relatedSection">
           <h3>ปัญหาที่เกี่ยวข้อง</h3>
-          <p class="section-hint">แตะเพื่อเปิดหน้านั้น — ใช้ดูควบคู่กับขั้นตอนของหน้านี้</p>
+          <p class="section-hint">${after ? 'ทำตามขั้นตอนข้างบนแล้วยังไม่หาย ลองดูหน้าเหล่านี้ต่อ — แตะเพื่อเปิดหน้านั้น' : 'แตะเพื่อเปิดหน้านั้น — ใช้ดูควบคู่กับขั้นตอนของหน้านี้'}</p>
           ${groups.map(g => `
           <div class="rel-group">
             ${g.name || groups.length > 1 ? `<div class="guide-sec-label rel-glabel">${icon('link', 14)} ${esc(g.name || 'เกี่ยวข้องอื่น ๆ')}</div>` : ''}
@@ -6883,6 +7017,12 @@ function solutionTables(sol) {
   return list.filter(t => t && typeof t === 'object' && Array.isArray(t.columns) && Array.isArray(t.rows)).map((t, i) => ({
     id: str(t.id) || ('tbl' + i), title: str(t.title), intro: str(t.intro), note: str(t.note), source: str(t.source),
     codeColumn: t.codeColumn !== false,
+    support: t.support === true,
+    // a code plus a few short values (e.g. Pr 0305 | 4 | 5): on a phone this stays a real table instead of one tall card per row
+    dense: t.columns.length <= 5 && t.rows.every(r => Array.isArray(r) && r.every(c => typeof c === 'string' && c.length <= 60 && c.indexOf('\n') < 0)),   // medium text: one short 2–3 line card per row (set apart from "compact" below)
+    compact: t.columns.length <= 5 && t.rows.every(r => Array.isArray(r) && r.slice(1).every(c => typeof c === 'string' && c.length <= 18 && c.indexOf('\n') < 0) && String(Array.isArray(r[0]) ? r[0][0] : r[0] || '').length <= 24)
+      && (() => { const v = t.rows.flatMap(r => r.slice(1)); return v.length > 0 && v.reduce((n, c) => n + String(c).length, 0) / v.length <= 8; })(),
+    find: str(t.find),
     columns: t.columns.map(str),
     rows: t.rows.filter(Array.isArray).map(r => r.map(cell))
   })).filter(t => t.columns.length && t.rows.length);
@@ -6893,20 +7033,21 @@ function renderTableCell(c) {
   if (Array.isArray(c)) return c.length === 1 ? esc(c[0]) : `<ol class="tbl-list">${c.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
   return esc(c).replace(/\n/g, '<br>');
 }
-function renderSolutionTables(sol, fold) {
+// which: 'main' = tables that belong above the steps · 'support' = helper tables (support:true) shown folded after them · omitted = all
+function renderSolutionTables(sol, fold, which) {
   try {
-    const tables = solutionTables(sol);
+    const tables = solutionTables(sol).filter(t => !which || (which === 'support') === t.support);
     if (!tables.length) return '';
     const esc = escapeHtml;
     // fold = true (flow pages): every table sits behind its own closed fold
     const wrap = (html, t) => (fold ? `<details class="flow-fold tbl-fold"><summary>${icon('layers', 16)}<strong>${esc(t.title || 'ตารางอ้างอิง')}</strong><span class="flow-fold-n">${t.rows.length} แถว</span></summary>${html}</details>` : html);
     return tables.map(t => wrap(`
-        <section class="section-block tbl-sec">
+        <section class="section-block tbl-sec" id="tbl-${esc(String(t.id).replace(/[^\w-]/g, '_'))}">
           <h3>${esc(t.title || 'ตารางอ้างอิง')}</h3>
-          ${t.intro ? `<p class="section-hint">${esc(t.intro)}</p>` : ''}
+          ${renderTableIntro(t.intro)}
           ${t.rows.length >= 8 ? `
-          <div class="tbl-tools no-print"><input type="search" class="tbl-filter" placeholder="พิมพ์เพื่อกรองตาราง เช่น OC หรือ THT" aria-label="กรองแถวของตาราง: ${esc(t.title)}" oninput="tblFilter(this)"></div>` : ''}
-          <div class="tbl-wrap">
+          <div class="tbl-tools no-print"><input type="search" class="tbl-filter" placeholder="${esc(t.find || 'พิมพ์เพื่อกรองตาราง เช่น OC หรือ THT')}" aria-label="กรองแถวของตาราง: ${esc(t.title)}" oninput="tblFilter(this)"></div>` : ''}
+          <div class="tbl-wrap${t.compact ? ' tbl-compact' : t.dense ? ' tbl-dense' : ''}">
             <table class="tbl">
               <thead><tr>${t.columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
               <tbody>${t.rows.map(r => `<tr>${t.columns.map((c, ci) => {
@@ -6924,6 +7065,51 @@ function renderSolutionTables(sol, fold) {
           ${t.source ? `<p class="tbl-source">${icon('book-open', 13)}<span>ที่มา: ${esc(t.source)}</span></p>` : ''}
         </section>`, t)).join('');
   } catch (e) { console.error('reference tables', e); return ''; }
+}
+// intro text written as "a · b · c" becomes a short list (easier to read than one long paragraph)
+function renderTableIntro(intro) {
+  if (!intro) return '';
+  const parts = intro.split(' · ').map(x => x.trim()).filter(Boolean);
+  if (parts.length < 2) return `<p class="section-hint">${escapeHtml(intro)}</p>`;
+  return `<ul class="tbl-intro">${parts.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
+}
+// reference pages (several long tables): one search for all tables + buttons that jump to each table
+function renderTableTools(sol) {
+  try {
+    const tables = solutionTables(sol).filter(t => !t.support);
+    const rows = tables.reduce((n, t) => n + t.rows.length, 0);
+    if (tables.length < 2 || rows < 20) return '';
+    const esc = escapeHtml;
+    return `
+        <section class="section-block tbl-tools-top no-print">
+          <input type="search" class="tbl-filter" placeholder="ค้นหาในทุกตารางของหน้านี้ เช่น แปรง · วาล์ว · Q8.3" aria-label="ค้นหาในทุกตารางของหน้านี้" oninput="tblFilterAll(this)">
+          <div class="tbl-jump" role="navigation" aria-label="ข้ามไปที่ตาราง">
+            <span class="tbl-jump-l">ข้ามไปที่</span>
+            ${tables.map(t => `<button type="button" class="tbl-jump-b" onclick="tblJump('${jsArg(t.id)}')">${esc((t.title || 'ตาราง').split(' — ')[0])}</button>`).join('')}
+          </div>
+          <p class="tbl-empty" id="tblAllEmpty" hidden>ไม่พบแถวที่ตรงกับคำที่พิมพ์ในตารางใดเลย</p>
+        </section>`;
+  } catch (e) { console.error('table tools', e); return ''; }
+}
+function tblJump(id) {
+  const el = document.getElementById('tbl-' + String(id).replace(/[^\w-]/g, '_'));
+  if (!el) return;
+  el.hidden = false;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function tblFilterAll(inp) {
+  const q = inp.value.trim().toLowerCase();
+  let total = 0;
+  document.querySelectorAll('.solution-body .tbl-sec').forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll('tbody tr').forEach(tr => { const hit = !q || tr.textContent.toLowerCase().includes(q); tr.hidden = !hit; if (hit) n++; });
+    total += n;
+    sec.hidden = !!q && n === 0;                                   // a table with no matching row steps aside
+    const own = sec.querySelector('.tbl-filter'); if (own) own.value = '';
+    const e = sec.querySelector('.tbl-empty'); if (e) e.hidden = true;
+  });
+  const e = document.getElementById('tblAllEmpty');
+  if (e) e.hidden = !q || total > 0;
 }
 function tblFilter(inp) {
   const sec = inp.closest('.tbl-sec');
@@ -6966,10 +7152,10 @@ const RODENT_GROUPS = {
 };
 const RODENT_PAGES = {
   motor: ["wag-err-226","wag-err-230","wag-err-232","wag-err-240","wag-err-296","wag-err-297","wag-err-303","wag-err-227","wag-err-228","wag-err-234","wag-err-236","wag-err-237","wag-err-309","wag-err-225","wag-err-350","wag-err-351","wag-err-352","wag-err-353","wag-err-354","wag-err-355","wag-inv-hub","wag-inv-1","wag-inv-2","wag-inv-3","wag-inv-4","wag-inv-5","wag-inv-nocode","wag-inv-codes","wag-inv-care","wag-fld-water-pump","wag-fld-air-compressor","qw-msg-28","qw-msg-29","qw-msg-32","qw-msg-34","qw-msg-35","qw-msg-38","qw-msg-39","qw-msg-40","qw-msg-45","qw-msg-49","qw-msg-26","qw-msg-47","qw-msg-16","qw-msg-37","qw-msg-coil-broken"],
-  sensor: ["wag-err-201","wag-err-207","wag-err-215","wag-err-252","wag-err-344","wag-err-340","wag-err-341","wag-err-300","wag-err-301","wag-err-302","wag-err-342","wag-err-343","wag-err-293","wag-err-294","wag-err-295","wag-err-242","wag-err-243","wag-err-284","wag-err-262","wag-err-263","wag-err-345","wag-err-346","wag-err-271","wag-err-291","wag-err-292","wag-err-202","wag-err-203","wag-err-286","node-an4g0f","qw-msg-3","qw-msg-4","qw-msg-5","qw-msg-8","qw-msg-10","qw-msg-11","qw-msg-25","qw-msg-15","qw-msg-27","qw-msg-30"],
+  sensor: ["wag-err-201","wag-err-207","wag-err-215","wag-err-252","wag-err-344","wag-err-340","wag-err-341","wag-err-300","wag-err-301","wag-err-302","wag-err-342","wag-err-343","wag-err-293","wag-err-294","wag-err-295","wag-err-242","wag-err-243","wag-err-284","wag-err-262","wag-err-263","wag-err-345","wag-err-346","wag-err-271","wag-err-291","wag-err-292","wag-err-202","wag-err-203","wag-err-286","node-an4g0f","qw-msg-3","qw-msg-4","qw-msg-5","qw-msg-8","qw-msg-10","qw-msg-11","qw-msg-25","qw-msg-15","qw-msg-27","qw-msg-30","qw-fld-sensor-wire","qw-fld-blower-down","qw-fld-brush-shutdown"],
   comm: ["wag-err-274","wag-err-277","wag-err-280","wag-err-304","wag-err-305","qw-msg-56"],
   step: ["wag-err-208","wag-err-209","wag-err-210","wag-err-211","wag-err-212","wag-err-213","wag-err-214","wag-err-241","wag-err-290"],
-  power: ["wag-fld-box-offline","wag-fld-cctv"],
+  power: ["wag-fld-box-offline","wag-fld-cctv","qw-fld-machine-dead"],
   signal: ["wag-err-224"],
   valve: ["wag-err-219","qw-msg-chemical-not-out","qw-msg-chemicals"],
 };
@@ -6994,7 +7180,7 @@ function renderRodentNote(brand, node) {
               <span class="rn-arrow" aria-hidden="true">→</span>
               <span class="rn-pill hot">${escapeHtml(g.effect)}</span>
             </div>
-            <span class="rn-src">ข้อมูลจากทีมหน้างาน · ยังไม่อยู่ในคู่มืออบรมช่างเดิม</span>
+            <span class="rn-src">${brand && brand.id === 'qw' ? 'ข้อมูลจากทีมหน้างาน และคู่มือซ่อมหน้างาน ISTOBAL' : 'ข้อมูลจากทีมหน้างาน · ยังไม่อยู่ในคู่มืออบรมช่างเดิม'}</span>
           </div>
         </aside>`;
 }
@@ -7123,50 +7309,20 @@ function renderSolution(root) {
   const flowHtml = flowM ? renderSolutionFlow(brand, node, flowM) : '';
   const useFlow = !!flowHtml;
 
-  root.innerHTML = `
-    ${renderBackBar(brand)}
-    ${renderBreadcrumb(brand)}
-    <article class="solution" style="--brand-color: ${brand.color};" id="printableSolution">
-      <header class="solution-header">
-        <div class="solution-header-actions no-print">
-          <button class="btn btn-sm" onclick="printSolution()" title="พิมพ์/บันทึกเป็น PDF">${icon('printer', 15)} พิมพ์ / PDF</button>
-        </div>
-        <h2>${escapeHtml(node.title)}</h2>
-        <p>${escapeHtml(node.description || '')}</p>
-        <div class="solution-meta">
-          ${sol.difficulty ? `<div class="meta-item"><span class="label">ระดับความยาก</span><span class="value">${escapeHtml(sol.difficulty)}</span></div>` : ''}
-          ${sol.estimatedTime ? `<div class="meta-item"><span class="label">เวลาที่ใช้</span><span class="value">${escapeHtml(sol.estimatedTime)}</span></div>` : ''}
-          <div class="meta-item"><span class="label">แบรนด์</span><span class="value">${escapeHtml(brand.name)}</span></div>
-        </div>
-      </header>
-      <div class="solution-body${useFlow ? ' has-flow' : ''}">
-        ${renderRodentNote(brand, node)}
-        ${sol.warning && !useFlow ? `<div class="warning-box"><strong>${icon('alert-triangle', 15)} ข้อควรระวัง</strong>${escapeHtml(sol.warning)}</div>` : ''}
-        ${sol.symptoms && sol.symptoms.length ? `
+  const symptomsHtml = sol.symptoms && sol.symptoms.length ? `
           <section class="section-block">
             <h3>อาการที่พบ</h3>
             <div class="symptoms-list">${sol.symptoms.map(s => `<span class="chip">${escapeHtml(s)}</span>`).join('')}</div>
-          </section>` : ''}
-        ${flowHtml}
-        ${useFlow ? '' : renderSolutionRelated(brand, node)}
-        ${renderSolutionVisuals(brand, node)}
-        ${renderFieldKnowledge(sol)}
-        ${useFlow ? '' : renderSolutionTables(sol)}
-        ${useFlow ? '' : renderCabinetParts(brand, node)}
-        ${renderSolutionChains(brand, node)}
-        ${sol.tools && sol.tools.length ? `
+          </section>` : '';
+  const warningHtml = sol.warning && !useFlow ? `<div class="warning-box"><strong>${icon('alert-triangle', 15)} ข้อควรระวัง</strong>${escapeHtml(sol.warning)}</div>` : '';
+  const toolsHtml = sol.tools && sol.tools.length ? `
           <section class="section-block">
             <h3>เครื่องมือที่ต้องใช้</h3>
             <div class="tools-list">${sol.tools.map(t => `<span class="chip">${icon('wrench', 13)} ${escapeHtml(t)}</span>`).join('')}</div>
-          </section>` : ''}
-        ${useFlow ? renderSolutionFolds(brand, node, sol) : ''}
-        ${locFigures.length ? `
-          <section class="section-block no-print">
-            <h3>${solutionVisuals(sol).length ? 'ภาพรวมในหน้ารู้จักเครื่อง' : 'ตำแหน่งบนเครื่อง'}</h3>
-            <p class="section-hint">แตะรูปเพื่อดูภาพประกอบที่เกี่ยวข้อง — ตำแหน่ง ชื่อเรียก หรือจุดต่อสายของชิ้นส่วนนั้น</p>
-            ${renderLocationLinks(brand, locFigures)}
-          </section>` : ''}
-        ${totalSteps && !useFlow ? `
+          </section>` : '';
+  const toolsLine = sol.tools && sol.tools.length ? `
+          <div class="tools-line"><span class="tools-line-l">${icon('wrench', 14)} เครื่องมือ</span>${sol.tools.map(t => `<span class="chip">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+  const stepsHtml = totalSteps && !useFlow ? `
           <section class="section-block no-print" style="margin-bottom: 8px;">
             <div class="solution-mode-toggle">
               <h3 style="margin: 0;">ขั้นตอนการแก้ไข</h3>
@@ -7188,10 +7344,84 @@ function renderSolution(root) {
             <h3>ขั้นตอนการแก้ไข</h3>
             ${renderSolutionStepsAll(steps)}
           </section>
-        ` : ''}
+        ` : '';
+  const fieldHtml = renderFieldKnowledge(sol);
+  const chainsHtml = renderSolutionChains(brand, node);
+  const locHtml = renderLocationSection(brand, sol, locFigures);
+  // Reading order.  What a technician needs first: which problem is this → is it dangerous → WHAT TO DO.  Photos, related pages, tables and wiring
+  // come after, as reference.  Pages that carry the WAG field notes / signal-path chains / visual flow keep their own, already approved order.
+  const plain = !useFlow && !fieldHtml && !chainsHtml;
+  let bodyHtml;
+  if (plain) {
+    const tablesMain = renderSolutionTables(sol, false, 'main');
+    bodyHtml = [
+      renderRodentNote(brand, node), warningHtml, symptomsHtml,
+      totalSteps ? '' : renderTableTools(sol) + tablesMain,               // a reference page: the tables are the answer, so they come first
+      totalSteps ? toolsLine : toolsHtml, stepsHtml,
+      totalSteps ? tablesMain : '',
+      renderSolutionVisuals(brand, node, { strip: true }),
+      renderSolutionRelated(brand, node, { after: true }),
+      renderCabinetParts(brand, node),
+      locHtml,
+      renderSolutionTables(sol, true, 'support'),
+    ].join('');
+  } else {
+    bodyHtml = [
+      renderRodentNote(brand, node), warningHtml, symptomsHtml,
+      flowHtml,
+      useFlow ? '' : renderSolutionRelated(brand, node),
+      renderSolutionVisuals(brand, node),
+      fieldHtml,
+      useFlow ? '' : renderSolutionTables(sol, false, 'main'),
+      useFlow ? '' : renderCabinetParts(brand, node),
+      chainsHtml,
+      toolsHtml,
+      useFlow ? renderSolutionFolds(brand, node, sol) : '',
+      locHtml,
+      stepsHtml,
+      useFlow ? '' : renderSolutionTables(sol, true, 'support'),
+    ].join('');
+  }
+
+  root.innerHTML = `
+    ${renderBackBar(brand)}
+    ${renderBreadcrumb(brand)}
+    <article class="solution" style="--brand-color: ${brand.color};" id="printableSolution">
+      <header class="solution-header">
+        <div class="solution-header-actions no-print">
+          <button class="btn btn-sm" onclick="printSolution()" title="พิมพ์/บันทึกเป็น PDF" aria-label="พิมพ์ / บันทึกเป็น PDF">${icon('printer', 15)}<span class="btn-label"> พิมพ์ / PDF</span></button>
+        </div>
+        <h2>${escapeHtml(node.title)}</h2>
+        <p>${escapeHtml(node.description || '')}</p>
+        <div class="solution-meta">
+          ${sol.difficulty ? `<div class="meta-item"><span class="label">ระดับความยาก</span><span class="value">${escapeHtml(sol.difficulty)}</span></div>` : ''}
+          ${sol.estimatedTime ? `<div class="meta-item"><span class="label">เวลาที่ใช้</span><span class="value">${escapeHtml(sol.estimatedTime)}</span></div>` : ''}
+          <div class="meta-item"><span class="label">แบรนด์</span><span class="value">${escapeHtml(brand.name)}</span></div>
+        </div>
+      </header>
+      <div class="solution-body${useFlow ? ' has-flow' : ''}">
+        ${bodyHtml}
       </div>
     </article>
   `;
+}
+
+// pictures that show this page's parts: photos of the machine first, wiring sheets folded away underneath
+function renderLocationSection(brand, sol, items) {
+  if (!items.length) return '';
+  const photos = items.filter(x => !isSchematic(x.guide)), sheets = items.filter(x => isSchematic(x.guide));
+  return `
+          <section class="section-block no-print">
+            ${photos.length ? `<h3>${solutionVisuals(sol).length ? 'ภาพรวมในหน้ารู้จักเครื่อง' : 'ตำแหน่งบนเครื่อง'}</h3>` : ''}
+            ${photos.length ? `
+            <p class="section-hint">แตะรูปเพื่อดูภาพประกอบที่เกี่ยวข้อง — ตำแหน่ง ชื่อเรียก หรือจุดต่อสายของชิ้นส่วนนั้น</p>
+            ${renderLocationLinks(brand, photos)}` : ''}
+            ${sheets.length ? `
+            <details class="flow-fold loc-fold">
+              <summary>${icon('zap', 16)}<strong>แบบวงจรที่เกี่ยวข้อง</strong><span class="flow-fold-n">${sheets.length} แผ่น</span></summary>
+              <div class="loc-fold-body">${renderLocationLinks(brand, sheets)}</div>
+            </details>` : ''}
+          </section>`;
 }
 
 function renderSolutionStepper(steps, currentIdx) {
@@ -7223,7 +7453,7 @@ function renderSolutionStepper(steps, currentIdx) {
       <div class="stepper-card">
         ${stepImage ? `
           <div class="stepper-image" onclick="openLightbox('${escapeHtml(stepImage).replace(/'/g, "\\'")}')">
-            <img src="${escapeHtml(stepImage)}" alt="" onerror="this.parentElement.style.display='none'">
+            <img src="${escapeHtml(stepImage)}" alt="" data-fail="ph">
             <div class="stepper-image-zoom">${icon('zoom-in', 14)} คลิกเพื่อขยาย</div>
           </div>
         ` : ''}
@@ -7259,7 +7489,7 @@ function renderSolutionStepsAll(steps) {
       return `<li>
         ${stepImage ? `
           <div class="step-image" onclick="openLightbox('${escapeHtml(stepImage).replace(/'/g, "\\'")}')">
-            <img src="${escapeHtml(stepImage)}" alt="" onerror="this.parentElement.style.display='none'">
+            <img src="${escapeHtml(stepImage)}" alt="" data-fail="ph">
           </div>
         ` : ''}
         <div class="step-text">${escapeHtml(stepText)}</div>
@@ -7335,7 +7565,7 @@ function renderDiagramView(root) {
       </div>
       <div class="diagram-stage">
         <div class="diagram-img-wrap" id="diagramImgWrap">
-          <img src="${escapeHtml(diagram.image)}" alt="${escapeHtml(diagram.title)}" id="diagramImg">
+          <img src="${escapeHtml(diagram.image)}" alt="${escapeHtml(diagram.title)}" id="diagramImg" data-fail="ph">
           ${(diagram.hotspots || []).map((h, i) => renderHotspot(h, i, brand.id)).join('')}
         </div>
       </div>
@@ -7605,7 +7835,7 @@ function renderGuideCards(brand, list) {
     return `
         <button type="button" class="guide-card" onclick="navigateGuide('${brand.id}', '${g.id}')">
           <div class="guide-card-cover"${figureBgStyle(cover)}>
-            ${cover ? `<img src="${escapeHtml(cover.thumb || cover.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            ${cover ? `<img src="${escapeHtml(cover.thumb || cover.image)}" alt="" loading="lazy" data-fail="quiet">` : ''}
             <span class="guide-card-num">${i + 1}</span>
           </div>
           <div class="guide-card-body">
@@ -7635,7 +7865,7 @@ function guideFiguresFor(brand, key, id) {
 function renderLocationLinks(brand, items) {
   return `<div class="loc-links">${items.map(({ guide, figure }) => `
     <button type="button" class="loc-link" onclick="navigateGuide('${brand.id}', '${guide.id}', '${figure.id}')">
-      <img src="${escapeHtml(figure.thumb || figure.image)}" alt="" loading="lazy"${figureBgStyle(figure)} onerror="this.style.visibility='hidden'">
+      <img src="${escapeHtml(figure.thumb || figure.image)}" alt="" loading="lazy"${figureBgStyle(figure)} data-fail="quiet">
       <span class="loc-link-text">
         <span class="loc-link-title">${escapeHtml(figure.title || guide.title)}</span>
         <span class="loc-link-sub">${icon('book-open', 12)} ${escapeHtml(guide.title)}</span>
@@ -7686,9 +7916,9 @@ function renderGuideFigure(brand, guide, f, i) {
   const mapped = legend.some(l => Array.isArray(l.box));            // relay-map figure: tappable hotspots on the photo + searchable list
   const openArgs = `'${jsArg(brand.id)}', '${jsArg(guide.id)}', '${jsArg(f.id)}'`;
   const imgTag = `<img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.title || guide.title)}" loading="lazy"${dims}
-             onerror="this.outerHTML='<div class=&quot;img-placeholder&quot;>ไม่มีรูป</div>'">`;
+             data-fail="ph">`;
   const imgBlock = mapped ? `
-      <div class="guide-figure-img rl-stage"${frameBg} onclick="openFigureLightbox(${openArgs})">
+      <div class="guide-figure-img rl-stage${f.generic ? ' is-generic' : ''}"${frameBg} onclick="openFigureLightbox(${openArgs})">
         <div class="rl-canvas" style="max-width:calc(78vh * ${(fw > 0 && fh > 0 ? fw / fh : 2).toFixed(3)})">
           ${imgTag}
           ${legend.map((l, k) => Array.isArray(l.box) ? `<button type="button" class="rl-hs" data-k="${k}" style="left:${(l.box[0] * 100).toFixed(2)}%;top:${(l.box[1] * 100).toFixed(2)}%;width:${(l.box[2] * 100).toFixed(2)}%;height:${(l.box[3] * 100).toFixed(2)}%" aria-label="${escapeHtml(l.label || '')}" onclick="event.stopPropagation(); selectRelay('${jsArg(f.id)}', ${k})"><span>${escapeHtml(l.label || '')}</span></button>` : '').join('')}
@@ -7752,7 +7982,7 @@ const RELAY_LEVELS = {
   unknown: { label: 'ยังไม่ทราบ',        hint: 'เห็นแค่เบอร์สาย ไม่พบชื่ออุปกรณ์ในเอกสารที่มี' }
 };
 function relayLevel(l) { return l && RELAY_LEVELS[l.level] ? l.level : ''; }
-function relayHint() { return `<div class="rl-pop-hint">${icon('info', 15)}<span>แตะรีเลย์ในรูป หรือแตะแถวในรายการ เพื่อดูว่าควบคุมอะไร</span></div>`; }
+function relayHint(generic) { return `<div class="rl-pop-hint">${icon('info', 15)}<span>${generic ? 'แตะจุดในรูป หรือแตะแถวในรายการ เพื่อดูว่าคืออะไร' : 'แตะรีเลย์ในรูป หรือแตะแถวในรายการ เพื่อดูว่าควบคุมอะไร'}</span></div>`; }
 function renderRelayMap(brand, f, legend) {
   const groups = [];                       // neighbouring rows with the same group share one heading
   legend.forEach((l, k) => {
@@ -7782,9 +8012,9 @@ function renderRelayMap(brand, f, legend) {
   };
   return `
     <div class="rl-wrap">
-      <div class="rl-pop" aria-live="polite">${relayHint()}</div>
+      <div class="rl-pop" aria-live="polite"${f.generic ? ' data-generic="1"' : ''}>${relayHint(f.generic)}</div>
       <div class="rl-tools no-print">
-        <input type="search" class="rl-find" placeholder="ค้นหา เช่น KA12 · วาล์วโฟม · 302 · Q2-05" aria-label="ค้นหารีเลย์ในรายการ" oninput="filterRelays('${fid}', this.value)">
+        <input type="search" class="rl-find" placeholder="${f.generic ? 'ค้นหาในรายการ เช่น แปรง · วาล์ว · PLC' : 'ค้นหา เช่น KA12 · วาล์วโฟม · 302 · Q2-05'}" aria-label="${f.generic ? 'ค้นหาในรายการ' : 'ค้นหารีเลย์ในรายการ'}" oninput="filterRelays('${fid}', this.value)">
         <span class="rl-count" aria-live="polite"></span>
       </div>
       <div class="rl-key no-print">${used.map(k => `<span><span class="rl-lv lv-${k}">${escapeHtml(RELAY_LEVELS[k].label)}</span>${escapeHtml(RELAY_LEVELS[k].hint)}</span>`).join('')}</div>
@@ -7804,7 +8034,7 @@ function selectRelay(figId, k) {
   const same = row.classList.contains('is-active');
   sec.querySelectorAll('.rl-row.is-active, .rl-hs.is-active').forEach(e => e.classList.remove('is-active'));
   sec.querySelectorAll('.rl-sel[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-  if (same) { pop.classList.remove('has-sel'); pop.innerHTML = relayHint(); return; }     // tapping the same relay again clears the selection
+  if (same) { pop.classList.remove('has-sel'); pop.innerHTML = relayHint(!!pop.dataset.generic); return; }     // tapping the same relay again clears the selection
   row.classList.add('is-active');
   row.querySelector('.rl-sel').setAttribute('aria-pressed', 'true');
   const hs = sec.querySelector('.rl-hs[data-k="' + k + '"]');
